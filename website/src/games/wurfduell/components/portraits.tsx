@@ -1,38 +1,59 @@
 /**
  * Small still pictures of a fighter and of a thrown thing, for the selection
- * cards and the item buttons.
+ * cards, the HUD and the statistics.
  *
  * @module
  * @remarks
- * Drawn with the very functions the arena uses, so the card shows exactly the
- * fighter that will stand on the field.
+ * Rendered once from the 3D models of the field (see the render3d portraits
+ * module), so the card shows exactly the fighter that will stand on the
+ * fortress. three.js is loaded for that on demand - only the Wurfduell pages
+ * ever ask for these pictures. Until they are ready, and where WebGL is not
+ * available, a coloured badge with the initial stands in.
  */
 "use client";
 
-import { useEffect, useRef, type ReactElement } from "react";
-import { BODY_HEIGHT } from "@/games/wurfduell/engine/arena";
-import { characterById } from "@/games/wurfduell/engine/characters";
+import { useEffect, useState, type ReactElement } from "react";
+import { characterById, ITEMS } from "@/games/wurfduell/engine/characters";
 import type { CharacterId, ItemId } from "@/games/wurfduell/engine/types";
-import { drawFighter } from "./draw-fighters";
-import { drawItem } from "./draw-items";
+import type { Portraits } from "@/games/wurfduell/render3d/portraits";
 
-/** Logical size of a fighter portrait. */
-const PORTRAIT_WIDTH = 120;
-const PORTRAIT_HEIGHT = 150;
-/** Where the feet stand in a portrait. */
-const PORTRAIT_FEET = 140;
-/** Logical size of an item icon. */
-const ICON_SIZE = 40;
-/** How much of the icon the item fills. */
-const ICON_FILL = 0.36;
-/** Sharpest the small canvases are drawn. */
-const MAX_DOTS = 3;
+/** The pictures, once rendered, shared by every card. */
+let ready: Portraits | null = null;
+/** The rendering under way, if any. */
+let pending: Promise<Portraits | null> | null = null;
+
+/**
+ * Every picture, rendered the first time any card asks.
+ *
+ * @returns the pictures, or null while they are being made or without WebGL
+ */
+export function usePortraits(): Portraits | null {
+  const [pictures, setPictures] = useState<Portraits | null>(ready);
+  useEffect(() => {
+    let live = true;
+    if (ready === null) {
+      pending ??= import("@/games/wurfduell/render3d/portraits")
+        .then(({ renderPortraits }) => renderPortraits())
+        .catch(() => null);
+      void pending.then((made) => {
+        ready = made;
+        if (live) {
+          setPictures(made);
+        }
+      });
+    }
+    return () => {
+      live = false;
+    };
+  }, []);
+  return pictures;
+}
 
 /**
  * A fighter standing still.
  *
  * @param props - who, and which way they face
- * @returns the canvas
+ * @returns the picture
  */
 export function FighterPortrait({
   character,
@@ -43,39 +64,25 @@ export function FighterPortrait({
   readonly facing?: number;
   readonly className?: string;
 }): ReactElement {
-  const ref = useStill(
-    PORTRAIT_WIDTH,
-    PORTRAIT_HEIGHT,
-    `${character}${facing}`,
-    (ctx) => {
-      const size = characterById(character).size;
-      // Big fighters are drawn a touch smaller, so all of them fit the card.
-      const fit = Math.min(
-        1,
-        (PORTRAIT_FEET - BODY_HEIGHT) / (BODY_HEIGHT * size),
-      );
-      ctx.translate(PORTRAIT_WIDTH / 2, PORTRAIT_FEET);
-      ctx.scale(fit, fit);
-      drawFighter(ctx, {
-        character,
-        x: 0,
-        y: 0,
-        facing,
-        size,
-        pose: { kind: "idle", t: 0, angle: 0 },
-        clock: 1,
-        held: null,
-        stains: [],
-      });
-    },
-  );
-  return (
-    <canvas
-      ref={ref}
-      width={PORTRAIT_WIDTH}
-      height={PORTRAIT_HEIGHT}
+  const pictures = usePortraits();
+  const def = characterById(character);
+  const url = pictures?.fighters[character] ?? null;
+  return url === null ? (
+    <span
       aria-hidden="true"
-      className={className}
+      className={`flex items-center justify-center rounded-full text-lg font-black text-white ${className ?? ""}`}
+      style={{ backgroundColor: def.color }}
+    >
+      {def.name.split(" ").pop()?.charAt(0)}
+    </span>
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element -- a data URL rendered in the browser, not a file next could optimise
+    <img
+      src={url}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={`object-contain ${facing < 0 ? "-scale-x-100" : ""} ${className ?? ""}`}
     />
   );
 }
@@ -84,7 +91,7 @@ export function FighterPortrait({
  * A thrown thing, as an icon.
  *
  * @param props - which item
- * @returns the canvas
+ * @returns the picture
  */
 export function ItemIcon({
   item,
@@ -93,46 +100,22 @@ export function ItemIcon({
   readonly item: ItemId;
   readonly className?: string;
 }): ReactElement {
-  const ref = useStill(ICON_SIZE, ICON_SIZE, item, (ctx) => {
-    drawItem(ctx, item, ICON_SIZE / 2, ICON_SIZE / 2, ICON_SIZE * ICON_FILL, 0);
-  });
-  return (
-    <canvas
-      ref={ref}
-      width={ICON_SIZE}
-      height={ICON_SIZE}
+  const pictures = usePortraits();
+  const url = pictures?.items[item] ?? null;
+  return url === null ? (
+    <span
       aria-hidden="true"
-      className={className}
+      className={`inline-block rounded-full ${className ?? ""}`}
+      style={{ backgroundColor: ITEMS[item].color }}
+    />
+  ) : (
+    // eslint-disable-next-line @next/next/no-img-element -- a data URL rendered in the browser
+    <img
+      src={url}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={`object-contain ${className ?? ""}`}
     />
   );
-}
-
-/** Draws a canvas once per `what`, sharp on whatever screen it is on. */
-function useStill(
-  width: number,
-  height: number,
-  what: string,
-  paint: (ctx: CanvasRenderingContext2D) => void,
-) {
-  const ref = useRef<HTMLCanvasElement | null>(null);
-  const paintRef = useRef(paint);
-  useEffect(() => {
-    paintRef.current = paint;
-  });
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d") ?? null;
-    if (canvas !== null && ctx !== null) {
-      const dots = Math.min(
-        MAX_DOTS,
-        Math.max(1, window.devicePixelRatio || 1),
-      );
-      canvas.width = Math.round(width * dots);
-      canvas.height = Math.round(height * dots);
-      ctx.setTransform(dots, 0, 0, dots, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-      paintRef.current(ctx);
-    }
-  }, [width, height, what]);
-  return ref;
 }

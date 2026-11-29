@@ -1,6 +1,6 @@
 /**
- * Wurfduell settings: how well the computer aims, the sound, the camera and
- * the aiming dots.
+ * Wurfduell settings: how well the computer aims, the rounds of a match, the
+ * wind, the sound, the camera, the aiming dots and the graphics.
  *
  * @module
  * @remarks
@@ -13,18 +13,26 @@
 import Link from "next/link";
 import { useSyncExternalStore, type ReactElement } from "react";
 import { DIFFICULTIES } from "@/games/wurfduell/engine/ai";
+import { BEST_OF_CHOICES } from "@/games/wurfduell/engine/game";
+import type { QualityChoice } from "@/games/wurfduell/render3d/quality";
 import { WURFDUELL_TEXTS as T } from "@/games/wurfduell/i18n/texts";
 import {
   aimDotsSetting,
+  bestOfSetting,
   cameraSetting,
   difficultySetting,
   mutedSetting,
+  qualitySetting,
+  windSetting,
   type CameraMode,
 } from "@/games/wurfduell/settings/preferences";
 import type { StoredValue } from "@/lib/storage/stored-value";
 
 /** The camera modes, in button order. */
 const CAMERA_MODES: readonly CameraMode[] = ["follow", "overview"];
+
+/** The graphics levels, in button order. */
+const QUALITIES: readonly QualityChoice[] = ["auto", "low", "high"];
 
 /**
  * Renders the settings page.
@@ -36,6 +44,9 @@ export function WurfduellSettingsView(): ReactElement {
   const muted = useStored(mutedSetting);
   const camera = useStored(cameraSetting);
   const aimDots = useStored(aimDotsSetting);
+  const bestOf = useStored(bestOfSetting);
+  const wind = useStored(windSetting);
+  const quality = useStored(qualitySetting);
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 p-4">
@@ -62,6 +73,26 @@ export function WurfduellSettingsView(): ReactElement {
           label: T.difficulties[level],
           active: level === difficulty,
           choose: () => difficultySetting.save(level),
+        }))}
+      />
+      <Setting
+        title={T.roundsTitle}
+        hint={T.roundsHint}
+        options={BEST_OF_CHOICES.map((n) => ({
+          id: `rounds-${n}`,
+          label: T.bestOf(n),
+          active: n === bestOf,
+          choose: () => bestOfSetting.save(n),
+        }))}
+      />
+      <Setting
+        title={T.windTitle}
+        hint={T.windHint}
+        options={[true, false].map((on) => ({
+          id: on ? "wind-on" : "wind-off",
+          label: on ? T.on : T.off,
+          active: on === wind,
+          choose: () => windSetting.save(on),
         }))}
       />
       <Setting
@@ -92,6 +123,17 @@ export function WurfduellSettingsView(): ReactElement {
           label: on ? T.on : T.off,
           active: on === aimDots,
           choose: () => aimDotsSetting.save(on),
+        }))}
+      />
+
+      <Setting
+        title={T.qualityTitle}
+        hint={T.qualityHint}
+        options={QUALITIES.map((level) => ({
+          id: `quality-${level}`,
+          label: T.qualities[level],
+          active: level === quality,
+          choose: () => qualitySetting.save(level),
         }))}
       />
 

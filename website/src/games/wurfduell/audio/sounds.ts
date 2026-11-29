@@ -1,6 +1,7 @@
 /**
- * Wurfduell's sounds: a swish, a splat, a clang, an "au" and a little fanfare
- * - all synthesised, no recorded audio.
+ * Wurfduell's sounds: the swish of a throw, the whistle of the flight, a
+ * splat, a clang, an "au", the scrape of a slide, the fall, a special's
+ * chime and the fanfares - all synthesised, no recorded audio.
  *
  * @module
  * @remarks
@@ -15,13 +16,19 @@ import type { ImpactLook } from "@/games/wurfduell/engine/types";
 export type SoundEvent =
   | ImpactLook
   | "throw"
+  | "flight"
   | "ouch"
-  | "ko"
-  | "win"
+  | "knock"
+  | "miss"
+  | "fall"
+  | "splash"
+  | "dodge"
+  | "round"
+  | "victory"
+  | "defeat"
   | "turn"
   | "pick"
-  | "ability"
-  | "heal";
+  | "special";
 
 /** A tiny sound player. */
 export type SoundPlayer = {
@@ -39,8 +46,12 @@ type Tone = readonly [OscillatorType, number, number, number, number];
 /** A burst of noise: length in seconds, filter pitch in Hz, delay. */
 type Noise = readonly [number, number, number];
 
-/** What one event sounds like. */
-type Recipe = { readonly tones?: readonly Tone[]; readonly noise?: Noise };
+/** What one event sounds like, and how loud against the others. */
+type Recipe = {
+  readonly tones?: readonly Tone[];
+  readonly noise?: Noise;
+  readonly gain?: number;
+};
 
 /** Overall loudness. */
 const MASTER_GAIN = 0.18;
@@ -77,15 +88,58 @@ const RECIPES: Readonly<Record<SoundEvent, Recipe>> = {
       ["sawtooth", 360, 180, 0.2, 0.13],
     ],
   },
-  ko: {
+  sparkle: {
     tones: [
-      ["triangle", 600, 500, 0.18, 0],
-      ["triangle", 450, 340, 0.18, 0.2],
-      ["triangle", 320, 110, 0.5, 0.4],
+      ["sine", 1200, 1800, 0.18, 0],
+      ["sine", 1600, 2400, 0.2, 0.06],
     ],
-    noise: [0.4, 250, 0.4],
+    noise: [0.2, 5000, 0],
+    gain: 0.7,
   },
-  win: {
+  blast: {
+    noise: [0.45, 220, 0],
+    tones: [["sine", 160, 40, 0.4, 0]],
+    gain: 1.3,
+  },
+  flight: {
+    tones: [["sine", 520, 380, 0.7, 0]],
+    noise: [0.6, 2400, 0],
+    gain: 0.22,
+  },
+  knock: { noise: [0.5, 500, 0], gain: 0.55 },
+  miss: {
+    noise: [0.2, 400, 0],
+    tones: [["sine", 120, 60, 0.18, 0]],
+    gain: 0.6,
+  },
+  fall: {
+    tones: [["sine", 900, 160, 1.1, 0]],
+    gain: 0.6,
+  },
+  splash: {
+    noise: [0.5, 350, 0],
+    tones: [["sine", 180, 50, 0.35, 0]],
+    gain: 1.1,
+  },
+  dodge: {
+    noise: [0.25, 3000, 0],
+    tones: [["triangle", 400, 900, 0.18, 0]],
+    gain: 0.7,
+  },
+  round: {
+    tones: [
+      ["triangle", 660, 660, 0.12, 0],
+      ["triangle", 880, 880, 0.2, 0.14],
+    ],
+  },
+  defeat: {
+    tones: [
+      ["triangle", 440, 415, 0.3, 0],
+      ["triangle", 415, 392, 0.3, 0.32],
+      ["triangle", 392, 260, 0.7, 0.64],
+    ],
+  },
+  victory: {
     tones: [
       ["square", 523, 523, 0.12, 0],
       ["square", 659, 659, 0.12, 0.13],
@@ -93,26 +147,23 @@ const RECIPES: Readonly<Record<SoundEvent, Recipe>> = {
       ["square", 1047, 1047, 0.45, 0.39],
       ["triangle", 523, 523, 0.45, 0.39],
     ],
+    gain: 0.8,
   },
   turn: {
     tones: [
       ["triangle", 880, 880, 0.06, 0],
       ["triangle", 1175, 1175, 0.09, 0.07],
     ],
+    gain: 0.7,
   },
-  pick: { tones: [["square", 990, 1320, 0.07, 0]] },
-  ability: {
+  pick: { tones: [["square", 990, 1320, 0.07, 0]], gain: 0.6 },
+  special: {
     tones: [
       ["triangle", 660, 990, 0.1, 0],
       ["triangle", 990, 1480, 0.14, 0.08],
+      ["sine", 1480, 1980, 0.2, 0.16],
     ],
     noise: [0.2, 2600, 0],
-  },
-  heal: {
-    tones: [
-      ["sine", 520, 780, 0.15, 0],
-      ["sine", 780, 1040, 0.2, 0.12],
-    ],
   },
 };
 /* eslint-enable @typescript-eslint/no-magic-numbers */
@@ -144,11 +195,12 @@ export function createSoundPlayer(muted: boolean): SoundPlayer {
     const recipe = RECIPES[event];
     if (!silent && ctx !== null && ctx.state === "running") {
       const now = ctx.currentTime;
+      const loud = MASTER_GAIN * (recipe.gain ?? 1);
       for (const tone of recipe.tones ?? []) {
-        playTone(ctx, tone, now);
+        playTone(ctx, tone, now, loud);
       }
       if (recipe.noise !== undefined && noise !== null) {
-        playNoise(ctx, noise, recipe.noise, now);
+        playNoise(ctx, noise, recipe.noise, now, loud);
       }
     }
   };
@@ -163,7 +215,12 @@ export function createSoundPlayer(muted: boolean): SoundPlayer {
 }
 
 /** One oscillator note with a quick fade. */
-function playTone(ctx: AudioContext, tone: Tone, now: number): void {
+function playTone(
+  ctx: AudioContext,
+  tone: Tone,
+  now: number,
+  loud: number,
+): void {
   const [wave, from, to, length, delay] = tone;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -173,7 +230,7 @@ function playTone(ctx: AudioContext, tone: Tone, now: number): void {
     Math.max(1, to),
     now + delay + length,
   );
-  gain.gain.setValueAtTime(MASTER_GAIN, now + delay);
+  gain.gain.setValueAtTime(loud, now + delay);
   gain.gain.exponentialRampToValueAtTime(SILENCE, now + delay + length);
   osc.connect(gain).connect(ctx.destination);
   osc.start(now + delay);
@@ -186,6 +243,7 @@ function playNoise(
   buffer: AudioBuffer,
   noise: Noise,
   now: number,
+  loud: number,
 ): void {
   const [length, pitch, delay] = noise;
   const source = ctx.createBufferSource();
@@ -194,7 +252,7 @@ function playNoise(
   filter.type = "bandpass";
   filter.frequency.value = pitch;
   const gain = ctx.createGain();
-  gain.gain.setValueAtTime(MASTER_GAIN * NOISE_GAIN, now + delay);
+  gain.gain.setValueAtTime(loud * NOISE_GAIN, now + delay);
   gain.gain.exponentialRampToValueAtTime(SILENCE, now + delay + length);
   source.connect(filter).connect(gain).connect(ctx.destination);
   source.start(now + delay);

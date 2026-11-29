@@ -6,7 +6,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactElement } from "react";
-import { ABILITIES, characterById } from "@/games/wurfduell/engine/characters";
+import { SPECIALS, characterById } from "@/games/wurfduell/engine/characters";
 import {
   EMPTY_DUEL_STATS,
   abilitiesUsed,
@@ -112,7 +112,7 @@ export function DuelStatsView(): ReactElement {
               value={
                 ability === null
                   ? STATS_TEXTS.noValue
-                  : `${ABILITIES[ability].icon} ${ABILITIES[ability].name}`
+                  : `${SPECIALS[ability].icon} ${SPECIALS[ability].name}`
               }
             />
           </dl>

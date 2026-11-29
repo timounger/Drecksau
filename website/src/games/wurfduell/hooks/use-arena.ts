@@ -1,30 +1,26 @@
 /**
- * The living arena: the animation loop, the replay of every throw, and the
- * aiming by mouse, finger and keyboard.
+ * The living arena: the animation loop, the replay of every throw in 3D, the
+ * camera, and the aiming by drag, finger and keyboard.
  *
  * @module
  * @remarks
- * The match itself is handed in from outside - the single-player hook or the
- * online room - and only ever changes there. This hook watches it: whenever a
- * new throw appears in it, the throw is flown again here, step by step, with
- * the same engine that decided it, and the life bars drop the moment it lands.
- * Only once the mess has settled and the camera is back with the next thrower
- * does the hook say so, which is what the computer waits for before throwing
- * back.
+ * The match itself is handed in from outside - the local hook or the online
+ * room - and only ever changes there. This hook watches it: whenever a new
+ * throw appears in it, the throw is traced again with the very engine that
+ * decided it, and played back step by step - the flight, the hit, the push,
+ * the slide and the fall - against the real clock, so it looks the same at 30
+ * and at 144 frames a second. The HUD shows the numbers of the moment: the
+ * target's weakness grows the instant the throw lands, not before. Only once
+ * everything has come to rest does the hook report the throw as settled,
+ * which is what the computer and the hand-over between two players wait for.
  *
- * **The camera.** The field is far wider than the picture. While aiming, the
- * camera stands by the thrower; once the thing is in the air it follows it
- * across - and up, if it flies high - stays on the landing for a moment so the
- * hit and the flinch can be seen, then swings calmly over to whoever throws
- * next. It is worked out from the match alone, so both screens of an online
- * match make the same journey.
- *
- * Aiming: the arrow from the thrower's hand follows the pointer, which sets
- * the angle. Pressing starts the strength bar, which swings up to full and
- * back down again for as long as the button is held; letting go throws with
- * whatever strength it shows. Swinging rather than stopping at the top is on
- * purpose - a bar that waits at 100 % makes every throw a full one, and timing
- * the release is the skill.
+ * **Aiming** works like a slingshot: press anywhere on the field, pull back
+ * away from the opponent, and let go. The direction of the pull is the angle,
+ * its length the power; the arrow and the dotted path show both while
+ * pulling. A tap without a pull throws nothing. On the keyboard the arrows set
+ * the angle (up/down) and the power (left/right), holding the space bar swings
+ * the power up and down and letting go throws, Enter throws as set and S
+ * switches the special on or off.
  */
 "use client";
 
@@ -37,78 +33,94 @@ import {
   type RefObject,
 } from "react";
 import {
-  FIGHTER_X,
-  HAND_AHEAD,
-  HAND_HEIGHT,
-  WORLD_WIDTH,
-  facing,
+  PLATFORM_DEPTH,
+  PLATFORM_HEIGHT,
+  backEdgeX,
+  worldX,
 } from "@/games/wurfduell/engine/arena";
 import {
-  ABILITIES,
   characterById,
   itemFor,
+  specialOf,
 } from "@/games/wurfduell/engine/characters";
 import {
-  canUseAbility,
-  flightOf,
-  flightSetup,
+  MAX_WEAKNESS,
+  snapshotOf,
+  specialReady,
+  throwSetup,
+  traceOf,
 } from "@/games/wurfduell/engine/game";
 import {
   ANGLE_MAX,
   ANGLE_MIN,
+  HOP_DISTANCE,
   STEPS_PER_SECOND,
   previewPath,
-  type Flight,
+  type ThrowTrace,
 } from "@/games/wurfduell/engine/physics";
 import type {
-  AbilityId,
   DuelGame,
-  ItemId,
+  GuardKind,
   ThrowInput,
   ThrowRecord,
 } from "@/games/wurfduell/engine/types";
 import type { SoundPlayer } from "@/games/wurfduell/audio/sounds";
-import type {
-  Pose,
-  PoseKind,
-  Stain,
-} from "@/games/wurfduell/components/draw-fighters";
-import {
-  createEffects,
-  popup,
-  spawnImpact,
-  stepEffects,
-  type Effects,
-} from "@/games/wurfduell/components/effects";
-import {
-  GROUND_Y,
-  VIEW_WIDTH,
-  drawScene,
-  groundScreenY,
-  screenToWorld,
-  type Camera,
-  type Scene,
-  type SceneAim,
-} from "@/games/wurfduell/components/render";
-import type { CameraMode } from "@/games/wurfduell/settings/preferences";
-import { fitCanvas } from "@/lib/screen/fit-canvas";
 import { WURFDUELL_TEXTS as T } from "@/games/wurfduell/i18n/texts";
+import type { PoseKind } from "@/games/wurfduell/render3d/fighters";
+import type { QualityChoice } from "@/games/wurfduell/render3d/quality";
+import type {
+  FighterFrame,
+  Shot,
+  ViewStats,
+  WurfView,
+} from "@/games/wurfduell/render3d/view";
+import type { CameraMode } from "@/games/wurfduell/settings/preferences";
 
 /** What the arena needs from its owner. */
 export type ArenaOptions = {
   readonly game: DuelGame;
-  readonly names: readonly string[];
-  /** The seat this screen throws for, or null to only watch. */
-  readonly controlSeat: number | null;
+  /** The seats this screen throws for: none, one, or both at a shared device. */
+  readonly controlSeats: readonly number[];
   /** Called with a finished throw; the owner applies or sends it. */
   readonly onThrow: (input: ThrowInput) => void;
   readonly sound: SoundPlayer;
   /** Whether the camera follows the throw or shows the whole field. */
   readonly cameraMode: CameraMode;
-  /** Whether the dotted start of the arc is shown while charging. */
+  /** Whether the dotted start of the arc is shown while aiming. */
   readonly aimDots: boolean;
-  /** The picture's height in canvas units (wide or upright). */
-  readonly viewHeight: number;
+  /** How much the 3D view draws. */
+  readonly quality: QualityChoice;
+  /**
+   * Whether two players share this device: then every turn waits behind a
+   * hand-over prompt until the player on turn confirms it.
+   */
+  readonly handover: boolean;
+};
+
+/** One fighter's numbers as the HUD shows them right now. */
+export type HudFighter = {
+  readonly weakness: number;
+  readonly meter: number;
+  readonly ready: boolean;
+  readonly guard: GuardKind | null;
+  readonly iced: boolean;
+  readonly shaky: boolean;
+  readonly roundWins: number;
+  /** How close to the back edge, 0 to 1. */
+  readonly danger: number;
+};
+
+/** What the HUD shows right now. */
+export type HudState = {
+  readonly fighters: readonly HudFighter[];
+  /** Whether a throw is being played back. */
+  readonly flying: boolean;
+  /** A big word over the field ("Runde 2"), or null. */
+  readonly banner: string | null;
+  /** The round, the throw of the round and the wind shown. */
+  readonly round: number;
+  readonly turnNumber: number;
+  readonly wind: number;
 };
 
 /** What the arena hands back to the screen around it. */
@@ -116,22 +128,25 @@ export type Arena = {
   readonly canvasRef: RefObject<HTMLCanvasElement | null>;
   /** The aimed angle, in degrees. */
   readonly angle: number;
-  /** The ability armed for the next throw, if any. */
-  readonly armed: AbilityId | null;
-  /** Arms an ability, or disarms it when it is armed already. */
-  readonly toggleAbility: (ability: AbilityId) => void;
+  /** The aimed power, 0 to 1. */
+  readonly power: number;
+  /** Whether the special goes with the next throw. */
+  readonly special: boolean;
+  /** Switches the special for the next throw on or off. */
+  readonly toggleSpecial: () => void;
   /** Whether this screen may throw right now. */
   readonly canAim: boolean;
-  /** Whether the strength bar is running. */
-  readonly charging: boolean;
-  /** Whether the thrower here has flour in the eyes this turn. */
-  readonly blind: boolean;
+  /** Whether a pull or a keyboard swing is under way. */
+  readonly pulling: boolean;
   /** The id of the last throw whose animation has finished. */
   readonly settledId: number;
-  /** Starts the strength bar (button or key pressed). */
-  readonly startCharge: () => void;
-  /** Throws with the strength the bar shows (button or key let go). */
-  readonly release: () => void;
+  readonly hud: HudState;
+  /** Whether WebGL could not be started. */
+  readonly noGl: boolean;
+  /** Whether the device waits to be handed to the player on turn. */
+  readonly waitingHand: boolean;
+  /** The player on turn has the device: the controls open. */
+  readonly takeHand: () => void;
   readonly pointer: {
     readonly onPointerDown: (
       event: ReactPointerEvent<HTMLCanvasElement>,
@@ -144,101 +159,98 @@ export type Arena = {
   };
 };
 
-/** Where the angle starts before anybody has touched it. */
-const START_ANGLE = 45;
+/** How long the arm winds up before the thing leaves the hand. */
+const RELEASE_DELAY = 0.22;
 
-/** How long the strength bar takes from empty to full, in seconds. */
-export const CHARGE_RISE_SECONDS = 1.4;
+/** Where the angle and the power start before anybody has touched them. */
+const START_ANGLE = 35;
+const START_POWER = 0.6;
 
-/** How much of the windless arc the aiming help shows without an ability. */
-const PREVIEW_SHARE = 0.3;
+/** The weakest pull that still throws; anything less was a tap. */
+const MIN_POWER = 0.05;
 
-/** How long the arm swings before the thing leaves the hand, in seconds. */
-const RELEASE_DELAY = 0.12;
+/** How long the space bar takes to swing the power from empty to full. */
+const SWING_SECONDS = 1.2;
 
-/** How long the camera stays on the landing, in seconds. */
-const SETTLE_SECONDS = 1.1;
-/** ... and after a knockout, so the fall can be watched. */
-const KNOCKOUT_SETTLE_SECONDS = 2.2;
+/** How long the field rests after a throw, and after a fall. */
+const REST_SECONDS = 0.7;
+const FALL_REST_SECONDS = 1.3;
+/** How long the round banner shows before the next round. */
+const BANNER_SECONDS = 1.9;
 
-/** How far ahead of the thrower the camera stands while aiming. */
-const AIM_LEAD = 280;
+/** How long a throw or a hit pose plays before standing again. */
+const POSE_SECONDS = 1.1;
 
-/** How quickly the camera catches up: following a throw, and panning. */
-const FOLLOW_RATE = 6;
-const PAN_RATE = 3.2;
+/** Above this the target counts as sliding (m/s), for the dust and the pose. */
+const SLIDE_SPEED = 0.25;
 
-/** How close the camera must be to its rest to count as arrived. */
-const ARRIVED = 30;
+/** How much of the arc the aiming help shows. */
+const PREVIEW_SHARE = 0.38;
 
-/** How much room a high throw keeps above it, in canvas units. */
-const HEADROOM = 150;
+/** The pull, in CSS pixels, that means full power - within these bounds. */
+const PULL_SHARE = 0.32;
+const PULL_MIN = 110;
+const PULL_MAX = 280;
 
-/** Extra field shown beyond both fighters in the overview. */
-const OVERVIEW_MARGIN = 300;
-
-/** How far the camera may look past the field's ends. */
-const EDGE_SLACK = 60;
-
-/** How long a throw or a flinch is shown before standing again. */
-const POSE_SECONDS = 0.9;
-
-/** How long the white trail waits before it runs down, in seconds. */
-const TRAIL_HOLD_SECONDS = 0.45;
-/** How fast it then runs down, in life points per second. */
-const TRAIL_SPEED = 70;
-
-/** Longest frame step the effects take, so a hidden tab does not explode. */
-const MAX_FRAME_SECONDS = 0.05;
-
-/** Keyboard steps of the angle: fine and with Shift. */
+/** Keyboard steps: angle in degrees and power, fine and with Shift. */
 const ANGLE_STEP = 1;
 const ANGLE_STEP_BIG = 5;
+const POWER_STEP = 0.02;
+const POWER_STEP_BIG = 0.1;
 
 /** Rounding of what is sent, so the wire carries short numbers. */
 const ANGLE_PRECISION = 10;
 const POWER_PRECISION = 1000;
 
-/** Below this shown width, in CSS pixels, the bars and names grow. */
-const HUD_REFERENCE_PX = 640;
-/** ... but never more than this. */
-const MAX_HUD_SCALE = 1.6;
+/** Longest frame step the effects take, so a hidden tab does not explode. */
+const MAX_FRAME_SECONDS = 0.05;
 
-/** Milliseconds in a second. */
+/** The camera boxes. */
+const FIELD_MARGIN = 0.8;
+const VIEW_BELOW = 1.3;
+const VIEW_ABOVE = 3.6;
+const FOLLOW_HALF = 7;
+const TARGET_HALF = 4.5;
+const CAMERA_CALM = 2.4;
+const CAMERA_FOLLOW = 3.4;
+
+/** Where the words pop up above the feet. */
+const POPUP_HEIGHT = 2.3;
+const POPUP_LINE = 0.5;
+
+/** How dusty a slide is, puffs per second. */
+const DUST_RATE = 22;
+
+/** Colours of the words. */
+const WEAKEN_COLOR = "#fca5a5";
+const HEAD_COLOR = "#fde047";
+const SPECIAL_COLOR = "#c4b5fd";
+const DODGE_COLOR = "#7dd3fc";
+const FALL_COLOR = "#f87171";
+
+/** Milliseconds in a second; degrees in half a turn; a whole in per cent. */
 const MS_PER_SECOND = 1000;
-
-/** Degrees in half a turn. */
 const HALF_TURN_DEGREES = 180;
+const PERCENT = 100;
 
-/** The most stains that stick to one fighter. */
-const MAX_STAINS = 4;
-
-/** Where above a fighter's feet the ability names pop up. */
-const POPUP_HEIGHT = 170;
-
-/** How far a second popped-up word sits below the first. */
-const POPUP_LINE = 36;
-
-/** Colours of the words that pop up. */
-const HEAL_COLOR = "#22c55e";
-const BURN_COLOR = "#f97316";
-const ABILITY_COLOR = "#fde047";
-const FREEZE_COLOR = "#7dd3fc";
-
-/** A throw being replayed. */
+/** A throw being played back. */
 type Replay = {
   readonly record: ThrowRecord;
-  readonly flight: Flight;
-  /** When the thing leaves the hand, in seconds on the view's clock. */
-  readonly start: number;
-  /** How many impacts have been shown. */
-  shown: number;
-  /** Life points already shown as lost to the hit. */
-  damageShown: number;
-  /** Whether the burn afterwards has been shown. */
-  burnShown: boolean;
-  /** When the next turn may begin, once known. */
-  settleAt: number | null;
+  readonly trace: ThrowTrace;
+  /** When the thing leaves the hand, on the view's clock. */
+  readonly release: number;
+  /** Whether the game was already in a new round when this was decided. */
+  readonly roundChanged: boolean;
+  impactShown: boolean;
+  dodgeShown: boolean;
+  fallShown: boolean;
+  landShown: boolean;
+  releaseShown: boolean;
+  /** When everything has come to rest, once known. */
+  restAt: number | null;
+  /** When the next round's banner ends, for a fall that is not the last. */
+  bannerUntil: number | null;
+  dust: number;
 };
 
 /** One fighter's pose, as remembered between frames. */
@@ -248,36 +260,26 @@ type PoseMemory = { kind: PoseKind; since: number };
 type ViewState = {
   replay: Replay | null;
   poses: PoseMemory[];
-  stains: Stain[][];
-  effects: Effects;
   seenId: number;
-  round: number;
-  /** When the end of the match was first shown. */
-  overSince: number | null;
-  /** The white trail behind each life bar, and how long it still waits. */
-  trail: number[];
-  trailHold: number[];
-  /** The life points each bar showed last frame. */
-  lastHp: number[];
-  /** The arc last worked out, and what it was for. */
+  match: string;
+  overShown: boolean;
   previewKey: string;
   preview: readonly number[];
-  /** Where the camera is. */
-  cam: { x: number; lift: number };
-  /** A throw that has landed while the camera still swings back. */
-  pendingSettle: number | null;
-  /** Where the last piece came down, for the camera to rest on. */
-  impactX: number | null;
+  /** Swing of the space bar: when it started, or null. */
+  swingStart: number | null;
+  hudKey: string;
+  /** Where the one who fell off lies, once the match is over. */
+  fallen: { readonly seat: number; readonly x: number } | null;
 };
 
 /** What the loop needs from React, refreshed after every render. */
 type Latest = {
   options: ArenaOptions;
   angle: number;
-  armed: AbilityId | null;
+  power: number;
+  special: boolean;
   canAim: boolean;
-  blind: boolean;
-  chargeStart: number | null;
+  pulling: boolean;
   clock: number;
 };
 
@@ -285,55 +287,69 @@ type Latest = {
  * Runs the arena.
  *
  * @param options - the match and what may be done with it here
- * @returns the canvas ref, the aim and the input handlers
+ * @returns the canvas ref, the aim, the HUD numbers and the input handlers
  */
 export function useArena(options: ArenaOptions): Arena {
-  const { game, controlSeat, sound } = options;
+  const { game, controlSeats } = options;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewRef = useRef<WurfView | null>(null);
   const currentId = game.lastThrow?.id ?? 0;
   const [settledId, setSettledId] = useState(currentId);
   const [angle, setAngle] = useState(START_ANGLE);
-  const [armed, setArmed] = useState<AbilityId | null>(null);
-  const [charging, setCharging] = useState(false);
+  const [power, setPower] = useState(START_POWER);
+  const [special, setSpecial] = useState(false);
+  const [pulling, setPulling] = useState(false);
   const [sentFor, setSentFor] = useState<number | null>(null);
+  const [noGl, setNoGl] = useState(false);
+  const [handedFor, setHandedFor] = useState<string | null>(null);
+  const [hud, setHud] = useState<HudState>(() => hudOf(null, game, 0));
   const view = useRef<ViewState>(freshView(game, currentId));
+  const pull = useRef<{ x: number; y: number; reach: number } | null>(null);
+  const fps = useRef({ frames: 0, since: 0, value: 0 });
   const latest = useRef<Latest>({
     options,
     angle,
-    armed,
+    power,
+    special,
     canAim: false,
-    blind: false,
-    chargeStart: null,
+    pulling: false,
     clock: 0,
   });
 
+  const handKey = `${game.seed}-${game.table}-${currentId}`;
+  const waitingHand =
+    options.handover &&
+    game.phase === "throw" &&
+    settledId === currentId &&
+    handedFor !== handKey;
   const canAim =
     game.phase === "throw" &&
-    controlSeat === game.turn &&
+    controlSeats.includes(game.turn) &&
     settledId === currentId &&
-    sentFor !== currentId;
-  const blind =
-    canAim && controlSeat !== null && game.players[controlSeat].status.blind;
+    sentFor !== currentId &&
+    !waitingHand;
 
   useEffect(() => {
     latest.current = {
       ...latest.current,
       options,
       angle,
-      armed,
+      power,
+      special,
       canAim,
-      blind,
+      pulling,
     };
   });
 
-  // A fresh turn starts with nothing armed and no bar running.
+  // A fresh turn starts with the special off and nothing being pulled.
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- resetting the controls when a turn begins */
-    setArmed(null);
-    setCharging(false);
+    setSpecial(false);
+    setPulling(false);
     /* eslint-enable react-hooks/set-state-in-effect */
-    latest.current.chargeStart = null;
-  }, [currentId, game.round]);
+    pull.current = null;
+    view.current.swingStart = null;
+  }, [currentId, game.round, game.table]);
 
   // The little "your turn" chime.
   useEffect(() => {
@@ -344,21 +360,57 @@ export function useArena(options: ArenaOptions): Arena {
 
   // A new throw, or a new match, appearing in the state.
   const record = game.lastThrow;
+  const matchKey = `${game.seed}-${game.table}`;
   useEffect(() => {
     const state = view.current;
     const now = latest.current.clock;
-    if (game.round !== state.round) {
+    if (matchKey !== state.match) {
       view.current = freshView(game, currentId);
+      viewRef.current?.clean();
       setSettledId(currentId);
     } else if (record !== null && record.id > state.seenId) {
       state.seenId = record.id;
       state.replay = startReplay(game, record, now);
       state.poses[record.by] = { kind: "throw", since: now };
-      announceThrow(state, latest.current.options, record);
+      if (record.input.special) {
+        announceSpecial(viewRef.current, game, record, latest.current.options);
+      }
     }
-    // Only a new throw or a new round restarts anything here.
+    // Only a new throw or a new match restarts anything here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentId, game.round]);
+  }, [currentId, matchKey]);
+
+  // The 3D view: loaded on demand, rebuilt for a new light or quality, and
+  // freed with the GPU memory when the arena goes.
+  const scenery = game.scenery;
+  const quality = options.quality;
+  useEffect(() => {
+    let dropped = false;
+    const canvas = canvasRef.current;
+    if (canvas !== null) {
+      Promise.all([
+        import("@/games/wurfduell/render3d/view"),
+        import("@/games/wurfduell/render3d/quality"),
+      ])
+        .then(([{ createWurfView }, { pickQuality }]) => {
+          if (!dropped) {
+            const made = createWurfView(canvas, scenery, pickQuality(quality));
+            viewRef.current = made;
+            setNoGl(made === null);
+          }
+        })
+        .catch(() => {
+          if (!dropped) {
+            setNoGl(true);
+          }
+        });
+    }
+    return () => {
+      dropped = true;
+      viewRef.current?.dispose();
+      viewRef.current = null;
+    };
+  }, [scenery, quality]);
 
   // The animation loop.
   useEffect(() => {
@@ -370,168 +422,206 @@ export function useArena(options: ArenaOptions): Arena {
       last = time;
       const clock = (time - origin) / MS_PER_SECOND;
       latest.current.clock = clock;
-      const settled = advanceView(
-        view.current,
-        latest.current.options,
-        clock,
-        dt,
-      );
+      countFrame(fps.current, clock);
+      const state = view.current;
+      const now = latest.current;
+      swingPower(state, now, clock, setPower);
+      const settled = advance(state, now.options, viewRef.current, clock, dt);
       if (settled !== null) {
         setSettledId(settled);
       }
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext("2d") ?? null;
-      if (canvas !== null && ctx !== null) {
-        const scale = fitCanvas(
-          canvas,
-          VIEW_WIDTH,
-          latest.current.options.viewHeight,
-        );
-        ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        const hudScale = Math.min(
-          MAX_HUD_SCALE,
-          Math.max(1, HUD_REFERENCE_PX / Math.max(1, canvas.clientWidth)),
-        );
-        drawScene(ctx, {
-          ...sceneOf(view.current, latest.current, clock),
-          hudScale,
-        });
+      const shown = hudOf(state.replay, now.options.game, clock);
+      const key = JSON.stringify(shown);
+      if (key !== state.hudKey) {
+        state.hudKey = key;
+        setHud(shown);
       }
+      viewRef.current?.render(frameOf(state, now, clock, dt));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  const startCharge = useCallback(() => {
+  const throwNow = useCallback((asked: number) => {
     const now = latest.current;
-    now.options.sound.resume();
-    if (now.canAim && now.chargeStart === null) {
-      now.chargeStart = now.clock;
-      setCharging(true);
-    }
-  }, []);
-
-  const release = useCallback(() => {
-    const now = latest.current;
-    if (now.canAim && now.chargeStart !== null) {
-      const power = chargeAt(now.chargeStart, now.clock);
-      now.chargeStart = null;
-      setCharging(false);
+    if (now.canAim && asked >= MIN_POWER) {
       setSentFor(now.options.game.lastThrow?.id ?? 0);
+      now.canAim = false;
       now.options.onThrow({
         angle: Math.round(now.angle * ANGLE_PRECISION) / ANGLE_PRECISION,
-        power: Math.round(power * POWER_PRECISION) / POWER_PRECISION,
-        ability: now.armed,
+        power:
+          Math.round(Math.min(1, asked) * POWER_PRECISION) / POWER_PRECISION,
+        special: now.special,
       });
     }
   }, []);
 
-  const toggleAbility = useCallback((ability: AbilityId) => {
+  const toggleSpecial = useCallback(() => {
     const { options: current, canAim: may } = latest.current;
-    const seat = current.controlSeat;
-    if (may && seat !== null && canUseAbility(current.game, seat, ability)) {
+    if (may && specialReady(current.game, current.game.turn)) {
       current.sound.play("pick");
-      setArmed((now) => (now === ability ? null : ability));
+      setSpecial((on) => !on);
     }
   }, []);
 
-  const abilityAt = useCallback((index: number): AbilityId | null => {
-    const { game: match, controlSeat: seat } = latest.current.options;
-    const character = seat === null ? null : match.players[seat].character;
-    return character === null
-      ? null
-      : (characterById(character).abilities[index] ?? null);
-  }, []);
-
-  useKeyboard(canAim, setAngle, abilityAt, toggleAbility, startCharge, release);
-
-  const aimAt = (event: ReactPointerEvent<HTMLCanvasElement>) => {
-    if (canAim && controlSeat !== null) {
-      const box = event.currentTarget.getBoundingClientRect();
-      const { x, y } = screenToWorld(
-        cameraOf(view.current, options),
-        options.viewHeight,
-        ((event.clientX - box.left) / box.width) * VIEW_WIDTH,
-        ((event.clientY - box.top) / box.height) * options.viewHeight,
-      );
-      const size = characterById(
-        game.players[controlSeat].character ?? "koch",
-      ).size;
-      setAngle(pointAngle(controlSeat, size, x, y));
-    }
-  };
+  useKeyboard(
+    canAim,
+    setAngle,
+    setPower,
+    toggleSpecial,
+    throwNow,
+    view,
+    latest,
+  );
 
   const pointer = {
     onPointerDown: (event: ReactPointerEvent<HTMLCanvasElement>) => {
-      sound.resume();
+      options.sound.resume();
       if (canAim) {
+        const box = event.currentTarget.getBoundingClientRect();
         event.currentTarget.setPointerCapture(event.pointerId);
-        aimAt(event);
-        startCharge();
+        pull.current = {
+          x: event.clientX,
+          y: event.clientY,
+          reach: Math.min(
+            PULL_MAX,
+            Math.max(PULL_MIN, Math.min(box.width, box.height) * PULL_SHARE),
+          ),
+        };
+        setPulling(true);
+        setPower(0);
+        latest.current.power = 0;
       }
     },
-    onPointerMove: aimAt,
-    onPointerUp: release,
-    onPointerCancel: () => {
-      latest.current.chargeStart = null;
-      setCharging(false);
+    onPointerMove: (event: ReactPointerEvent<HTMLCanvasElement>) => {
+      const from = pull.current;
+      if (from !== null && canAim) {
+        const way = game.turn === 0 ? 1 : -1;
+        const dx = (from.x - event.clientX) * way;
+        const dy = event.clientY - from.y;
+        const reach = Math.hypot(dx, dy);
+        const degrees = (Math.atan2(dy, dx) * HALF_TURN_DEGREES) / Math.PI;
+        if (reach > 2) {
+          const next = Math.min(ANGLE_MAX, Math.max(ANGLE_MIN, degrees));
+          setAngle(next);
+          latest.current.angle = next;
+        }
+        const strength = Math.min(1, reach / from.reach);
+        setPower(strength);
+        latest.current.power = strength;
+      }
     },
+    onPointerUp: () => {
+      if (pull.current !== null) {
+        pull.current = null;
+        setPulling(false);
+        throwNow(latest.current.power);
+      }
+    },
+    onPointerCancel: () => {
+      pull.current = null;
+      setPulling(false);
+    },
+  };
+
+  // A handle for the browser scripts that check the game. Development only.
+  useEffect(() => {
+    const debug = process.env.NODE_ENV !== "production";
+    if (debug) {
+      Object.assign(window, {
+        wurfArena: {
+          fps: () => fps.current.value,
+          stats: (): ViewStats | null => viewRef.current?.stats() ?? null,
+          canAim: () => latest.current.canAim,
+          aim: (a: number, p: number, s: boolean) => {
+            latest.current.angle = a;
+            latest.current.special = s;
+            throwNow(p);
+          },
+        },
+      });
+    }
+    return () => {
+      if (debug) {
+        Reflect.deleteProperty(window, "wurfArena");
+      }
+    };
+  }, [throwNow]);
+
+  const takeHand = () => {
+    options.sound.resume();
+    setHandedFor(handKey);
   };
 
   return {
     canvasRef,
+    waitingHand,
+    takeHand,
     angle,
-    armed,
-    toggleAbility,
+    power,
+    special,
+    toggleSpecial,
     canAim,
-    charging,
-    blind,
+    pulling,
     settledId,
-    startCharge,
-    release,
+    hud,
+    noGl,
     pointer,
   };
 }
 
 /**
- * The strength the bar shows after being held for a while.
+ * The power the space bar shows after being held for a while.
  *
  * @param start - when the press began, in seconds
  * @param now - the moment asked about, in seconds
  * @returns 0 to 1, rising to full and falling back again
  */
-export function chargeAt(start: number, now: number): number {
-  const phase = ((now - start) / CHARGE_RISE_SECONDS) % 2;
+export function swingAt(start: number, now: number): number {
+  const phase = ((now - start) / SWING_SECONDS) % 2;
   return phase <= 1 ? phase : 2 - phase;
 }
 
-/**
- * The angle from a fighter's hand to a point on the field.
- *
- * @param seat - the thrower
- * @param size - their size
- * @param x - the point, in world units
- * @param y - the point's height, in world units
- * @returns degrees, clamped to what a throw may have
- */
-function pointAngle(seat: number, size: number, x: number, y: number): number {
-  const handX = FIGHTER_X[seat] + facing(seat) * HAND_AHEAD;
-  const handY = HAND_HEIGHT * size;
-  const degrees =
-    (Math.atan2(y - handY, (x - handX) * facing(seat)) * HALF_TURN_DEGREES) /
-    Math.PI;
-  return Math.min(ANGLE_MAX, Math.max(ANGLE_MIN, degrees));
+/* eslint-disable @typescript-eslint/no-magic-numbers -- the playback's
+   small tuning values: heights in metres, shares and timings in seconds */
+
+/** Counts frames for the frame rate the debug handle reports. */
+function countFrame(
+  meter: { frames: number; since: number; value: number },
+  clock: number,
+): void {
+  meter.frames += 1;
+  if (clock - meter.since >= 1) {
+    meter.value = meter.frames / (clock - meter.since);
+    meter.frames = 0;
+    meter.since = clock;
+  }
 }
 
-/** The arrow keys, the space bar and the number keys. */
+/** Moves the keyboard's swinging power on. */
+function swingPower(
+  state: ViewState,
+  now: Latest,
+  clock: number,
+  setPower: (power: number) => void,
+): void {
+  if (state.swingStart !== null && now.canAim) {
+    const value = swingAt(state.swingStart, clock);
+    now.power = value;
+    setPower(value);
+  }
+}
+
+/** The arrow keys, the space bar, Enter and S. */
 function useKeyboard(
   canAim: boolean,
   setAngle: (change: (angle: number) => number) => void,
-  abilityAt: (index: number) => AbilityId | null,
-  toggleAbility: (ability: AbilityId) => void,
-  startCharge: () => void,
-  release: () => void,
+  setPower: (change: (power: number) => number) => void,
+  toggleSpecial: () => void,
+  throwNow: (power: number) => void,
+  view: RefObject<ViewState>,
+  latest: RefObject<Latest>,
 ): void {
   useEffect(() => {
     const typing = (event: KeyboardEvent) => {
@@ -544,40 +634,64 @@ function useKeyboard(
       );
     };
     const onDown = (event: KeyboardEvent) => {
-      const step = event.shiftKey ? ANGLE_STEP_BIG : ANGLE_STEP;
-      let handled = canAim && !typing(event);
+      const big = event.shiftKey;
+      const handled = canAim && !typing(event);
       if (handled) {
         switch (event.key) {
           case "ArrowUp":
-            setAngle((a) => Math.min(ANGLE_MAX, a + step));
+            setAngle((a) =>
+              Math.min(ANGLE_MAX, a + (big ? ANGLE_STEP_BIG : ANGLE_STEP)),
+            );
             break;
           case "ArrowDown":
-            setAngle((a) => Math.max(ANGLE_MIN, a - step));
+            setAngle((a) =>
+              Math.max(ANGLE_MIN, a - (big ? ANGLE_STEP_BIG : ANGLE_STEP)),
+            );
+            break;
+          case "ArrowRight":
+            setPower((p) =>
+              Math.min(1, p + (big ? POWER_STEP_BIG : POWER_STEP)),
+            );
+            break;
+          case "ArrowLeft":
+            setPower((p) =>
+              Math.max(0, p - (big ? POWER_STEP_BIG : POWER_STEP)),
+            );
             break;
           case " ":
-          case "Enter":
-            if (!event.repeat) {
-              startCharge();
+            if (!event.repeat && view.current.swingStart === null) {
+              view.current.swingStart = latest.current.clock;
             }
             break;
-          default: {
-            // The number keys arm the abilities, in button order.
-            const ability = abilityAt(Number.parseInt(event.key, 10) - 1);
-            handled = ability !== null;
-            if (ability !== null) {
-              toggleAbility(ability);
+          case "Enter":
+            if (!event.repeat) {
+              throwNow(latest.current.power);
             }
-          }
+            break;
+          case "s":
+          case "S":
+            if (!event.repeat) {
+              toggleSpecial();
+            }
+            break;
+          default:
+            break;
         }
       }
-      if (handled) {
+      if (
+        handled &&
+        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(
+          event.key,
+        )
+      ) {
         event.preventDefault();
       }
     };
     const onUp = (event: KeyboardEvent) => {
-      if ((event.key === " " || event.key === "Enter") && !typing(event)) {
+      if (event.key === " " && view.current.swingStart !== null) {
         event.preventDefault();
-        release();
+        view.current.swingStart = null;
+        throwNow(latest.current.power);
       }
     };
     window.addEventListener("keydown", onDown);
@@ -586,466 +700,644 @@ function useKeyboard(
       window.removeEventListener("keydown", onDown);
       window.removeEventListener("keyup", onUp);
     };
-  }, [canAim, setAngle, abilityAt, toggleAbility, startCharge, release]);
+  }, [canAim, setAngle, setPower, toggleSpecial, throwNow, view, latest]);
 }
 
 /** A view with nothing in the air, matching a match as it is. */
 function freshView(game: DuelGame, seenId: number): ViewState {
-  const hp = game.players.map((player) => player.hp);
   return {
-    cam: { x: restX(game, null), lift: 0 },
-    pendingSettle: null,
-    impactX: null,
     replay: null,
     poses: [
       { kind: "idle", since: 0 },
       { kind: "idle", since: 0 },
     ],
-    stains: [[], []],
-    effects: createEffects(),
     seenId,
-    round: game.round,
-    overSince: null,
-    trail: [...hp],
-    trailHold: [0, 0],
-    lastHp: [...hp],
+    match: `${game.seed}-${game.table}`,
+    overShown: false,
     previewKey: "",
     preview: [],
+    swingStart: null,
+    hudKey: "",
+    fallen: null,
   };
 }
 
-/** Starts flying a throw again for the eye. */
+/** Starts playing a throw back. */
 function startReplay(game: DuelGame, record: ThrowRecord, now: number): Replay {
   return {
     record,
-    flight: flightOf(game, record),
-    start: now + RELEASE_DELAY,
-    shown: 0,
-    damageShown: 0,
-    burnShown: false,
-    settleAt: null,
+    trace: traceOf(game, record),
+    release: now + RELEASE_DELAY,
+    roundChanged: record.round !== game.round,
+    impactShown: false,
+    dodgeShown: false,
+    fallShown: false,
+    landShown: false,
+    releaseShown: false,
+    restAt: null,
+    bannerUntil: null,
+    dust: 0,
   };
 }
 
-/** The sound and the words when a throw leaves the hand. */
-function announceThrow(
-  state: ViewState,
-  options: ArenaOptions,
+/** The sparkle, the word and the chime of a special. */
+function announceSpecial(
+  view: WurfView | null,
+  game: DuelGame,
   record: ThrowRecord,
+  options: ArenaOptions,
 ): void {
-  const x = FIGHTER_X[record.by];
-  options.sound.play("throw");
-  if (record.input.ability !== null) {
-    options.sound.play("ability");
-    popup(
-      state.effects,
-      x,
-      GROUND_Y - POPUP_HEIGHT,
-      ABILITIES[record.input.ability].name,
-      ABILITY_COLOR,
-      false,
-    );
-  }
-  if (record.heal > 0) {
-    options.sound.play("heal");
-    popup(
-      state.effects,
-      x,
-      GROUND_Y - POPUP_HEIGHT + POPUP_LINE,
-      `+${record.heal}`,
-      HEAL_COLOR,
-      true,
-    );
-  }
+  const def = specialOf(
+    characterById(game.players[record.by].character ?? "koch"),
+  );
+  const x = worldX(record.by, record.before[record.by].back);
+  options.sound.play("special");
+  view?.effects.sparkle(x, PLATFORM_HEIGHT, SPECIAL_COLOR);
+  view?.effects.popup(
+    x,
+    PLATFORM_HEIGHT + POPUP_HEIGHT + POPUP_LINE,
+    `${def.icon} ${def.name}!`,
+    SPECIAL_COLOR,
+    true,
+  );
 }
 
 /**
- * Moves the view on by one frame.
+ * Moves the playback on by one frame and sets off what happens in it.
  *
  * @returns the id of a throw that has just settled, or null
  */
-function advanceView(
+function advance(
   state: ViewState,
   options: ArenaOptions,
+  view: WurfView | null,
   clock: number,
   dt: number,
 ): number | null {
   let settled: number | null = null;
-  stepEffects(state.effects, dt, GROUND_Y);
   const replay = state.replay;
+  const game = options.game;
   if (replay !== null) {
-    const step = (clock - replay.start) * STEPS_PER_SECOND;
-    const impacts = replay.flight.impacts;
-    while (
-      replay.shown < impacts.length &&
-      impacts[replay.shown].step <= step
-    ) {
-      showImpact(state, options, replay, impacts[replay.shown], clock);
-      replay.shown += 1;
+    const step = (clock - replay.release) * STEPS_PER_SECOND;
+    showMoments(state, replay, options, view, clock, step, dt);
+    if (replay.restAt === null && step >= replay.trace.steps) {
+      replay.restAt =
+        clock + (replay.trace.fell ? FALL_REST_SECONDS : REST_SECONDS);
     }
-    if (replay.settleAt === null && step >= replay.flight.steps) {
-      finishFlight(state, options, replay, clock);
-    }
-    if (replay.settleAt !== null && clock >= replay.settleAt) {
-      state.pendingSettle = replay.record.id;
-      state.replay = null;
-      if (replay.record.knockout) {
-        options.sound.play("win");
+    if (replay.restAt !== null && clock >= replay.restAt) {
+      if (replay.record.fell && !replay.record.matchOver) {
+        if (replay.bannerUntil === null) {
+          replay.bannerUntil = clock + BANNER_SECONDS;
+          options.sound.play("round");
+        } else if (clock >= replay.bannerUntil) {
+          view?.clean();
+          state.poses = [
+            { kind: "idle", since: clock },
+            { kind: "idle", since: clock },
+          ];
+          settled = replay.record.id;
+          state.replay = null;
+        }
+      } else {
+        if (replay.record.fell) {
+          const at = replay.trace.target;
+          state.fallen = { seat: 1 - replay.record.by, x: at[at.length - 2] };
+        }
+        settled = replay.record.id;
+        state.replay = null;
       }
     }
   }
-  const arrived = stepCamera(state, options, clock, dt);
-  if (state.pendingSettle !== null && arrived) {
-    settled = state.pendingSettle;
-    state.pendingSettle = null;
-  }
-  if (
-    options.game.phase === "over" &&
-    state.replay === null &&
-    state.overSince === null
-  ) {
-    // Given up, or opened on an already finished match.
-    state.overSince = clock;
-    const winner = options.game.winner ?? 0;
+  if (game.phase === "over" && state.replay === null && !state.overShown) {
+    state.overShown = true;
+    const winner = game.winner ?? 0;
     state.poses[winner] = { kind: "win", since: clock };
-    if (options.game.endReason === "ko") {
-      state.poses[1 - winner] = { kind: "ko", since: clock };
+    state.poses[1 - winner] = {
+      kind: game.endReason === "fall" ? "mud" : "lose",
+      since: clock,
+    };
+    if (game.endReason === "fall" && state.fallen === null) {
+      state.fallen = { seat: 1 - winner, x: fallenX(1 - winner, game) };
     }
+    const seats = options.controlSeats;
+    const cheer = seats.length !== 1 || seats.includes(winner);
+    options.sound.play(cheer ? "victory" : "defeat");
   }
-  stepTrails(state, options.game, clock, dt);
   return settled;
 }
 
-/** Everything that happens once the last piece is down. */
-function finishFlight(
+/** Sets off the release, the dodge, the impact, the slide and the fall. */
+function showMoments(
   state: ViewState,
-  options: ArenaOptions,
   replay: Replay,
+  options: ArenaOptions,
+  view: WurfView | null,
   clock: number,
+  step: number,
+  dt: number,
 ): void {
-  const record = replay.record;
-  replay.settleAt =
-    clock + (record.knockout ? KNOCKOUT_SETTLE_SECONDS : SETTLE_SECONDS);
-  // Whatever the replay did not pin on a piece is still lost now.
-  replay.damageShown = record.damage;
-  replay.burnShown = true;
-  if (record.burnSeat !== null && record.burn > 0) {
-    popup(
-      state.effects,
-      FIGHTER_X[record.burnSeat],
-      GROUND_Y - POPUP_HEIGHT + POPUP_LINE,
-      T.burnPopup(record.burn),
-      BURN_COLOR,
-      true,
-    );
-    options.sound.play("ouch");
+  const { record, trace } = replay;
+  const target = 1 - record.by;
+  const sound = options.sound;
+  if (!replay.releaseShown && step >= 0) {
+    replay.releaseShown = true;
+    sound.play("throw");
+    sound.play("flight");
   }
-  if (record.frozen) {
-    popup(
-      state.effects,
-      FIGHTER_X[1 - record.by],
-      GROUND_Y - POPUP_HEIGHT,
-      T.frozenPopup,
-      FREEZE_COLOR,
+  if (
+    !replay.dodgeShown &&
+    trace.dodgeStep !== null &&
+    step >= trace.dodgeStep
+  ) {
+    replay.dodgeShown = true;
+    sound.play("dodge");
+    state.poses[target] = {
+      kind: trace.dodge === "leap" ? "salto" : "hop",
+      since: clock,
+    };
+    const [x, y] = pointAt(trace.target, trace.dodgeStep);
+    view?.effects.popup(
+      x,
+      y + POPUP_HEIGHT,
+      trace.dodge === "leap" ? T.leapPopup : T.hopPopup,
+      DODGE_COLOR,
       false,
     );
   }
-  if (record.knockout) {
-    const loser = 1 - (options.game.winner ?? record.by);
-    state.poses[loser] = { kind: "ko", since: clock };
-    state.poses[1 - loser] = { kind: "win", since: clock };
-    state.overSince = clock;
-    options.sound.play("ko");
+  if (!replay.impactShown && step >= trace.endStep) {
+    replay.impactShown = true;
+    showImpact(state, replay, options, view, clock);
+  }
+  if (replay.impactShown && !trace.fell) {
+    slideDust(replay, view, step, dt);
+  }
+  if (!replay.fallShown && trace.fellStep !== null && step >= trace.fellStep) {
+    replay.fallShown = true;
+    state.poses[target] = { kind: "fall", since: clock };
+    sound.play("fall");
+  }
+  if (replay.fallShown && !replay.landShown) {
+    const [x, y] = pointAt(trace.target, step);
+    if (y <= 0.01) {
+      replay.landShown = true;
+      state.poses[target] = { kind: "mud", since: clock };
+      sound.play("splash");
+      view?.effects.splash(x, 0);
+      view?.effects.popup(x, POPUP_HEIGHT, T.fellPopup, FALL_COLOR, true);
+    }
   }
 }
 
-/** Shows one piece coming down: the mess, the sound, the flinch. */
+/** The splash, the words, the stain and the sounds of the landing. */
 function showImpact(
   state: ViewState,
-  options: ArenaOptions,
   replay: Replay,
-  impact: Flight["impacts"][number],
+  options: ArenaOptions,
+  view: WurfView | null,
   clock: number,
 ): void {
-  const target = 1 - replay.record.by;
-  const damage = Math.min(
-    replay.record.shielded ? Math.ceil(impact.damage / 2) : impact.damage,
-    replay.record.damage - replay.damageShown,
+  const { record, trace } = replay;
+  const target = 1 - record.by;
+  const item = trace.item;
+  const strength = Math.min(1.4, Math.abs(trace.knock) / 3);
+  view?.effects.burst(
+    trace.impactX,
+    trace.impactY,
+    item.look,
+    item.color,
+    record.hit === null ? 0.3 : 0.6 + strength,
   );
-  replay.damageShown += damage;
-  const head = impact.kind === "head";
-  if (impact.kind !== "out") {
-    state.impactX = impact.x;
-  }
-  let word: string | null = null;
-  if (replay.record.shielded && damage > 0) {
-    word = T.shieldHit;
-  } else if (head && damage > 0) {
-    word = impact.item.sticky ? T.faceHit : T.headHit;
-  }
-  if (impact.kind !== "out") {
-    spawnImpact(state.effects, {
-      x: impact.x,
-      y: GROUND_Y - impact.y,
-      look: impact.item.look,
-      color: impact.item.color,
-      kind: impact.kind,
-      damage,
-      word,
-    });
-    options.sound.play(impact.item.look);
-  }
-  if (head || impact.kind === "body") {
-    if (damage > 0) {
-      state.poses[target] = { kind: "hit", since: clock };
-      options.sound.play("ouch");
+  options.sound.play(item.look);
+  if (record.hit === null) {
+    options.sound.play("miss");
+  } else {
+    state.poses[target] = { kind: "hit", since: clock };
+    options.sound.play("ouch");
+    if (Math.abs(trace.knock) > 1) {
+      options.sound.play("knock");
     }
-    if (impact.item.sticky) {
-      state.stains[target] = [
-        ...state.stains[target],
-        {
-          color: impact.item.color,
-          onHead: head,
-          offset: Math.random() * 2 - 1,
-        },
-      ].slice(-MAX_STAINS);
+    const [x, y] = pointAt(trace.target, trace.endStep);
+    const top = y + POPUP_HEIGHT;
+    view?.effects.popup(
+      x,
+      top,
+      T.weakenPopup(record.weaken),
+      WEAKEN_COLOR,
+      false,
+    );
+    let word: string | null = null;
+    if (record.hit === "head") {
+      word = item.sticky ? T.faceHit : T.headHit;
+    } else if (record.hit === "blast") {
+      word = T.blastHit;
+    } else if (record.before[target].guard === "roots") {
+      word = T.rootsHeld;
+    } else if (onIce(options.game, record)) {
+      word = T.icePopup;
+    }
+    if (word !== null) {
+      view?.effects.popup(x, top + POPUP_LINE, word, HEAD_COLOR, true);
+    }
+    if (item.sticky && record.hit !== "blast") {
+      view?.stain(target, item.color, record.hit === "head");
     }
   }
 }
 
-/** The life points each bar shows right now. */
-function shownHp(state: ViewState, game: DuelGame): number[] {
-  const replay = state.replay;
-  return game.players.map((player, seat) => {
-    let hp = player.hp;
-    if (replay !== null) {
-      const record = replay.record;
-      if (seat !== record.by) {
-        hp += record.damage - replay.damageShown;
-      }
-      if (record.burnSeat === seat && !replay.burnShown) {
-        hp += record.burn;
-      }
-    }
-    return hp;
-  });
+/** Whether a throw's target slid on ice. */
+function onIce(game: DuelGame, record: ThrowRecord): boolean {
+  const thrower = characterById(game.players[record.by].character ?? "koch");
+  return (
+    record.before[1 - record.by].iced > 0 ||
+    (record.input.special && specialOf(thrower).ice !== undefined)
+  );
 }
 
-/** Lets the white trails behind the bars run down after a hit. */
-function stepTrails(
-  state: ViewState,
-  game: DuelGame,
-  clock: number,
+/** Dust from the feet of a target sliding back. */
+function slideDust(
+  replay: Replay,
+  view: WurfView | null,
+  step: number,
   dt: number,
 ): void {
-  shownHp(state, game).forEach((hp, seat) => {
-    if (hp < state.lastHp[seat]) {
-      state.trailHold[seat] = clock + TRAIL_HOLD_SECONDS;
+  const trace = replay.trace;
+  const [x0, y0] = pointAt(trace.target, step - 1);
+  const [x1, y1] = pointAt(trace.target, step);
+  const speed = Math.abs(x1 - x0) * STEPS_PER_SECOND;
+  if (
+    speed > SLIDE_SPEED &&
+    Math.abs(y1 - PLATFORM_HEIGHT) < 0.02 &&
+    y0 === y1
+  ) {
+    replay.dust += DUST_RATE * dt * Math.min(2, speed);
+    if (replay.dust >= 1) {
+      view?.effects.dust(x1, PLATFORM_HEIGHT, replay.dust);
+      replay.dust = 0;
     }
-    if (hp >= state.trail[seat]) {
-      state.trail[seat] = hp;
-    } else if (clock >= state.trailHold[seat]) {
-      state.trail[seat] = Math.max(hp, state.trail[seat] - TRAIL_SPEED * dt);
-    }
-    state.lastHp[seat] = hp;
-  });
+  }
 }
 
-/** Builds the frame to draw from the view and the match. */
-function sceneOf(
-  state: ViewState,
-  latest: Latest,
-  clock: number,
-): Omit<Scene, "hudScale"> {
-  const { game, names } = latest.options;
-  const replay = state.replay;
-  const aiming = latest.canAim && replay === null && game.phase === "throw";
-  const hp = shownHp(state, game);
-  const fighters = game.players.map((_, seat) => {
-    const memory = state.poses[seat];
-    let pose: Pose = {
-      kind: memory.kind,
-      t: clock - memory.since,
-      angle: replay?.record.input.angle ?? latest.angle,
-    };
-    if (aiming && seat === game.turn) {
-      pose = { kind: "aim", t: 0, angle: latest.angle };
-    } else if (
-      (pose.kind === "throw" || pose.kind === "hit") &&
-      pose.t > POSE_SECONDS
-    ) {
-      pose = { ...pose, kind: "idle" };
+/** A position from a recorded path, between two steps. */
+function pointAt(points: readonly number[], step: number): [number, number] {
+  const last = points.length / 2 - 1;
+  const s = Math.min(last, Math.max(0, step));
+  const i = Math.floor(s);
+  const j = Math.min(last, i + 1);
+  const k = s - i;
+  return [
+    points[i * 2] + (points[j * 2] - points[i * 2]) * k,
+    points[i * 2 + 1] + (points[j * 2 + 1] - points[i * 2 + 1]) * k,
+  ];
+}
+
+/**
+ * The HUD's numbers at this moment of the playback.
+ *
+ * @param replay - the throw being played back, if any
+ * @param game - the match as it stands after it
+ * @param clock - now
+ * @returns what the HUD shows
+ */
+function hudOf(replay: Replay | null, game: DuelGame, clock: number): HudState {
+  const fighters = game.players.map((player, seat): HudFighter => {
+    const def =
+      player.character === null ? null : characterById(player.character);
+    const charge = def === null ? 1 : specialOf(def).charge;
+    let weakness = player.weakness;
+    let meter = player.meter;
+    let guard = player.guard;
+    let iced = player.iced > 0;
+    let shaky = player.shaky;
+    let roundWins = player.roundWins;
+    let back = player.back;
+    if (replay !== null) {
+      const { record, trace } = replay;
+      const before = record.before[seat];
+      const landed = replay.impactShown;
+      if (seat !== record.by) {
+        weakness = landed
+          ? Math.min(MAX_WEAKNESS, before.weakness + record.weaken)
+          : before.weakness;
+        guard = landed ? null : before.guard;
+        back = before.back;
+      } else if (replay.roundChanged) {
+        weakness = before.weakness;
+        back = before.back;
+      }
+      if (replay.roundChanged) {
+        meter = seat === record.by && record.input.special ? 0 : meter;
+        iced = before.iced > 0;
+        shaky = false;
+      }
+      if (record.fell && !replay.fallShown && seat === record.by) {
+        roundWins -= 1;
+      }
+      if (seat !== record.by && trace.fellStep === null) {
+        back = landed ? trace.finalBack : back;
+      }
     }
     return {
-      pose,
-      stains: state.stains[seat],
-      hp: hp[seat],
-      trail: state.trail[seat],
+      weakness: Math.round(weakness),
+      meter,
+      ready: meter >= charge,
+      guard,
+      iced,
+      shaky,
+      roundWins,
+      danger:
+        Math.round(Math.max(0, Math.min(1, back / PLATFORM_DEPTH)) * PERCENT) /
+        PERCENT,
     };
   });
-
-  let aim: SceneAim | null = null;
-  let held: ItemId | null = null;
-  if (aiming) {
-    const seat = game.turn;
-    const thrower = characterById(game.players[seat].character ?? "koch");
-    const power =
-      latest.chargeStart === null ? null : chargeAt(latest.chargeStart, clock);
-    let points: readonly number[] = [];
-    if (power !== null && !latest.blind && latest.options.aimDots) {
-      points = previewFor(state, game, seat, latest, power);
-    }
-    aim = { seat, angle: latest.angle, points, power };
-    held = itemFor(thrower, latest.armed).id;
-  }
-
-  const flightStep =
-    replay === null
-      ? null
-      : Math.floor((clock - replay.start) * STEPS_PER_SECOND);
   return {
-    game,
-    clock,
     fighters,
-    flight:
-      replay !== null && flightStep !== null && flightStep >= 0
-        ? { flight: replay.flight, step: flightStep }
+    round: replay === null ? game.round : replay.record.round,
+    turnNumber:
+      replay === null ? game.turnNumber + 1 : replay.record.turnNumber,
+    wind: replay === null ? game.wind : replay.record.wind,
+    flying: replay !== null,
+    banner:
+      replay !== null && replay.bannerUntil !== null && clock >= 0
+        ? T.roundBanner(replay.record.round + 1)
         : null,
-    aim,
-    held,
-    wind: replay?.record.wind ?? game.wind,
-    windHidden: aiming && latest.blind,
-    camera: cameraOf(state, latest.options),
-    viewHeight: latest.options.viewHeight,
-    marked: game.phase === "throw" && replay === null ? game.turn : null,
-    effects: state.effects,
-    names,
   };
 }
 
-/** The aiming arc for the current strength, worked out only when it changes. */
+/** Builds the frame the 3D view draws. */
+function frameOf(
+  state: ViewState,
+  latest: Latest,
+  clock: number,
+  dt: number,
+): Parameters<WurfView["render"]>[0] {
+  const { game, controlSeats, cameraMode, aimDots } = latest.options;
+  const replay = state.replay;
+  const aiming = latest.canAim && replay === null && game.phase === "throw";
+  const hud = hudOf(replay, game, clock);
+  let projectile: Parameters<WurfView["render"]>[0]["projectile"] = null;
+  let step = -1;
+  if (replay !== null) {
+    step = (clock - replay.release) * STEPS_PER_SECOND;
+    const trace = replay.trace;
+    if (step >= 0 && step < trace.endStep) {
+      const [x, y] = pointAt(trace.points, step);
+      projectile = {
+        item: trace.item.id,
+        x,
+        y,
+        turn: -(step / STEPS_PER_SECOND) * trace.item.spin * Math.PI * 2,
+        glow: replay.record.input.special,
+      };
+    }
+  }
+
+  const fighters = game.players.map((player, seat): FighterFrame => {
+    const character = player.character ?? "koch";
+    let x = worldX(seat, player.back);
+    let y = PLATFORM_HEIGHT;
+    if (replay !== null) {
+      const before = replay.record.before[seat];
+      x = worldX(seat, before.back);
+      if (seat !== replay.record.by) {
+        [x, y] = pointAt(replay.trace.target, step);
+      }
+    }
+    const memory = state.poses[seat];
+    let kind = memory.kind;
+    let t = clock - memory.since;
+    if ((kind === "throw" || kind === "hit") && t > POSE_SECONDS) {
+      kind = "idle";
+    }
+    if (
+      replay !== null &&
+      seat !== replay.record.by &&
+      replay.impactShown &&
+      kind !== "fall" &&
+      kind !== "mud"
+    ) {
+      kind = poseAfterHit(replay, step, kind);
+    }
+    if (
+      (kind === "hop" || kind === "salto") &&
+      Math.abs(y - PLATFORM_HEIGHT) < 0.005 &&
+      t > 0.2
+    ) {
+      kind = "idle";
+    }
+    if (aiming && seat === game.turn) {
+      kind = "aim";
+      t = 0;
+    }
+    if (replay === null && state.fallen?.seat === seat && kind === "mud") {
+      y = 0;
+      x = state.fallen.x;
+    }
+    const def = characterById(character);
+    const held =
+      kind === "aim" || (kind === "throw" && t < RELEASE_DELAY)
+        ? itemFor(
+            def,
+            aiming ? latest.special : (replay?.record.input.special ?? false),
+          ).id
+        : null;
+    return {
+      character,
+      x,
+      y,
+      pose: {
+        kind,
+        t,
+        clock,
+        aim: aiming
+          ? latest.angle
+          : (replay?.record.input.angle ?? latest.angle),
+        power: latest.power,
+        danger: hud.fighters[seat].danger,
+        spin: spinOf(replay, seat, step, kind),
+      },
+      held,
+      guard: hud.fighters[seat].guard,
+      iced: hud.fighters[seat].iced,
+      shaky: hud.fighters[seat].shaky,
+      active: game.phase === "throw" && replay === null && game.turn === seat,
+    };
+  });
+
+  let aim: Parameters<WurfView["render"]>[0]["aim"] = null;
+  if (aiming && controlSeats.includes(game.turn)) {
+    const seat = game.turn;
+    const points = aimDots ? previewFor(state, game, seat, latest) : [];
+    const guard = game.players[1 - seat].guard;
+    const otherBack = game.players[1 - seat].back;
+    aim = {
+      seat,
+      angle: latest.angle,
+      power: latest.power,
+      points,
+      hopTo:
+        guard === "hop"
+          ? worldX(1 - seat, Math.max(0.2, otherBack - HOP_DISTANCE))
+          : null,
+    };
+  }
+
+  return {
+    dt,
+    time: clock,
+    fighters,
+    projectile,
+    aim,
+    wind: game.windOn ? (replay?.record.wind ?? game.wind) : 0,
+    shot: shotOf(replay, game, fighters, projectile, cameraMode, step),
+  };
+}
+
+/** What a pushed target is doing at a step: sliding, flying or standing. */
+function poseAfterHit(replay: Replay, step: number, kind: PoseKind): PoseKind {
+  const trace = replay.trace;
+  const [x0, y0] = pointAt(trace.target, step - 1);
+  const [x1, y1] = pointAt(trace.target, step);
+  let next = kind;
+  if (y1 > PLATFORM_HEIGHT + 0.03 && kind !== "salto" && kind !== "hop") {
+    next = "air";
+  } else if (Math.abs(x1 - x0) * STEPS_PER_SECOND > SLIDE_SPEED && y1 === y0) {
+    next = "slide";
+  } else if (kind === "slide" || kind === "air") {
+    next = "idle";
+  }
+  return next;
+}
+
+/** How far through a flip or a tumble a fighter is. */
+function spinOf(
+  replay: Replay | null,
+  seat: number,
+  step: number,
+  kind: PoseKind,
+): number {
+  let spin = 0;
+  if (replay !== null && seat !== replay.record.by) {
+    const trace = replay.trace;
+    if (kind === "salto" && trace.dodgeStep !== null) {
+      spin = Math.min(
+        1,
+        Math.max(0, (step - trace.dodgeStep) / (STEPS_PER_SECOND * 1.15)),
+      );
+    } else if (kind === "air") {
+      spin = Math.min(
+        1,
+        Math.max(0, (step - trace.endStep) / (STEPS_PER_SECOND * 0.9)),
+      );
+    }
+  }
+  return spin;
+}
+
+/** Where somebody who fell off lies in the mud. */
+function fallenX(seat: number, game: DuelGame): number {
+  const record = game.lastThrow;
+  let x = backEdgeX(seat) - (seat === 0 ? 1.6 : -1.6);
+  if (record !== null && record.fell) {
+    const trace = traceOf(game, record);
+    x = trace.target[trace.target.length - 2];
+  }
+  return x;
+}
+
+/** The aiming arc for the current aim, worked out only when it changes. */
 function previewFor(
   state: ViewState,
   game: DuelGame,
   seat: number,
   latest: Latest,
-  power: number,
 ): readonly number[] {
-  const rounded = Math.round(power * POWER_PRECISION) / POWER_PRECISION;
-  const key = `${seat}|${latest.angle}|${rounded}|${latest.armed}|${game.round}|${game.wind}`;
+  const power = Math.round(latest.power * PERCENT) / PERCENT;
+  const angle = Math.round(latest.angle);
+  const key = `${seat}|${angle}|${power}|${latest.special}|${game.lastThrow?.id ?? 0}|${game.round}`;
   if (key !== state.previewKey) {
-    const kind =
-      latest.armed === null ? undefined : ABILITIES[latest.armed].preview;
     state.previewKey = key;
     state.preview = previewPath(
-      flightSetup(
+      throwSetup(
         game,
         seat,
-        { angle: latest.angle, power: rounded, ability: latest.armed },
-        game.wind,
+        { angle, power, special: latest.special },
+        0,
+        snapshotOf(game),
       ),
-      kind === undefined ? PREVIEW_SHARE : 1,
-      kind === "true",
+      PREVIEW_SHARE,
     );
   }
   return state.preview;
 }
 
-/**
- * The camera as the frame should show it.
- *
- * @param state - the view, with the camera's position
- * @param options - the owner's settings
- * @returns position, lift and zoom
- */
-function cameraOf(state: ViewState, options: ArenaOptions): Camera {
-  return {
-    x: state.cam.x,
-    lift: state.cam.lift,
-    zoom: zoomOf(options.cameraMode),
+/** The part of the field the camera shows this frame. */
+function shotOf(
+  replay: Replay | null,
+  game: DuelGame,
+  fighters: readonly FighterFrame[],
+  projectile: { readonly x: number; readonly y: number } | null,
+  mode: CameraMode,
+  step: number,
+): Shot {
+  const left = backEdgeX(0) - FIELD_MARGIN;
+  const right = backEdgeX(1) + FIELD_MARGIN;
+  let shot: Shot = {
+    minX: left,
+    maxX: right,
+    minY: PLATFORM_HEIGHT - VIEW_BELOW,
+    maxY: PLATFORM_HEIGHT + VIEW_ABOVE,
+    rate: CAMERA_CALM,
   };
-}
-
-/** How far the camera is zoomed in each mode. */
-function zoomOf(mode: CameraMode): number {
-  return mode === "overview" ? VIEW_WIDTH / (WORLD_WIDTH + OVERVIEW_MARGIN) : 1;
-}
-
-/**
- * Where the camera rests when nothing is flying.
- *
- * @param game - the match
- * @param impactX - where the last throw came down, if anywhere
- * @returns the world x to centre on
- * @remarks
- * By the thrower on turn, a little ahead of them so the arc has room; at the
- * end of the match by the landing, where the knocked-out fighter lies.
- */
-function restX(game: DuelGame, impactX: number | null): number {
-  let x = FIGHTER_X[game.turn] + facing(game.turn) * AIM_LEAD;
-  if (game.phase === "over") {
-    x = impactX ?? FIGHTER_X[1 - (game.winner ?? 0)];
+  if (replay === null && game.phase === "over") {
+    // The end: the winner on the fortress and the loser wherever they lie.
+    const xs = fighters.map((f) => f.x);
+    const ys = fighters.map((f) => f.y);
+    shot = {
+      minX: Math.min(...xs) - TARGET_HALF,
+      maxX: Math.max(...xs) + TARGET_HALF,
+      minY: Math.min(...ys) - 1,
+      maxY: PLATFORM_HEIGHT + VIEW_ABOVE,
+      rate: CAMERA_CALM,
+    };
   }
-  return x;
-}
-
-/**
- * Moves the camera on by one frame.
- *
- * @returns whether it is at rest where the next turn wants it
- */
-function stepCamera(
-  state: ViewState,
-  options: ArenaOptions,
-  clock: number,
-  dt: number,
-): boolean {
-  const zoom = zoomOf(options.cameraMode);
-  const replay = state.replay;
-  let targetX = restX(options.game, state.impactX);
-  let highest = 0;
-  let rate = PAN_RATE;
   if (replay !== null) {
-    const step = Math.floor((clock - replay.start) * STEPS_PER_SECOND);
-    const flying = inFlight(replay.flight, step);
-    if (flying.length > 0) {
-      targetX = flying.reduce((sum, p) => sum + p.x, 0) / flying.length;
-      highest = Math.max(...flying.map((p) => p.y));
-      rate = FOLLOW_RATE;
-    } else if (step < 0) {
-      targetX = state.cam.x;
-    } else {
-      targetX = state.impactX ?? targetX;
+    const target = fighters[1 - replay.record.by];
+    if (replay.fallShown) {
+      // A fall is always followed down into the mud.
+      shot = {
+        minX: target.x - FOLLOW_HALF,
+        maxX: target.x + FOLLOW_HALF,
+        minY: -0.5,
+        maxY: PLATFORM_HEIGHT + 2.5,
+        rate: CAMERA_FOLLOW,
+      };
+    } else if (mode === "follow" && projectile !== null && step > 0) {
+      const middle = Math.min(
+        right - FOLLOW_HALF,
+        Math.max(left + FOLLOW_HALF, projectile.x),
+      );
+      shot = {
+        minX: middle - FOLLOW_HALF,
+        maxX: middle + FOLLOW_HALF,
+        minY: Math.min(projectile.y - 2, PLATFORM_HEIGHT - VIEW_BELOW),
+        maxY: Math.max(projectile.y + 1.5, PLATFORM_HEIGHT + VIEW_ABOVE),
+        rate: CAMERA_FOLLOW,
+      };
+    } else if (
+      mode === "follow" &&
+      replay.impactShown &&
+      replay.record.hit !== null &&
+      replay.restAt === null
+    ) {
+      shot = {
+        minX: target.x - TARGET_HALF,
+        maxX: target.x + TARGET_HALF,
+        minY: PLATFORM_HEIGHT - VIEW_BELOW,
+        maxY: PLATFORM_HEIGHT + VIEW_ABOVE,
+        rate: CAMERA_FOLLOW,
+      };
     }
   }
-  if (options.cameraMode === "overview") {
-    targetX = WORLD_WIDTH / 2;
-  }
-  const half = VIEW_WIDTH / 2 / zoom;
-  targetX = Math.min(
-    Math.max(targetX, half - EDGE_SLACK),
-    WORLD_WIDTH - half + EDGE_SLACK,
-  );
-  const ground = groundScreenY(options.viewHeight, zoom);
-  const targetLift = Math.max(0, highest - (ground - HEADROOM) / zoom);
-  const ease = 1 - Math.exp(-rate * dt);
-  state.cam.x += (targetX - state.cam.x) * ease;
-  state.cam.lift += (targetLift - state.cam.lift) * ease;
-  return Math.abs(state.cam.x - targetX) < ARRIVED && state.cam.lift < ARRIVED;
+  return shot;
 }
-
-/** Where every piece still in the air is at a step, in world units. */
-function inFlight(flight: Flight, step: number): { x: number; y: number }[] {
-  const pieces: { x: number; y: number }[] = [];
-  for (const track of flight.tracks) {
-    const local = step - track.startStep;
-    const last = track.points.length / 2 - 1;
-    if (local >= 0 && local < last) {
-      pieces.push({
-        x: track.points[local * 2],
-        y: track.points[local * 2 + 1],
-      });
-    }
-  }
-  return pieces;
-}
+/* eslint-enable @typescript-eslint/no-magic-numbers */

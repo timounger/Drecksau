@@ -1,143 +1,122 @@
 # Wurfduell
 
-Zwei Figuren stehen sich gegenüber und bewerfen sich abwechselnd. Ausweichen
-gibt es nicht - es zählt nur, wer besser zielt. Wessen Lebensbalken zuerst leer
-ist, der ist k.o.
+Zwei Figuren stehen auf zwei Festungen und bewerfen sich streng abwechselnd.
+Jeder Treffer schwächt das Ziel und stößt es zurück - wer über die hintere
+Kante seiner Plattform fällt, verliert die Runde. Eine Partie geht über 1, 3
+oder 5 Runden (Einstellung, Standard: Best of 3).
 
-Ein eigenständiges Spiel dieser Sammlung; Figuren, Gegenstände und Grafik sind
-alle selbst gezeichnet (Canvas, keine Bilddateien außer dem Cover-Logo, das aus
-denselben Zeichenfunktionen erzeugt wurde).
+Echte 3D-Grafik mit three.js, alles prozedural: Figuren, Gegenstände,
+Festungen und Landschaft werden aus Kästen, Kugeln und Zylindern im Code
+gebaut, Geräusche mit WebAudio erzeugt. Keine Bild- oder Tondateien außer dem
+Cover-Logo.
 
-## Einstieg
+## Spielarten
 
-`/wurfduell` startet direkt gegen den Computer: Figur wählen, dann geht die
-Partie los. Die Schwierigkeit steht in den Einstellungen. Auf der Figurenwahl
-zeigen die Karten nur Bild, Name, Spruch, Wurf und LP; die Fähigkeiten öffnen
-sich beim Drüberfahren (am Handy: erstes Antippen). Online geht es nur über den Knopf
-„Online spielen" im Kopf nach `/wurfduell/online` (zufälliger Gegner oder
-privater Raum) - wie bei den anderen Online-Spielen.
+- **Gegen den Computer** (leicht/mittel/schwer) - direkt auf `/wurfduell`.
+- **Zu zweit an einem Gerät** - Umschalter über den Figurenkarten. Beide
+  wählen nacheinander; vor jedem Zug erscheint „Spieler 2 ist dran“, erst nach
+  dem Tippen sind die Steuerelemente offen.
+- **Online** - Knopf „Online spielen“ im Kopf (`/wurfduell/online`).
 
 ## Bedienung
 
-- **Maus:** Ein gestrichelter Pfeil an der Hand zeigt zur Maus - das ist der
-  Winkel. Drücken und halten lädt die Kraft: Der Balken neben der Figur füllt
-  sich in 1,1 s bis 100 % und **pendelt dann wieder herunter** (kein Stehenbleiben
-  bei 100 %, sonst wäre jeder Wurf ein Vollwurf). Loslassen wirft.
-- **Touch:** Tippen setzt die Richtung, Finger liegen lassen lädt, Loslassen
-  wirft. Der rote Knopf unter dem Feld geht genauso (halten/loslassen).
-- **Tastatur:** Pfeil hoch/runter = Winkel (mit Umschalt in 5er-Schritten),
-  Leertaste halten = laden, loslassen = werfen, 1 bis 3 = Fähigkeit.
+- **Maus/Finger (Schleuder):** irgendwo aufs Feld drücken, vom Gegner weg nach
+  hinten ziehen, loslassen. Zugrichtung = Winkel, Zuglänge = Kraft. Pfeil,
+  Kraftbalken, Winkel- und Kraftanzeige und Punkte für den Anfang der Bahn
+  (ohne Wind) erscheinen schon beim Ziehen. Ein Tippen ohne Ziehen wirft nicht.
+- **Tastatur:** Pfeil hoch/runter = Winkel, links/rechts = Kraft, Enter =
+  werfen, Leertaste halten = Kraft pendelt, loslassen = werfen, S = Spezial.
+- **Spezial-Knopf** unter dem Feld (an/aus für diesen Wurf).
 
-Beim Laden zeigen Punkte den Anfang der Bahn, **ohne Wind**.
+## Regeln (Engine)
 
-## Figuren, Wurf und Fähigkeiten
+- Ein Zug = optional das Spezial einschalten, dann genau ein Wurf. Danach ist
+  immer der andere dran - nichts überspringt einen Zug oder gibt einen zweiten.
+- **Physik** (`engine/physics.ts`, 120 Schritte/s, je 4 Teilschritte für die
+  Kollision): Schwerkraft, Abwurfgeschwindigkeit aus Kraft × Wurfkraft der Figur,
+  Luftwiderstand ∝ v² / Masse, Wind verschiebt die Luft. Treffer gegen Kopf
+  (Kugel) und Körper (Kapsel) - dieselben Maße, nach denen die 3D-Figuren
+  gebaut sind.
+- **Rückstoß** = 21 × Masse_Gegenstand × Aufprallgeschwindigkeit / Masse_Ziel ×
+  (1 + 1,6 × Schwächung) × Kopf (1,25) × Spezial. Das Ziel rutscht mit Reibung
+  zurück (auf Glatteis viel weniger), purzelt bei harten Treffern durch die
+  Luft und fällt, sobald seine Mitte hinter der Kante ist.
+- **Schwächung** 0-100 %: pro Treffer etwa 7-20 Punkte (je nach Gegenstand und
+  Tempo, Kopf × 1,5). Kein anderes K.o. - nur der Absturz beendet eine Runde.
+- **Spezial-Balken:** +1 pro eigenem Wurf und pro eingestecktem Treffer; voll
+  nach 2 (Abwehr) bzw. 3 (Angriff) Ladungen. Pro Runde neu.
+- Wind: -5 bis +5 Stufen, neu vor jedem Wurf, aus dem Seed; abschaltbar.
 
-Jede Figur wirft immer ihren eigenen Gegenstand und hat drei Fähigkeiten, je
-**einmal pro Partie**. Eine Fähigkeit wird vor dem Wurf angetippt und gilt für
-genau diesen Wurf; pro Wurf höchstens eine. Der Zug endet also immer mit einem
-Wurf.
+## Figuren
 
-| Figur             | LP  | Wirft (Schaden) | Fähigkeiten                                                                                    |
-| ----------------- | --- | --------------- | ---------------------------------------------------------------------------------------------- |
-| Koch Kuno         | 100 | Tomate (18)     | Pfanne (32), Scharfe Soße (2x 10 Brand), Stärkung (+20)                                        |
-| Gärtnerin Gerda   | 95  | Blumentopf (20) | Riesenkürbis (32), Rankenfalle (max. 70 % Kraft), Kräutertee (+25)                             |
-| Pirat Pit         | 85  | Kokosnuss (19)  | Kanonenkugel (30, schnell, kein Wind), Fernrohr (ganze Bahn), Rum (+30, Wurf wackelt)          |
-| Ritter Rolf       | 115 | Apfel (18)      | Schild (nächster Treffer halb), Apfelhagel (3 x 14), Lanze (26, flach und schnell)             |
-| Bäckerin Berta    | 120 | Sahnetorte (19) | Hochzeitstorte (30, riesig), Mehlwolke (Gegner ohne Zielhilfe und Wind), Brezel-Salve (3 x 12) |
-| Schneemann Frosti | 110 | Schneeball (17) | Eisblock (Gegner setzt aus), Lawinenball (32), Windstille                                      |
-| Robo RX-8         | 90  | Schraube (18)   | Zielcomputer (wahre Bahn mit Wind), Magnet (22, wird angezogen), Doppelwurf                    |
-| Dino Dora         | 115 | Knochen (19)    | Brüllen (Gegnerwurf wackelt), Riesenknochen (32), Abpraller                                    |
+| Figur             | Wirft         | kg  | Spezial        | Wirkung                                                      |
+| ----------------- | ------------- | --- | -------------- | ------------------------------------------------------------ |
+| Koch Kuno         | Tomate        | 84  | Stärkung       | -35 % Schwächung, dann Wurf                                  |
+| Gärtnerin Gerda   | Blumentopf    | 80  | Wurzeln        | Abwehr: nächster gegnerischer Treffer schiebt nur 45 %       |
+| Pirat Pit         | Kokosnuss     | 82  | Kanonenkugel   | schwere Kugel, kein Wind, fast kein Luftwiderstand           |
+| Ritter Rolf       | Apfel         | 92  | Kraftwurf      | Ritter-Archetyp: 25 % schneller, +25 % Rückstoß/Schwächung   |
+| Bäckerin Berta    | Sahnetorte    | 88  | Hochzeitstorte | riesig (kaum zu verfehlen), aber windanfällig                |
+| Schneemann Frosti | Schneeball    | 90  | Glatteis       | Gegner rutscht bei diesem und dem nächsten Treffer weit      |
+| Robo RX-8         | Schraube      | 92  | Federbombe     | Erfinder-Archetyp: platzt, schiebt auch bei Fehlwurf ≤ 1,7 m |
+| Dino Dora         | Knochen       | 90  | Brüllen        | nächster Wurf des Gegners wackelt (±7°, ±12 % Kraft)         |
+| Ninja Nori        | Wurfstern     | 80  | Schattensprung | Abwehr: springt beim nächsten Abwurf 1,2 m nach vorn         |
+| Magier Malwin     | Zauberkugel   | 76  | Zauberschub    | 35 % Schwerkraft, kein Wind, +25 % Wucht                     |
+| Berserker Bruno   | Fässchen      | 94  | Raserei        | +50 % Rückstoß, kostet ihn selbst 8 % Schwächung             |
+| Akrobatin Alma    | Jonglierkeule | 80  | Salto          | Abwehr: springt hoch, sobald der nächste Wurf nah kommt      |
 
-Kopftreffer kosten das 1,5-Fache. Die Zahlen stehen in
-[engine/characters.ts](engine/characters.ts), die Regeln der Fähigkeiten in
-[engine/game.ts](engine/game.ts) (`resolveThrow`).
+Zahlen in [engine/characters.ts](engine/characters.ts). Abwehr-Spezials stehen
+sichtbar als Ring und Chip beim Verteidiger; der Schattensprung zeigt beim
+Zielen eine Landemarke.
 
-## Feld und Kamera
+## 3D-Ansicht
 
-Kein Hindernis mehr; die Figuren stehen 20 m auseinander (Welt 2400 Einheiten
-breit, 100 Einheiten = 1 m), der Bildausschnitt ist 1000 breit - beim Zielen ist
-der Gegner nicht im Bild. Die Kamera (`stepCamera` in
-[hooks/use-arena.ts](hooks/use-arena.ts)):
-
-1. steht beim Zielen beim Werfer, etwas nach vorn versetzt;
-2. folgt dem Gegenstand weich durch die Luft (auch nach oben, wenn er hoch
-   fliegt);
-3. bleibt nach dem Aufprall kurz auf der Landestelle (Treffer, Schadenszahl,
-   Balken, Reaktion der Figur);
-4. schwenkt dann ruhig zum nächsten Werfer. Erst wenn sie dort ist, gilt der
-   Wurf als abgeschlossen - so wartet auch der Computer.
-
-Sie hängt nur am Spielzustand, also fahren beide Bildschirme online denselben
-Weg. Ein Pfeil am Rand zeigt Figuren außerhalb des Bilds mit Entfernung.
-Distanzschilder alle 4 m und Windfahnen entlang der Strecke. Auf einem
-hochkant gehaltenen Handy ist das Bild höher (1000 x 900). In den Einstellungen
-gibt es statt "Folgen" die "Übersicht" über das ganze Feld.
-
-## Einstellungen
-
-`/wurfduell/einstellungen` (Knopf im Kopf, wie bei den anderen Spielen):
-Computer-Gegner (leicht/mittel/schwer), Ton, Kamera (Folgen/Übersicht),
-Zielhilfe-Punkte. Alles wird gemerkt.
-
-## Spielende
-
-Statt Pokal und Haufen eine Endszene mit beiden Figuren groß nebeneinander: der
-Gewinner hüpft mit Armen hoch unter Konfetti, der Verlierer liegt k.o. mit
-Sternen und Vögelchen, bekleckert und mit den Wurfgeschossen um sich. Darunter
-Revanche / Andere Figur (online: Revanche / Raum verlassen).
-
-## Lebenspunkte
-
-Balken statt Herzen: grün über gelb nach rot, mit weißem Nachlauf-Balken nach
-einem Treffer und aufsteigender Schadenszahl. Unter dem Balken stehen die
-wirkenden Effekte (Schild, Brand, eingefroren, wackelig, gefesselt, Mehl).
-
-## Aufbau des Spielmoduls
+`render3d/` wird nur dynamisch geladen (three.js erreicht nur die
+Wurfduell-Seiten):
 
 ```text
-games/wurfduell/
-  engine/       reine Regeln und Physik, ohne DOM
-    types.ts          Zustand, Züge, Figuren, Gegenstände, Fähigkeiten
-    characters.ts     acht Figuren, Gegenstände, 24 Fähigkeiten (Balance-Tabelle)
-    arena.ts          Feldmaße (2400 breit), Trefferzonen, Wind
-    physics.ts        Flugbahn Schritt für Schritt (120 Schritte/s), Treffer
-    game.ts           Reducer: Figurenwahl, Wurf mit Fähigkeit, Aufgabe, Revanche
-    ai.ts             Computergegner mit Streuung je Stufe und Fähigkeitswahl
-    random.ts         Mulberry32, zustandslos aus Seed + Zähler
-    serialization.ts  Prüfungen für alles, was übers Netz kommt
-  components/   Canvas-Zeichnungen (Figuren, Gegenstände, Szene, Effekte) und React
-  hooks/        use-arena (Animationsschleife, Wiederholung jedes Wurfs, Zielen
-                und Kraft laden), use-wurfduell (Partie gegen den Computer)
-  multiplayer/  Adapter für die gemeinsame Online-Schicht (src/online)
-  stats/        eigene Wurf-Statistik
-  settings/     Ton, Stufe, zuletzt gewählte Figur
-  audio/        synthetisierte Geräusche (WebAudio, keine Dateien)
-  i18n/         deutsche Texte und Regeln
+render3d/
+  kit.ts        ShapeBuilder (geteilte Low-Poly-Geometrie mit Eckfarben), Bin zum Freigeben
+  quality.ts    zwei Stufen (Handy automatisch niedrig), Einstellung Auto/Niedrig/Hoch
+  fighters.ts   12 Figuren als Gelenkpuppen + Posen (zielen, werfen, Treffer, rutschen,
+                purzeln, Sprung, Salto, Sturz, Matsch, Jubel, Niederlage, Spezial)
+  items.ts      15 Gegenstände in Engine-Größe
+  world.ts      Himmel, Licht (3 Stimmungen), Steinturm links, Sandsteinfels rechts,
+                Gefahrenstreifen an den Hinterkanten, Matsch, Kulisse weit hinten, Windfahnen
+  effects.ts    Partikel (instanziert), Druckringe, Wörter als Sprites
+  view.ts       Renderer, Kamera (Kasten-Framing), Marker, Zielpfeil, Bahnpunkte, Spur
+  portraits.ts  Standbilder aller Figuren/Gegenstände für Karten und HUD (ein Wegwerf-Renderer)
 ```
 
-**Ein Wurf ist deterministisch.** Übers Netz geht nur
-`{ kind: "throw", angle, power, ability }`. `applyMove` wendet Heilung, Wackeln
-(aus dem Seed), Windstille usw. an, fliegt den Wurf und schreibt das Ergebnis in
-`lastThrow` (tatsächlicher Winkel/Kraft, Schaden, Schild, Heilung, Brand,
-Einfrieren). Jeder Bildschirm fliegt denselben Wurf über `flightOf` noch einmal
-für die Animation; die Balken fallen genau beim Aufprall.
+Zwischen den Festungen steht nichts; Bäume, Felsen, Berge, Wolken, Fahnen,
+Zelt und Turm stehen hinter der Wurfebene.
+
+## Ablauf eines Wurfs
+
+Übers Netz geht nur `{ kind: "throw", angle, power, special }`. `applyMove`
+wendet Stärkung/Wackeln an, verfolgt den Wurf mit `traceThrow` und schreibt
+`lastThrow` (Eingabe nach Wackeln, Wind, Stand beider Figuren davor, Treffer,
+Schwächung, Rückstoß, Absturz, Ausweichen). Jeder Bildschirm ruft mit
+`traceOf` dieselbe Spur noch einmal auf und spielt sie in Echtzeit ab
+(`hooks/use-arena.ts`, bildrateunabhängig). Erst wenn alles ruht, gilt der
+Wurf als erledigt - darauf warten Computer und Übergabe-Hinweis.
+
+Endet eine Runde, beginnt die nächste in der Engine sofort; der Bildschirm
+zeigt erst den Sturz, dann „Runde N“.
 
 ## Online
 
-Läuft über `useOnlineRoom` (Host entscheidet, Gäste senden Absichten):
+Wie zuvor über `useOnlineRoom` (Host entscheidet). Runden und Wind kommen aus
+den Einstellungen des Hosts (`DuelOptions`). Zeitlimit 25 s pro Zug, danach
+schwacher Wurf ohne Spezial; Verbindungsabbruch: Computer wirft schwach;
+Revanche als Zug im Spiel (beide wählen dann neu). Räume nur unter `rooms/`.
 
-- **Die Partie gilt für den Raum nie als beendet** (`isFinished` ist immer
-  `false`): Die Revanche ist ein Zug im Spiel. Beide drücken „Revanche", die
-  Engine startet die nächste Partie mit neuem Seed, wechselndem Anfänger und
-  mitgezähltem Stand.
-- **Zeitlimit:** 25 Sekunden pro Zug, danach ein schwacher Wurf ohne
-  Fähigkeit (`WEAK_THROW`), bei der Figurenwahl eine zufällige Figur.
-- **Verbindungsabbruch:** Der Computer übernimmt den Platz mit genau diesen
-  schwachen Würfen, bis der Spieler zurück ist.
-- **Aufgabe:** jederzeit über „Aufgeben".
+## Debug (nur Entwicklung)
+
+`window.wurfArena` (fps, stats, canAim, aim) und `window.wurfLocal` (game,
+suggest, fillMeters, place) für Browser-Skripte.
 
 ## Statistik
 
-Geteilt: Partien gegen den Computer und online (Siege, Niederlagen,
-Spielzeit). Eigene Karte: Würfe, Treffer-Quote, Kopftreffer, Siege ohne
-LP-Verlust, Lieblingsfigur, eingesetzte Fähigkeiten und die liebste Fähigkeit.
+Gegen den Computer: Siege/Partien, Würfe, Treffer-Quote, Kopftreffer, Siege
+ohne Rundenverlust, Lieblingsfigur, Spezials. Zu zweit an einem Gerät zählt
+nur die Spielzeit.

@@ -5,7 +5,8 @@
  * @remarks
  * Nothing is secret: both fighters, both hearts and the wind are on screen for
  * everyone. So the shared snapshot is simply the match, and the only thing that
- * travels from a player is the throw itself - angle, strength and ability. The
+ * travels from a player is the throw itself - angle, strength and whether the
+ * special goes with it. The
  * host flies it with the same engine and publishes what it hit; both screens
  * then fly it again for the animation and land in the same place.
  *
@@ -20,6 +21,7 @@
  * tactic.
  */
 import {
+  DEFAULT_RULES,
   WEAK_THROW,
   applyMove,
   createGame,
@@ -35,8 +37,14 @@ import type { OnlineAdapter, SeatSetup } from "@/online/adapter";
 /** Namespaces this game's rooms in the shared database. */
 export const WURFDUELL_GAME_ID = "wurfduell";
 
-/** Nothing to choose before a match - the fighters are chosen inside it. */
-export type DuelOptions = object;
+/**
+ * What the host chooses before a match: the rounds and the wind, taken from
+ * the host's settings. The fighters are chosen inside the match.
+ */
+export type DuelOptions = {
+  readonly bestOf?: number;
+  readonly windOn?: boolean;
+};
 
 /** Nothing travels privately. */
 export type DuelHand = object;
@@ -55,10 +63,20 @@ export const wurfduellAdapter: OnlineAdapter<
   minPlayers: PLAYER_COUNT,
   maxPlayers: PLAYER_COUNT,
 
-  createGame(seats: readonly SeatSetup[], _options, seed): DuelGame {
+  createGame(seats: readonly SeatSetup[], options, seed): DuelGame {
     return createGame(
       seats.map((seat) => seat.name),
       seed >>> 0,
+      {
+        bestOf:
+          typeof options?.bestOf === "number"
+            ? options.bestOf
+            : DEFAULT_RULES.bestOf,
+        windOn:
+          typeof options?.windOn === "boolean"
+            ? options.windOn
+            : DEFAULT_RULES.windOn,
+      },
     );
   },
 

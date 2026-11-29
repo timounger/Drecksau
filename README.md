@@ -16,14 +16,17 @@ jedes Spiel hat seine eigene Seite.
 | [CATAN](website/src/games/catan/README.md)                                | Siedeln, handeln, bauen - und die Insel unter euch aufteilen.                                            | Computer + Online    |
 | [Codenames](website/src/games/codenames/README.md)                        | Ein Wort, eine Zahl - und der Attentaeter wartet.                                                        | Computer + Online    |
 | [Das politische Talent](website/src/games/politik/README.md)              | Wahlkampf, Koalitionen, Wahlversprechen - wer regiert und liefert, gewinnt.                              | Computer + Online    |
+| [Dawn of Kingdoms](website/src/games/dawn-of-kingdoms/README.md)          | Vom Dorf zum Koenigreich - sammeln, bauen, durch vier Zeitalter aufsteigen und Heere fuehren.            | Computer + Online    |
 | [Dog](website/src/games/dog/README.md)                                    | Den Letzten beissen die Hunde - mit Karten statt Wuerfeln ins Ziel.                                      | Computer + Online    |
 | [Drecksau](website/src/games/drecksau/README.md)                          | Kosmos-Kartenspiel: wer zuerst nur noch Drecksaeue hat, gewinnt.                                         | Computer + Online    |
 | [Exploding Kittens](website/src/games/exploding-kittens/README.md)        | Zieh keine Bombe - wer als Letzter uebrig ist, gewinnt.                                                  | Computer + Online    |
 | [Flash Point](website/src/games/flash-point/README.md)                    | Rettet die Opfer, bevor das Haus einstuerzt.                                                             | Computer + Online    |
 | [Flip 7](website/src/games/flip-7/README.md)                              | Sieben verschiedene Zahlen - oder eine zu viel.                                                          | Computer + Online    |
+| [Frost Fortress](website/src/games/frost-fortress/README.md)              | Bauen, forschen, verteidigen - eine Festung im Schnee, die jede Welle haelt.                             | Einzelspieler        |
 | [GTA](website/src/games/gta/README.md)                                    | Los Santos von oben - fahren, liefern, Bank und Druckerei ausraeumen, abhauen.                           | Einzelspieler        |
 | [Heckmeck am Bratwurmeck](website/src/games/heckmeck/README.md)           | Acht Wuerfel, sechzehn Chips - ohne Wurm zaehlt nichts.                                                  | Computer + Online    |
 | [Hitster](website/src/games/hitster/README.md)                            | Song hoeren, Jahr schaetzen - wer baut zuerst seine Zeitleiste?                                          | Computer + Online    |
+| [IMPERAVIS](website/src/games/imperavis/README.md)                        | Inseln besiedeln, Waren erzeugen, Buerger versorgen - ein Handelsreich ueber das Meer.                   | Einzelspieler        |
 | [Jammerlappen](website/src/games/jammerlappen/README.md)                  | Werd alle Karten los - wer als Letzter drauf sitzt, ist der Jammerlappen.                                | Computer + Online    |
 | [Kniffel](website/src/games/kniffel/README.md)                            | Fuenf Wuerfel, drei Wuerfe, dreizehn Felder - jedes nur einmal.                                          | Computer + Online    |
 | [Krakel Orakel](website/src/games/krakel/README.md)                       | Kooperativ: alle malen gleichzeitig, dann streicht ihr gemeinsam die Woerter weg, die keiner gemalt hat. | Nur Online           |
@@ -43,6 +46,7 @@ jedes Spiel hat seine eigene Seite.
 | [The Mind](website/src/games/the-mind/README.md)                          | Kooperativ: gemeinsam aufsteigend ablegen - ohne ein Wort.                                               | Nur Online           |
 | [U-Boot](website/src/games/uboot/README.md)                               | Seitenansicht: zehn Gewaesser durchtauchen - dazu ein Endlosmodus, allein oder zu zweit.                 | Allein + Koop-Online |
 | [Weihnachtsmann & Co. KG](website/src/games/weihnachtsmann/README.md)     | Am Nordpol unterwegs - acht Figuren, jederzeit wechseln, Trixi und Rudolf fliegen, Jordi wird zum Tier.  | Einzelspieler        |
+| [Wurfduell](website/src/games/wurfduell/README.md)                        | In 3D zielen, Wind lesen und den anderen von seiner Festung werfen.                                      | Computer + Online    |
 | [Zelda](website/src/games/zelda/README.md)                                | Top-Down-Abenteuer im GBA-Stil - Schwert, Bogen, Bomben, Bumerang gegen sechs Monsterarten.              | Einzelspieler        |
 
 Weitere Spiele docken ueber die Registry an (siehe

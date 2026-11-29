@@ -9,7 +9,8 @@ import { WurfduellSettingsView } from "@/games/wurfduell/components/settings-vie
 
 export const metadata: Metadata = {
   title: "Wurfduell - Einstellungen",
-  description: "Computer-Gegner, Ton, Kamera und Zielhilfe im Wurfduell.",
+  description:
+    "Computer-Gegner, Runden, Wind, Ton, Kamera, Zielhilfe und Grafik im Wurfduell.",
 };
 
 /**

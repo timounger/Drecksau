@@ -1,6 +1,6 @@
 /**
- * Wurfduell's own numbers: how often you hit, where, with whom and with which
- * abilities.
+ * Wurfduell's own numbers: how often you hit, where, with whom and how often
+ * the specials were used.
  *
  * @module
  * @remarks
@@ -10,10 +10,10 @@
  * page. Only the player at this screen is counted.
  */
 import {
-  ABILITY_IDS,
   CHARACTER_IDS,
+  SPECIAL_IDS,
 } from "@/games/wurfduell/engine/characters";
-import type { AbilityId, CharacterId } from "@/games/wurfduell/engine/types";
+import type { CharacterId, SpecialId } from "@/games/wurfduell/engine/types";
 import { storageKey } from "@/lib/storage/local-store";
 import {
   createStoredValue,
@@ -24,7 +24,7 @@ import {
 export type DuelStats = {
   /** Throws made. */
   readonly throws: number;
-  /** Throws that cost the other side life points. */
+  /** Throws that hit the other side. */
   readonly hits: number;
   /** Of those, the ones that hit the head. */
   readonly headHits: number;
@@ -32,12 +32,18 @@ export type DuelStats = {
   readonly matches: number;
   /** Matches won. */
   readonly wins: number;
-  /** Matches won without losing a single life point. */
+  /** Matches won without losing a single round. */
   readonly flawless: number;
   /** Matches played with each fighter. */
   readonly fighters: Readonly<Partial<Record<CharacterId, number>>>;
-  /** How often each ability was used. */
-  readonly abilities: Readonly<Partial<Record<AbilityId, number>>>;
+  /**
+   * How often each special was used.
+   *
+   * @remarks
+   * Still called `abilities` in storage, so the numbers of earlier visits keep
+   * their shape; ids of the old abilities are simply never read.
+   */
+  readonly abilities: Readonly<Partial<Record<SpecialId, number>>>;
 };
 
 /** Nothing played yet. */
@@ -73,22 +79,22 @@ export const duelStatsStore: StoredValue<DuelStats> = createStoredValue(
  * Counts one throw of the player's.
  *
  * @param stats - the numbers so far
- * @param damage - life points it cost the other side
+ * @param hit - whether it hit the other side
  * @param head - whether it hit the head
- * @param ability - the ability used with it, if any
+ * @param ability - the special used with it, if any
  * @returns the updated numbers
  */
 export function withThrow(
   stats: DuelStats,
-  damage: number,
+  hit: boolean,
   head: boolean,
-  ability: AbilityId | null,
+  ability: SpecialId | null,
 ): DuelStats {
   return {
     ...stats,
     throws: stats.throws + 1,
-    hits: stats.hits + (damage > 0 ? 1 : 0),
-    headHits: stats.headHits + (damage > 0 && head ? 1 : 0),
+    hits: stats.hits + (hit ? 1 : 0),
+    headHits: stats.headHits + (hit && head ? 1 : 0),
     abilities:
       ability === null
         ? stats.abilities
@@ -105,7 +111,7 @@ export function withThrow(
  * @param stats - the numbers so far
  * @param fighter - who the player was
  * @param won - whether they won
- * @param flawless - whether they won with every life point left
+ * @param flawless - whether they won without losing a round
  * @returns the updated numbers
  */
 export function withMatch(
@@ -137,26 +143,23 @@ export function favouriteFighter(stats: DuelStats): CharacterId | null {
 }
 
 /**
- * The ability used most often.
+ * The special used most often.
  *
  * @param stats - the numbers
- * @returns that ability, or null before any was used
+ * @returns that special, or null before any was used
  */
-export function favouriteAbility(stats: DuelStats): AbilityId | null {
-  return mostOf(ABILITY_IDS, stats.abilities);
+export function favouriteAbility(stats: DuelStats): SpecialId | null {
+  return mostOf(SPECIAL_IDS, stats.abilities);
 }
 
 /**
- * How many abilities were used altogether.
+ * How many specials were used altogether.
  *
  * @param stats - the numbers
  * @returns the sum over all abilities
  */
 export function abilitiesUsed(stats: DuelStats): number {
-  return Object.values(stats.abilities).reduce(
-    (sum, count) => sum + (count ?? 0),
-    0,
-  );
+  return SPECIAL_IDS.reduce((sum, id) => sum + (stats.abilities[id] ?? 0), 0);
 }
 
 /**

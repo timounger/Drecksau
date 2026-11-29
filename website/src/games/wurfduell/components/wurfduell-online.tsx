@@ -38,7 +38,11 @@ import {
 } from "@/games/wurfduell/multiplayer/adapter";
 import { WURFDUELL_RULES } from "@/games/wurfduell/i18n/rules";
 import { WURFDUELL_TEXTS as T } from "@/games/wurfduell/i18n/texts";
-import { lastCharacterSetting } from "@/games/wurfduell/settings/preferences";
+import {
+  bestOfSetting,
+  lastCharacterSetting,
+  windSetting,
+} from "@/games/wurfduell/settings/preferences";
 import {
   updateDuelStats,
   withMatch,
@@ -161,6 +165,24 @@ const AVATAR_SIZE = 22;
 
 /** Two to a duel - there is nothing else to agree on. */
 const DUEL_WISH: Wish = { count: 2, expansion: false, defense: false };
+
+/**
+ * What the host starts a duel with: the turn clock, and the rounds and the
+ * wind from the host's own settings.
+ *
+ * @returns the choices for the room
+ */
+function startChoices(): {
+  readonly autoPlayMs: number;
+  readonly bestOf: number;
+  readonly windOn: boolean;
+} {
+  return {
+    autoPlayMs: AUTO_PLAY_MS,
+    bestOf: bestOfSetting.getSnapshot(),
+    windOn: windSetting.getSnapshot(),
+  };
+}
 
 /** The type the room hook hands back. */
 type Room = OnlineRoom<DuelGame, DuelMove, DuelOptions>;
@@ -455,7 +477,7 @@ function SearchingLobby({
     if (isHost && full && !startedRef.current) {
       startedRef.current = true;
       void clearMatch(database(), GAME_ID, match.code);
-      start({ autoPlayMs: AUTO_PLAY_MS });
+      start(startChoices());
     }
   }, [isHost, full, match.code, start]);
 
@@ -513,7 +535,7 @@ function Lobby({
           type="button"
           data-testid="wd-start-duel"
           disabled={!full}
-          onClick={() => room.start({ autoPlayMs: AUTO_PLAY_MS })}
+          onClick={() => room.start(startChoices())}
           className="cursor-pointer rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {full ? L.startGame : L.needPlayers}
@@ -614,7 +636,7 @@ function Playing({
         <ArenaView
           game={game}
           names={names}
-          controlSeat={mySeat}
+          controlSeats={[mySeat]}
           onThrow={onThrow}
           sound={sound}
           onSettled={setSettledId}
@@ -630,8 +652,8 @@ function Playing({
                 game={game}
                 names={names}
                 viewer={mySeat}
-                onRematch={() => send({ kind: "rematch" })}
-                rematchLabel={me.rematch ? T.rematchWaiting : T.rematch}
+                onPlayAgain={() => send({ kind: "rematch" })}
+                playAgainLabel={me.rematch ? T.rematchWaiting : T.rematch}
                 waiting={me.rematch || opponentGone}
                 note={note}
                 onLeave={onLeave}
@@ -757,7 +779,7 @@ function useOnlineStats(game: DuelGame | null, mySeat: number): void {
   useEffect(() => {
     if (game !== null && mySeat >= 0) {
       const now = Date.now();
-      const round = `${game.seed}-${game.round}`;
+      const round = `${game.seed}-${game.table}`;
       if (game.phase !== "pick" && !booked.current.has(`start-${round}`)) {
         booked.current.add(`start-${round}`);
         startedAt.current = now;
@@ -770,13 +792,13 @@ function useOnlineStats(game: DuelGame | null, mySeat: number): void {
         !booked.current.has(`throw-${round}-${record.id}`)
       ) {
         booked.current.add(`throw-${round}-${record.id}`);
+        const own = game.players[mySeat].character;
+        const used =
+          record.input.special && own !== null
+            ? characterById(own).special
+            : null;
         updateDuelStats((stats) =>
-          withThrow(
-            stats,
-            record.damage,
-            record.best === "head",
-            record.input.ability,
-          ),
+          withThrow(stats, record.hit !== null, record.hit === "head", used),
         );
       }
       const me = game.players[mySeat];
@@ -796,7 +818,12 @@ function useOnlineStats(game: DuelGame | null, mySeat: number): void {
         });
         recordPlayTime(STATS_ID, now - startedAt.current, now);
         updateDuelStats((stats) =>
-          withMatch(stats, character, won, me.hp === me.maxHp),
+          withMatch(
+            stats,
+            character,
+            won,
+            game.players[1 - mySeat].roundWins === 0,
+          ),
         );
       }
     }

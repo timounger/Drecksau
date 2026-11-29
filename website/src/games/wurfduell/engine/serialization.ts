@@ -7,14 +7,14 @@
  * one place that decides whether it is really a Wurfduell match or move; the
  * referee then decides whether the move is allowed.
  */
-import { ABILITY_IDS, CHARACTER_IDS } from "./characters";
+import { BEST_OF_CHOICES } from "./game";
+import { CHARACTER_IDS } from "./characters";
 import type {
-  AbilityId,
   CharacterId,
-  Statuses,
   DuelGame,
   DuelMove,
   DuelPlayer,
+  FighterSnapshot,
   ThrowRecord,
 } from "./types";
 
@@ -24,10 +24,14 @@ const PHASES: readonly string[] = ["pick", "throw", "over"];
 /** The kinds of move a client may send. */
 const MOVE_KINDS: readonly string[] = ["pick", "throw", "resign", "rematch"];
 
-/** Whether a value names an ability, or is null for none. */
-function isAbilityOrNull(value: unknown): boolean {
-  return value === null || ABILITY_IDS.includes(value as AbilityId);
-}
+/** The defences there are. */
+const GUARDS: readonly string[] = ["hop", "leap", "roots"];
+
+/** The ways a throw can hit. */
+const HITS: readonly string[] = ["head", "body", "blast"];
+
+/** The ways a match can end. */
+const END_REASONS: readonly string[] = ["fall", "resign"];
 
 /**
  * Whether a value is a match.
@@ -40,19 +44,22 @@ export function isDuelGame(value: unknown): value is DuelGame {
   return (
     isObject(value) &&
     Number.isFinite(game.seed) &&
-    Number.isInteger(game.round) &&
+    Number.isInteger(game.table) &&
     PHASES.includes(game.phase) &&
+    BEST_OF_CHOICES.includes(game.bestOf) &&
+    typeof game.windOn === "boolean" &&
+    Number.isInteger(game.round) &&
+    game.round >= 1 &&
+    Number.isInteger(game.turnNumber) &&
     Array.isArray(game.players) &&
     game.players.length === 2 &&
     game.players.every(isPlayer) &&
-    (game.turn === 0 || game.turn === 1) &&
+    isSeat(game.turn) &&
     Number.isInteger(game.wind) &&
     Number.isInteger(game.scenery) &&
     (game.lastThrow === null || isThrowRecord(game.lastThrow)) &&
-    (game.winner === null || game.winner === 0 || game.winner === 1) &&
-    (game.endReason === null ||
-      game.endReason === "ko" ||
-      game.endReason === "resign")
+    (game.winner === null || isSeat(game.winner)) &&
+    (game.endReason === null || END_REASONS.includes(game.endReason))
   );
 }
 
@@ -68,7 +75,7 @@ export function isDuelMove(value: unknown): value is DuelMove {
     character?: unknown;
     angle?: unknown;
     power?: unknown;
-    ability?: unknown;
+    special?: unknown;
   };
   let valid = isObject(value) && MOVE_KINDS.includes(move.kind as string);
   if (valid && move.kind === "pick") {
@@ -77,7 +84,7 @@ export function isDuelMove(value: unknown): value is DuelMove {
     valid =
       Number.isFinite(move.angle) &&
       Number.isFinite(move.power) &&
-      isAbilityOrNull(move.ability);
+      typeof move.special === "boolean";
   }
   return valid;
 }
@@ -89,11 +96,13 @@ function isPlayer(value: unknown): value is DuelPlayer {
     isObject(value) &&
     typeof player.name === "string" &&
     (player.character === null || CHARACTER_IDS.includes(player.character)) &&
-    Number.isFinite(player.hp) &&
-    Number.isFinite(player.maxHp) &&
-    Array.isArray(player.used) &&
-    player.used.every((id) => ABILITY_IDS.includes(id)) &&
-    isStatuses(player.status) &&
+    Number.isFinite(player.back) &&
+    Number.isFinite(player.weakness) &&
+    Number.isInteger(player.meter) &&
+    isGuardOrNull(player.guard) &&
+    Number.isInteger(player.iced) &&
+    typeof player.shaky === "boolean" &&
+    Number.isInteger(player.roundWins) &&
     Number.isInteger(player.throws) &&
     Number.isInteger(player.hits) &&
     Number.isInteger(player.wins) &&
@@ -107,40 +116,47 @@ function isThrowRecord(value: unknown): value is ThrowRecord {
   return (
     isObject(value) &&
     Number.isInteger(record.id) &&
-    (record.by === 0 || record.by === 1) &&
+    isSeat(record.by) &&
+    Number.isInteger(record.round) &&
+    Number.isInteger(record.turnNumber) &&
     isObject(record.input) &&
     Number.isFinite(record.input.angle) &&
     Number.isFinite(record.input.power) &&
-    isAbilityOrNull(record.input.ability) &&
+    typeof record.input.special === "boolean" &&
     Number.isInteger(record.wind) &&
-    Number.isFinite(record.damage) &&
-    typeof record.shielded === "boolean" &&
-    Number.isFinite(record.heal) &&
-    Number.isFinite(record.burn) &&
-    (record.burnSeat === null ||
-      record.burnSeat === 0 ||
-      record.burnSeat === 1) &&
-    typeof record.frozen === "boolean" &&
-    typeof record.knockout === "boolean" &&
-    (record.best === null ||
-      record.best === "head" ||
-      record.best === "body") &&
+    Array.isArray(record.before) &&
+    record.before.length === 2 &&
+    record.before.every(isSnapshot) &&
+    (record.hit === null || HITS.includes(record.hit)) &&
+    Number.isFinite(record.weaken) &&
+    Number.isFinite(record.knock) &&
+    typeof record.fell === "boolean" &&
+    isGuardOrNull(record.dodge) &&
+    typeof record.matchOver === "boolean" &&
     typeof record.auto === "boolean"
   );
 }
 
-/** Whether a value is a fighter's lingering effects. */
-function isStatuses(value: unknown): value is Statuses {
-  const status = value as Statuses;
+/** Whether a value is how a fighter stood before a throw. */
+function isSnapshot(value: unknown): value is FighterSnapshot {
+  const snapshot = value as FighterSnapshot;
   return (
     isObject(value) &&
-    typeof status.shield === "boolean" &&
-    typeof status.frozen === "boolean" &&
-    typeof status.shaky === "boolean" &&
-    typeof status.rooted === "boolean" &&
-    typeof status.blind === "boolean" &&
-    Number.isInteger(status.burn)
+    Number.isFinite(snapshot.back) &&
+    Number.isFinite(snapshot.weakness) &&
+    isGuardOrNull(snapshot.guard) &&
+    Number.isInteger(snapshot.iced)
   );
+}
+
+/** Whether a value names a defence, or is null for none. */
+function isGuardOrNull(value: unknown): boolean {
+  return value === null || GUARDS.includes(value as string);
+}
+
+/** Whether a value is one of the two seats. */
+function isSeat(value: unknown): boolean {
+  return value === 0 || value === 1;
 }
 
 /** Whether a value is a plain object. */

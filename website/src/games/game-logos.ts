@@ -50,6 +50,7 @@ import weihnachtsmann from "./weihnachtsmann/assets/logo.webp";
 import wurfduell from "./wurfduell/assets/logo.webp";
 import frostFortress from "./frost-fortress/assets/logo.webp";
 import imperavis from "./imperavis/assets/logo.webp";
+import dawnOfKingdoms from "./dawn-of-kingdoms/assets/logo.webp";
 
 /** One cover logo per game. */
 export const GAME_LOGOS: Readonly<Record<GameId, StaticImageData>> = {
@@ -92,4 +93,5 @@ export const GAME_LOGOS: Readonly<Record<GameId, StaticImageData>> = {
   wurfduell,
   "frost-fortress": frostFortress,
   imperavis,
+  "dawn-of-kingdoms": dawnOfKingdoms,
 };

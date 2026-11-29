@@ -50,7 +50,8 @@ export type GameId =
   | "weihnachtsmann"
   | "wurfduell"
   | "frost-fortress"
-  | "imperavis";
+  | "imperavis"
+  | "dawn-of-kingdoms";
 
 /** The shelves the collection is sorted onto. */
 export type GameCategory =
@@ -446,7 +447,7 @@ const ENTRIES: readonly GameDefinition[] = [
     id: "wurfduell",
     name: "Wurfduell",
     tagline:
-      "Tomate, Torte, Kanonenkugel - zielen, Wind lesen und den anderen zuerst k.o. werfen.",
+      "Tomate, Torte, Kanonenkugel - in 3D zielen, Wind lesen und den anderen von seiner Festung werfen.",
     emoji: "\u{1F345}",
     href: "/wurfduell",
     category: "action",
@@ -471,6 +472,16 @@ const ENTRIES: readonly GameDefinition[] = [
     href: "/imperavis",
     category: "action",
     addedOn: "2026-11-13",
+  },
+  {
+    id: "dawn-of-kingdoms",
+    name: "Dawn of Kingdoms",
+    tagline:
+      "Vom Dorf zum Königreich - sammeln, bauen, durch vier Zeitalter aufsteigen und Heere gegen rivalisierende Reiche führen.",
+    emoji: "\u{1F451}",
+    href: "/dawn-of-kingdoms",
+    category: "action",
+    addedOn: "2026-11-29",
   },
 ];
 

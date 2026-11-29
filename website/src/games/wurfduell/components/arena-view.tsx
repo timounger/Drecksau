@@ -1,12 +1,13 @@
 /**
- * The field and everything around it: the canvas, the line saying whose turn
- * it is, the ability bar and the hold-to-throw button.
+ * The field and everything around it: the 3D canvas with the HUD over it, the
+ * line saying whose turn it is, the hand-over prompt between two players at
+ * one device, and the special button.
  *
  * @module
  * @remarks
- * Shared by both modes. The owner hands in the match and says which seat this
- * screen throws for - the single-player screen the left one, the online screen
- * its own.
+ * Shared by every mode. The owner hands in the match and says which seats
+ * this screen throws for - against the computer the left one, at a shared
+ * device both, online its own.
  */
 "use client";
 
@@ -17,34 +18,38 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { ABILITIES, characterById } from "@/games/wurfduell/engine/characters";
+import { characterById, specialOf } from "@/games/wurfduell/engine/characters";
+import { specialReady } from "@/games/wurfduell/engine/game";
 import type { DuelGame, ThrowInput } from "@/games/wurfduell/engine/types";
 import type { SoundPlayer } from "@/games/wurfduell/audio/sounds";
 import { useArena, type Arena } from "@/games/wurfduell/hooks/use-arena";
 import { WURFDUELL_TEXTS as T } from "@/games/wurfduell/i18n/texts";
 import { useFullscreen } from "@/lib/screen/use-fullscreen";
-import { useShotRatio } from "@/lib/screen/use-shot-ratio";
-import { VIEW_HEIGHT_TALL, VIEW_HEIGHT_WIDE, VIEW_WIDTH } from "./render";
 import {
   aimDotsSetting,
   cameraSetting,
+  qualitySetting,
 } from "@/games/wurfduell/settings/preferences";
-
-/** The media query of an upright phone, which gets a taller picture. */
-const UPRIGHT_QUERY = "(orientation: portrait) and (max-width: 700px)";
+import type { StoredValue } from "@/lib/storage/stored-value";
+import { Hud, SEAT_COLORS } from "./hud";
+import { FighterPortrait } from "./portraits";
 
 /** Props of {@link ArenaView}. */
 export type ArenaViewProps = {
   readonly game: DuelGame;
   readonly names: readonly string[];
-  /** The seat this screen throws for. */
-  readonly controlSeat: number;
+  /** The seats this screen throws for. */
+  readonly controlSeats: readonly number[];
   readonly onThrow: (input: ThrowInput) => void;
   readonly sound: SoundPlayer;
   /** Told whenever a throw's animation has finished. */
   readonly onSettled?: (throwId: number) => void;
   /** Gives up the match for this screen's player. */
   readonly onResign?: () => void;
+  /** Whether two players share this device and hand it over between turns. */
+  readonly handover?: boolean;
+  /** Whether the opponent is the computer, for the status line. */
+  readonly computerSeat?: number | null;
   /** Something laid over the field - the end-of-match panel. */
   readonly overlay?: ReactNode;
   /** Something beside the status line - an online turn clock. */
@@ -60,42 +65,33 @@ export type ArenaViewProps = {
 export function ArenaView({
   game,
   names,
-  controlSeat,
+  controlSeats,
   onThrow,
   sound,
   onSettled,
   onResign,
+  handover = false,
+  computerSeat = null,
   overlay,
   extra,
 }: ArenaViewProps): ReactElement {
-  const upright = useUpright();
-  const viewHeight = upright ? VIEW_HEIGHT_TALL : VIEW_HEIGHT_WIDE;
-  const cameraMode = useSyncExternalStore(
-    cameraSetting.subscribe,
-    cameraSetting.getSnapshot,
-    cameraSetting.getServerSnapshot,
-  );
-  const aimDots = useSyncExternalStore(
-    aimDotsSetting.subscribe,
-    aimDotsSetting.getSnapshot,
-    aimDotsSetting.getServerSnapshot,
-  );
+  const cameraMode = useStored(cameraSetting);
+  const aimDots = useStored(aimDotsSetting);
+  const quality = useStored(qualitySetting);
+  const currentId = game.lastThrow?.id ?? 0;
+
   const { canvasRef, pointer, ...arena } = useArena({
     game,
-    names,
-    controlSeat,
+    controlSeats,
     onThrow,
     sound,
     cameraMode,
     aimDots,
-    viewHeight,
+    quality,
+    handover,
   });
-  // As wide as fits the screen's height, so the feet are never cut off on a
-  // phone held sideways.
-  const fitHeight = `calc((100svh - 1rem) * ${VIEW_WIDTH} / ${viewHeight})`;
   const stageRef = useRef<HTMLDivElement>(null);
   const fullscreen = useFullscreen(stageRef);
-  useShotRatio(canvasRef, stageRef);
 
   const settledId = arena.settledId;
   useEffect(() => {
@@ -103,32 +99,43 @@ export function ArenaView({
   }, [onSettled, settledId]);
 
   const seat = game.turn;
-  const animating = settledId !== (game.lastThrow?.id ?? 0);
-
+  const animating = settledId !== currentId;
   let status: string = T.turnOf(names[seat] ?? "");
   if (game.phase === "over") {
     status = T.winnerIs(names[game.winner ?? 0] ?? "");
   } else if (animating) {
     status = T.watching;
-  } else if (arena.canAim) {
+  } else if (arena.canAim && controlSeats.length === 1) {
     status = T.yourTurn;
+  } else if (computerSeat === seat) {
+    status = T.computerAims;
   }
   const autoNote = !animating && game.lastThrow?.auto === true;
-  const controls = (
-    <Controls arena={arena} game={game} controlSeat={controlSeat} />
-  );
+  const onTurn = game.players[seat]?.character ?? null;
+  const showTurn = game.phase === "throw" && !animating;
 
   return (
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p
           data-testid="wd-status"
-          className={`rounded-lg px-3 py-1 font-semibold ${
-            arena.canAim
-              ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"
-              : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-          }`}
+          data-seat={showTurn ? seat : ""}
+          className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-base font-black text-white shadow sm:text-lg"
+          style={{
+            backgroundColor: showTurn
+              ? SEAT_COLORS[seat]
+              : game.phase === "over"
+                ? "#16a34a"
+                : "#52525b",
+          }}
         >
+          {showTurn && onTurn !== null && (
+            <FighterPortrait
+              character={onTurn}
+              facing={seat === 0 ? 1 : -1}
+              className="h-8 w-7"
+            />
+          )}
           {status}
         </p>
         <div className="flex items-center gap-2">
@@ -150,18 +157,39 @@ export function ArenaView({
         </p>
       )}
 
-      <div ref={stageRef} className="game-fullscreen relative">
+      <div
+        ref={stageRef}
+        className="game-fullscreen relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-300 bg-sky-200 shadow-sm select-none sm:aspect-[16/9] dark:border-zinc-700"
+      >
         <canvas
+          // A new light or graphics level gets a fresh canvas: a WebGL context
+          // that was given back cannot be used again.
+          key={`${game.scenery}-${quality}`}
           ref={canvasRef}
           data-testid="wd-canvas"
-          width={VIEW_WIDTH}
-          height={viewHeight}
           {...pointer}
-          style={{ maxWidth: fitHeight }}
-          className={`mx-auto block w-full touch-none rounded-2xl border border-zinc-300 shadow-sm select-none dark:border-zinc-700 ${
+          className={`absolute inset-0 block h-full w-full touch-none ${
             arena.canAim ? "cursor-crosshair" : "cursor-default"
           }`}
         />
+        <Hud
+          game={game}
+          names={names}
+          hud={arena.hud}
+          aim={arena.canAim ? { angle: arena.angle, power: arena.power } : null}
+        />
+        {arena.noGl && (
+          <p className="absolute inset-x-4 top-1/2 -translate-y-1/2 rounded-xl bg-white/90 p-4 text-center text-sm font-semibold text-zinc-800">
+            {T.noGl}
+          </p>
+        )}
+        {arena.waitingHand && (
+          <Handover
+            name={names[seat] ?? ""}
+            seat={seat}
+            onGo={arena.takeHand}
+          />
+        )}
         {overlay}
         {fullscreen.active && (
           <button
@@ -173,15 +201,17 @@ export function ArenaView({
           </button>
         )}
         {fullscreen.active && (
-          <div className="game-controls flex justify-center">{controls}</div>
+          <div className="game-controls absolute inset-x-0 bottom-2 flex justify-center">
+            <SpecialButton arena={arena} game={game} />
+          </div>
         )}
       </div>
 
-      {!fullscreen.active && controls}
+      {!fullscreen.active && <SpecialButton arena={arena} game={game} />}
 
       <div className="game-hint flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-zinc-500 dark:text-zinc-400">
-          {T.controlsPointer} {T.controlsHint}
+          {T.controlsPointer}
           <span className="hidden sm:inline"> {T.controlsKeys}</span>
         </p>
         {onResign !== undefined && game.phase !== "over" && (
@@ -203,108 +233,98 @@ export function ArenaView({
   );
 }
 
-/**
- * Whether the screen is an upright phone.
- *
- * @returns true on a narrow screen held upright
- */
-function useUpright(): boolean {
+/** Reads a remembered value without breaking hydration. */
+function useStored<V>(store: StoredValue<V>): V {
   return useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia(UPRIGHT_QUERY);
-      query.addEventListener("change", onChange);
-      return () => query.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(UPRIGHT_QUERY).matches,
-    () => false,
+    store.subscribe,
+    store.getSnapshot,
+    store.getServerSnapshot,
   );
 }
 
-/** The ability bar, the angle read-out and the hold-to-throw button. */
-function Controls({
+/** The prompt that hands a shared device to the player on turn. */
+function Handover({
+  name,
+  seat,
+  onGo,
+}: {
+  readonly name: string;
+  readonly seat: number;
+  readonly onGo: () => void;
+}): ReactElement {
+  return (
+    <div
+      data-testid="wd-handover"
+      className="absolute inset-0 z-20 flex items-center justify-center bg-black/45 p-4"
+    >
+      <div className="flex max-w-sm flex-col items-center gap-3 rounded-2xl bg-white p-5 text-center text-zinc-900 shadow-xl">
+        <p className="text-2xl font-black" style={{ color: SEAT_COLORS[seat] }}>
+          {T.handoverTitle(name)}
+        </p>
+        <p className="text-sm text-zinc-600">{T.handoverHint}</p>
+        <button
+          type="button"
+          data-testid="wd-handover-go"
+          onClick={onGo}
+          className="cursor-pointer rounded-xl px-6 py-3 text-base font-bold text-white shadow"
+          style={{ backgroundColor: SEAT_COLORS[seat] }}
+        >
+          {T.handoverGo}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** The special button of the player on turn. */
+function SpecialButton({
   arena,
   game,
-  controlSeat,
 }: {
   readonly arena: Omit<Arena, "canvasRef" | "pointer">;
   readonly game: DuelGame;
-  readonly controlSeat: number;
-}): ReactElement {
-  const own = game.players[controlSeat];
-  const abilities =
-    own.character === null ? [] : characterById(own.character).abilities;
-  const armed = arena.armed === null ? null : ABILITIES[arena.armed];
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <div
-        role="group"
-        aria-label={T.abilitiesTitle}
-        className="flex flex-wrap justify-center gap-2"
+}): ReactElement | null {
+  const player = game.players[game.turn];
+  const def =
+    player?.character == null
+      ? null
+      : specialOf(characterById(player.character));
+  const ready = specialReady(game, game.turn);
+  const usable = arena.canAim && ready;
+  return def === null || game.phase !== "throw" ? null : (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button
+        type="button"
+        data-testid="wd-special"
+        aria-pressed={arena.special}
+        disabled={!usable}
+        onClick={arena.toggleSpecial}
+        title={def.description}
+        className={`flex min-h-12 max-w-md cursor-pointer items-center gap-2 rounded-xl border-2 px-3 py-1.5 text-left text-xs disabled:cursor-default ${
+          arena.special
+            ? "border-violet-500 bg-violet-100 text-violet-900 dark:bg-violet-900/50 dark:text-violet-100"
+            : "border-zinc-300 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+        } ${usable ? "" : "opacity-60"}`}
       >
-        {abilities.map((id, index) => {
-          const ability = ABILITIES[id];
-          const spent = own.used.includes(id);
-          const active = arena.armed === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              data-testid={`wd-ability-${id}`}
-              aria-pressed={active}
-              title={ability.description}
-              disabled={!arena.canAim || spent}
-              onClick={() => arena.toggleAbility(id)}
-              className={`flex min-h-11 max-w-[11rem] cursor-pointer items-center gap-2 rounded-xl border-2 px-2 py-1 text-left text-xs disabled:cursor-default ${
-                active
-                  ? "border-amber-500 bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100"
-                  : "border-zinc-300 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-              } ${spent ? "opacity-35 grayscale" : arena.canAim ? "" : "opacity-60"}`}
-            >
-              <span className="text-xl" aria-hidden="true">
-                {ability.icon}
-              </span>
-              <span className="flex flex-col">
-                <span className="font-bold">
-                  <span className="hidden text-zinc-400 sm:inline">
-                    {index + 1}{" "}
-                  </span>
-                  {ability.name}
-                </span>
-                <span className="leading-tight text-zinc-500 dark:text-zinc-400">
-                  {spent ? T.used : ability.description}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        {armed !== null && (
-          <span className="rounded-lg bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">
-            {T.abilityArmed(armed.name)}
-          </span>
-        )}
-        <span
-          data-testid="wd-angle"
-          className="rounded-lg bg-zinc-100 px-2 py-1 text-xs font-medium tabular-nums dark:bg-zinc-800"
-        >
-          {T.angle(arena.angle)}
+        <span className="text-2xl" aria-hidden="true">
+          {def.icon}
         </span>
-        <button
-          type="button"
-          data-testid="wd-throw"
-          disabled={!arena.canAim}
-          onPointerDown={(event) => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            arena.startCharge();
-          }}
-          onPointerUp={arena.release}
-          onContextMenu={(event) => event.preventDefault()}
-          className="cursor-pointer touch-none rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow select-none hover:bg-red-700 disabled:cursor-default disabled:opacity-40"
-        >
-          {arena.charging ? T.releaseToThrow : T.holdToThrow}
-        </button>
-      </div>
+        <span className="flex flex-col">
+          <span className="font-bold">
+            {T.specialButton(def.name)}{" "}
+            <span className={ready ? "text-violet-600" : "text-zinc-400"}>
+              (
+              {ready
+                ? T.specialReady
+                : T.specialCharging(player.meter, def.charge)}
+              )
+            </span>
+          </span>
+          <span className="leading-tight text-zinc-500 dark:text-zinc-400">
+            {arena.special ? T.specialArmed(def.name) : def.description}
+          </span>
+        </span>
+      </button>
     </div>
   );
 }

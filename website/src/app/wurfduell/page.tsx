@@ -10,7 +10,7 @@ import { WurfduellGame } from "@/games/wurfduell/components/wurfduell-game";
 export const metadata: Metadata = {
   title: "Wurfduell",
   description:
-    "Zwei Figuren bewerfen sich mit Tomaten, Torten und Kanonenkugeln - wer zuerst k.o. ist, verliert.",
+    "Zwei Figuren bewerfen sich von zwei Festungen aus mit Tomaten, Torten und Kanonenkugeln - wer herunterfällt, verliert die Runde.",
 };
 
 /**

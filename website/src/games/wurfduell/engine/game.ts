@@ -1,44 +1,47 @@
 /**
  * The rules of a match: choosing fighters, taking turns at throwing, the
- * abilities, losing life points, the knockout and the rematch.
+ * special meter, the weakness, falling off and the rounds.
  *
  * @module
  * @remarks
- * One pure reducer, {@link applyMove}, used by the single-player screen and as
- * the online referee alike. It never reads a clock and never draws a random
+ * One pure reducer, {@link applyMove}, used by the local screens and as the
+ * online referee alike. It never reads a clock and never draws a random
  * number of its own - wind, scenery and every wobble come from the match
  * seed - so host and guest agree on everything without sending more than the
- * throw and the ability that went with it.
+ * throw and whether the special went with it.
  *
- * **One ability per throw, and always with a throw.** An ability is chosen,
- * then the throw is made; healing and the like happen first, effects on the
- * opponent afterwards. So a turn always ends the same way - with something in
- * the air - and nobody has to learn which abilities cost a turn and which do
- * not.
+ * **Strictly one throw per turn.** A turn is always the same: optionally
+ * switch on the special, then throw. Offensive specials change this very
+ * throw; a defence (the ninja's hop, the acrobat's leap, the gardener's
+ * roots) is armed with it and goes off on the opponent's next throw; the
+ * dino's roar makes that next throw wobble. Nothing ever skips a turn or
+ * gives a second one.
+ *
+ * **A round ends with a fall.** Every hit adds weakness and pushes the target
+ * back on their platform; the weaker they are, the further. Whoever's body
+ * passes the edge of their platform falls and loses the round. The next
+ * round starts at once with fresh fighters on the same fortresses; the throw
+ * that ended the last one stays in `lastThrow` with everything a screen
+ * needs to show the fall.
  */
-import { SCENERY_STYLES, WIND_MAX_STEPS } from "./arena";
-import {
-  ABILITIES,
-  ABILITY_IDS,
-  CHARACTER_IDS,
-  characterById,
-  itemFor,
-} from "./characters";
+import { MIN_BACK, SCENERY_STYLES, START_BACK, WIND_MAX_STEPS } from "./arena";
+import { CHARACTER_IDS, characterById, itemFor, specialOf } from "./characters";
 import {
   ANGLE_MAX,
   ANGLE_MIN,
-  simulateFlight,
-  type Flight,
-  type FlightSetup,
+  WOBBLE_ANGLE,
+  WOBBLE_POWER,
+  traceThrow,
+  type ThrowSetup,
+  type ThrowTrace,
 } from "./physics";
 import { intAt, nextSeed, randomAt } from "./random";
 import type {
-  AbilityId,
   CharacterId,
   DuelGame,
   DuelMove,
   DuelPlayer,
-  Statuses,
+  FighterSnapshot,
   ThrowInput,
   ThrowRecord,
 } from "./types";
@@ -46,39 +49,40 @@ import type {
 /** Always two: this is a duel. */
 export const PLAYER_COUNT = 2;
 
-/** Life points the hot sauce burns off per turn. */
-export const BURN_DAMAGE = 10;
+/** The match lengths there are, in rounds. */
+/* eslint-disable-next-line @typescript-eslint/no-magic-numbers -- the match lengths themselves */
+export const BEST_OF_CHOICES: readonly number[] = [1, 3, 5];
 
-/** How many turns the hot sauce burns. */
-export const BURN_TURNS = 2;
+/** The match length used when nothing else was chosen. */
+export const DEFAULT_BEST_OF = 3;
 
-/** The most strength a tangled fighter can put into a throw. */
-export const ROOTED_POWER = 0.7;
-
-/** How far a wobbling throw strays: degrees and strength either way. */
-const WOBBLE_ANGLE = 9;
-const WOBBLE_POWER = 0.12;
+/** The most weakness a fighter can have. */
+export const MAX_WEAKNESS = 100;
 
 /** Which draws of the seed decide what. */
 const DRAW_SCENERY = 2;
 const DRAW_WIND = 100;
 const DRAW_WOBBLE = 3000;
 
-/** No lingering effects at all. */
-const CLEAR: Statuses = {
-  shield: false,
-  frozen: false,
-  shaky: false,
-  rooted: false,
-  blind: false,
-  burn: 0,
-};
-
 /** The throw made for a player who ran out of time: a feeble lob. */
 export const WEAK_THROW: ThrowInput = {
   angle: 45,
   power: 0.3,
-  ability: null,
+  special: false,
+};
+
+/** Settings of a new match. */
+export type MatchRules = {
+  /** Rounds: best of 1, 3 or 5. */
+  readonly bestOf: number;
+  /** Whether the wind blows. */
+  readonly windOn: boolean;
+};
+
+/** The rules used when nothing else was chosen. */
+export const DEFAULT_RULES: MatchRules = {
+  bestOf: DEFAULT_BEST_OF,
+  windOn: true,
 };
 
 /**
@@ -86,26 +90,35 @@ export const WEAK_THROW: ThrowInput = {
  *
  * @param names - the two players, left seat first
  * @param seed - where the match's wind and scenery come from
- * @param round - how many matches this table has played before
- * @param wins - each seat's wins so far at this table
+ * @param rules - rounds and wind
+ * @param table - how many matches this table has played before
+ * @param wins - each seat's match wins so far at this table
  * @returns the match in its choosing phase
  * @remarks
- * Who starts alternates with the round, so a rematch is not won by the same
- * player always having the first throw.
+ * Who starts alternates with the table count, so a rematch is not won by the
+ * same player always having the first throw.
  */
 export function createGame(
   names: readonly string[],
   seed: number,
-  round = 0,
+  rules: MatchRules = DEFAULT_RULES,
+  table = 0,
   wins: readonly number[] = [0, 0],
 ): DuelGame {
+  const bestOf = BEST_OF_CHOICES.includes(rules.bestOf)
+    ? rules.bestOf
+    : DEFAULT_BEST_OF;
   return {
     seed,
-    round,
+    table,
     phase: "pick",
+    bestOf,
+    windOn: rules.windOn,
+    round: 1,
+    turnNumber: 0,
     players: [0, 1].map((seat) => freshPlayer(names[seat] ?? "", wins[seat])),
-    turn: round % PLAYER_COUNT,
-    wind: windFor(seed, 0),
+    turn: table % PLAYER_COUNT,
+    wind: windFor(seed, 0, rules.windOn),
     scenery: intAt(seed, DRAW_SCENERY, SCENERY_STYLES),
     lastThrow: null,
     winner: null,
@@ -136,7 +149,7 @@ export function applyMove(
         next = throwAt(
           game,
           seat,
-          { angle: move.angle, power: move.power, ability: move.ability },
+          { angle: move.angle, power: move.power, special: move.special },
           move.auto === true,
         );
         break;
@@ -181,7 +194,7 @@ export function seatOnTurn(game: DuelGame): number | null {
  */
 export function turnKey(game: DuelGame): string {
   const picked = game.players.filter((p) => p.character !== null).length;
-  return `${game.round}-${game.phase}-${picked}-${game.lastThrow?.id ?? 0}`;
+  return `${game.table}-${game.phase}-${picked}-${game.lastThrow?.id ?? 0}`;
 }
 
 /**
@@ -189,34 +202,39 @@ export function turnKey(game: DuelGame): string {
  *
  * @param seed - the match seed
  * @param throwNumber - how many throws were made before it
+ * @param on - whether there is wind at all
  * @returns the wind in steps, from -max to +max
  */
-export function windFor(seed: number, throwNumber: number): number {
+export function windFor(seed: number, throwNumber: number, on = true): number {
+  return on
+    ? intAt(seed, DRAW_WIND + throwNumber, WIND_MAX_STEPS * 2 + 1) -
+        WIND_MAX_STEPS
+    : 0;
+}
+
+/**
+ * Whether a seat's special is charged.
+ *
+ * @param game - the match
+ * @param seat - the seat
+ * @returns true when the meter is full
+ */
+export function specialReady(game: DuelGame, seat: number): boolean {
+  const player = game.players[seat];
   return (
-    intAt(seed, DRAW_WIND + throwNumber, WIND_MAX_STEPS * 2 + 1) -
-    WIND_MAX_STEPS
+    player.character !== null &&
+    player.meter >= specialOf(characterById(player.character)).charge
   );
 }
 
 /**
- * Whether a seat may still use an ability.
+ * Rounds a seat needs to win the match.
  *
  * @param game - the match
- * @param seat - the seat
- * @param ability - the ability
- * @returns true when it is theirs and not spent yet
+ * @returns the majority of its rounds
  */
-export function canUseAbility(
-  game: DuelGame,
-  seat: number,
-  ability: AbilityId,
-): boolean {
-  const player = game.players[seat];
-  return (
-    player.character !== null &&
-    characterById(player.character).abilities.includes(ability) &&
-    !player.used.includes(ability)
-  );
+export function roundsToWin(game: DuelGame): number {
+  return Math.floor(game.bestOf / 2) + 1;
 }
 
 /**
@@ -225,40 +243,68 @@ export function canUseAbility(
  *
  * @param seed - where the choice comes from
  * @param salt - so the two seats do not draw the same
+ * @param avoid - a fighter not to draw, if possible
  * @returns a fighter
  */
-export function randomCharacter(seed: number, salt: number): CharacterId {
-  return CHARACTER_IDS[intAt(seed, salt, CHARACTER_IDS.length)];
+export function randomCharacter(
+  seed: number,
+  salt: number,
+  avoid: CharacterId | null = null,
+): CharacterId {
+  const choices = CHARACTER_IDS.filter((id) => id !== avoid);
+  return choices[intAt(seed, salt, choices.length)];
+}
+
+/**
+ * How both fighters stand now, as a throw would start from it.
+ *
+ * @param game - the match
+ * @returns a snapshot per seat
+ */
+export function snapshotOf(game: DuelGame): FighterSnapshot[] {
+  return game.players.map((player) => ({
+    back: player.back,
+    weakness: player.weakness,
+    guard: player.guard,
+    iced: player.iced,
+  }));
 }
 
 /**
  * Everything a throw from a seat flies with - the same for the referee, the
  * replay on screen, the aiming help and the computer.
  *
- * @param game - the match
+ * @param game - the match (for the fighters)
  * @param seat - who throws
  * @param input - the throw, as it leaves the hand
  * @param wind - the wind it meets
- * @returns the flight's setup
+ * @param before - how both stand, left seat first
+ * @returns the throw's setup
  */
-export function flightSetup(
+export function throwSetup(
   game: DuelGame,
   seat: number,
   input: ThrowInput,
   wind: number,
-): FlightSetup {
+  before: readonly FighterSnapshot[],
+): ThrowSetup {
   const thrower = characterById(game.players[seat].character ?? "koch");
   const target = characterById(game.players[1 - seat].character ?? "koch");
-  const ability = input.ability === null ? null : ABILITIES[input.ability];
+  const special = input.special ? specialOf(thrower) : null;
+  const victim = before[1 - seat];
   return {
     seat,
     thrower,
     target,
-    angle: input.angle,
-    power: input.power,
-    item: itemFor(thrower, input.ability),
-    volley: ability?.volley ?? [0],
-    wind: ability?.calm === true ? 0 : wind,
+    input,
+    item: itemFor(thrower, input.special),
+    special,
+    wind,
+    throwerBack: before[seat].back,
+    targetBack: victim.back,
+    targetWeakness: victim.weakness,
+    targetGuard: victim.guard,
+    targetIced: victim.iced > 0 || (special?.ice ?? 0) > 0,
   };
 }
 
@@ -267,11 +313,11 @@ export function flightSetup(
  *
  * @param game - the match the throw belongs to
  * @param record - the throw
- * @returns its flight
+ * @returns its whole course
  */
-export function flightOf(game: DuelGame, record: ThrowRecord): Flight {
-  return simulateFlight(
-    flightSetup(game, record.by, record.input, record.wind),
+export function traceOf(game: DuelGame, record: ThrowRecord): ThrowTrace {
+  return traceThrow(
+    throwSetup(game, record.by, record.input, record.wind, record.before),
   );
 }
 
@@ -280,14 +326,30 @@ function freshPlayer(name: string, wins = 0): DuelPlayer {
   return {
     name,
     character: null,
-    hp: 0,
-    maxHp: 0,
-    used: [],
-    status: CLEAR,
+    back: START_BACK,
+    weakness: 0,
+    meter: 0,
+    guard: null,
+    iced: 0,
+    shaky: false,
+    roundWins: 0,
     throws: 0,
     hits: 0,
     wins,
     rematch: false,
+  };
+}
+
+/** A player at the start of a new round: back at the front, fresh. */
+function freshRound(player: DuelPlayer): DuelPlayer {
+  return {
+    ...player,
+    back: START_BACK,
+    weakness: 0,
+    meter: 0,
+    guard: null,
+    iced: 0,
+    shaky: false,
   };
 }
 
@@ -304,20 +366,14 @@ function pick(
     player.character === null &&
     CHARACTER_IDS.includes(character)
   ) {
-    const hp = characterById(character).maxHp;
-    const players = replace(game.players, seat, {
-      ...player,
-      character,
-      hp,
-      maxHp: hp,
-    });
+    const players = replace(game.players, seat, { ...player, character });
     const ready = players.every((p) => p.character !== null);
     next = { ...game, players, phase: ready ? "throw" : "pick" };
   }
   return next;
 }
 
-/** A seat throws, perhaps with an ability. */
+/** A seat throws, perhaps with its special. */
 function throwAt(
   game: DuelGame,
   seat: number,
@@ -329,7 +385,7 @@ function throwAt(
     game.phase === "throw" &&
     game.turn === seat &&
     isThrowInput(asked) &&
-    (asked.ability === null || canUseAbility(game, seat, asked.ability)) &&
+    (!asked.special || specialReady(game, seat)) &&
     game.players.every((p) => p.character !== null)
   ) {
     next = resolveThrow(game, seat, asked, auto);
@@ -337,7 +393,7 @@ function throwAt(
   return next;
 }
 
-/** Works a legal throw out to the end, abilities and all. */
+/** Works a legal throw out to the end. */
 function resolveThrow(
   game: DuelGame,
   seat: number,
@@ -345,147 +401,139 @@ function resolveThrow(
   auto: boolean,
 ): DuelGame {
   const id = (game.lastThrow?.id ?? 0) + 1;
-  const ability = asked.ability === null ? null : ABILITIES[asked.ability];
   let thrower = game.players[seat];
   let other = game.players[1 - seat];
+  const special = asked.special
+    ? specialOf(characterById(thrower.character ?? "koch"))
+    : null;
 
-  // What lingers on the thrower acts on this throw, then is gone.
-  const input = steadied(game.seed, id, asked, thrower.status, ability);
-  const heal = Math.min(ability?.heal ?? 0, thrower.maxHp - thrower.hp);
-  const setup = flightSetup(game, seat, input, game.wind);
-  const flight = simulateFlight(setup);
+  // A strengthening soup works before the throw leaves the hand.
+  if (special?.heal !== undefined) {
+    thrower = {
+      ...thrower,
+      weakness: Math.max(0, thrower.weakness - special.heal),
+    };
+  }
+  const before = snapshotOf({
+    ...game,
+    players: replace(replace(game.players, seat, thrower), 1 - seat, other),
+  });
+  const input = steadied(game.seed, id, asked, thrower.shaky);
+  const setup = throwSetup(game, seat, input, game.wind, before);
+  const trace = traceThrow(setup);
+  const hit = trace.hit !== null;
 
-  const shielded = other.status.shield && flight.damage > 0;
-  const raw = shielded ? Math.ceil(flight.damage / 2) : flight.damage;
-  const damage = Math.min(other.hp, raw);
-  const hit = damage > 0;
-
+  const charge = specialOf(characterById(thrower.character ?? "koch")).charge;
   thrower = {
     ...thrower,
-    hp: thrower.hp + heal,
-    used: ability === null ? thrower.used : [...thrower.used, ability.id],
+    meter: special === null ? Math.min(charge, thrower.meter + 1) : 0,
+    weakness: Math.min(
+      MAX_WEAKNESS,
+      thrower.weakness + (special?.selfWeaken ?? 0),
+    ),
+    guard: special?.guard ?? null,
+    shaky: false,
     throws: thrower.throws + 1,
     hits: thrower.hits + (hit ? 1 : 0),
-    status: {
-      ...thrower.status,
-      shaky: false,
-      rooted: false,
-      blind: false,
-      shield: thrower.status.shield || ability?.status === "shield",
-    },
   };
+  const otherCharge = specialOf(
+    characterById(other.character ?? "koch"),
+  ).charge;
+  const iced = setup.targetIced
+    ? Math.max(other.iced, special?.ice ?? 0) - (hit ? 1 : 0)
+    : 0;
   other = {
     ...other,
-    hp: other.hp - damage,
-    status: afflicted(other.status, ability, hit, shielded),
+    back: Math.max(MIN_BACK, trace.finalBack),
+    weakness: Math.min(MAX_WEAKNESS, other.weakness + trace.weaken),
+    meter: hit ? Math.min(otherCharge, other.meter + 1) : other.meter,
+    // A defence goes off on exactly one throw, hit or miss.
+    guard: null,
+    iced: Math.max(0, iced),
+    shaky: other.shaky || special?.roar === true,
   };
 
   let players = replace(replace(game.players, seat, thrower), 1 - seat, other);
-  let winner: number | null = other.hp <= 0 ? seat : null;
-
-  // The opponent frozen: the thrower goes again, and the ice melts.
-  const frozen = winner === null && other.status.frozen;
-  let turn = 1 - seat;
-  if (frozen) {
-    turn = seat;
-    players = replace(players, 1 - seat, {
-      ...other,
-      status: { ...other.status, frozen: false },
-    });
-  }
-
-  // The hot sauce burns whoever is on turn now.
-  let burn = 0;
-  let burnSeat: number | null = null;
-  const onTurn = players[turn];
-  if (winner === null && onTurn.status.burn > 0) {
-    burn = Math.min(onTurn.hp, BURN_DAMAGE);
-    burnSeat = turn;
-    players = replace(players, turn, {
-      ...onTurn,
-      hp: onTurn.hp - burn,
-      status: { ...onTurn.status, burn: onTurn.status.burn - 1 },
-    });
-    winner = players[turn].hp <= 0 ? 1 - turn : null;
-  }
-
-  if (winner !== null) {
-    players = replace(players, winner, {
-      ...players[winner],
-      wins: players[winner].wins + 1,
-    });
-  }
-
-  return {
+  let next: DuelGame = {
     ...game,
     players,
-    phase: winner === null ? "throw" : "over",
-    turn,
-    wind: windFor(game.seed, id),
-    lastThrow: {
-      id,
-      by: seat,
-      input,
-      wind: setup.wind,
-      damage,
-      shielded,
-      heal,
-      burn,
-      burnSeat,
-      frozen,
-      knockout: winner !== null,
-      best: hit ? flight.best : null,
-      auto,
-    },
-    winner,
-    endReason: winner === null ? null : "ko",
+    turn: 1 - seat,
+    turnNumber: game.turnNumber + 1,
+    wind: windFor(game.seed, id, game.windOn),
   };
+  let matchOver = false;
+  if (trace.fell) {
+    const roundWinner = seat;
+    players = replace(players, roundWinner, {
+      ...players[roundWinner],
+      roundWins: players[roundWinner].roundWins + 1,
+    });
+    matchOver = players[roundWinner].roundWins >= roundsToWin(game);
+    if (matchOver) {
+      players = replace(players, roundWinner, {
+        ...players[roundWinner],
+        wins: players[roundWinner].wins + 1,
+      });
+      next = {
+        ...next,
+        players,
+        phase: "over",
+        winner: roundWinner,
+        endReason: "fall",
+      };
+    } else {
+      // The next round: fresh fighters, the other one starts.
+      const round = game.round + 1;
+      next = {
+        ...next,
+        players: players.map(freshRound),
+        round,
+        turnNumber: 0,
+        turn: (game.table + round - 1) % PLAYER_COUNT,
+      };
+    }
+  }
+
+  const record: ThrowRecord = {
+    id,
+    by: seat,
+    round: game.round,
+    turnNumber: game.turnNumber + 1,
+    input,
+    wind: game.wind,
+    before,
+    hit: trace.hit,
+    weaken: trace.weaken,
+    knock: trace.knock,
+    fell: trace.fell,
+    dodge: trace.dodge,
+    matchOver,
+    auto,
+  };
+  return { ...next, lastThrow: record };
 }
 
 /**
  * The throw as it really leaves the hand.
  *
  * @remarks
- * A shaken fighter (roared at, or after the rum) throws with a wobble drawn
- * from the seed; a tangled one cannot throw harder than {@link ROOTED_POWER}.
+ * A roared-at fighter throws with a wobble drawn from the seed.
  */
 function steadied(
   seed: number,
   id: number,
   asked: ThrowInput,
-  status: Statuses,
-  ability: (typeof ABILITIES)[AbilityId] | null,
+  shaky: boolean,
 ): ThrowInput {
   let { angle, power } = asked;
-  if (status.shaky || ability?.wobbleSelf === true) {
+  if (shaky) {
     angle += (randomAt(seed, DRAW_WOBBLE + id * 2) * 2 - 1) * WOBBLE_ANGLE;
     power += (randomAt(seed, DRAW_WOBBLE + id * 2 + 1) * 2 - 1) * WOBBLE_POWER;
-  }
-  if (status.rooted) {
-    power = Math.min(power, ROOTED_POWER);
   }
   return {
     angle: Math.min(ANGLE_MAX, Math.max(ANGLE_MIN, angle)),
     power: Math.min(1, Math.max(0, power)),
-    ability: asked.ability,
-  };
-}
-
-/** What the thrower's ability leaves on the opponent. */
-function afflicted(
-  status: Statuses,
-  ability: (typeof ABILITIES)[AbilityId] | null,
-  hit: boolean,
-  shielded: boolean,
-): Statuses {
-  const effect = ability?.status;
-  return {
-    shield: status.shield && !shielded,
-    frozen: status.frozen || effect === "freeze",
-    shaky: status.shaky || effect === "shake",
-    rooted: status.rooted || effect === "root",
-    blind: status.blind || effect === "blind",
-    burn: ability?.burnOnHit === true && hit ? BURN_TURNS : status.burn,
+    special: asked.special,
   };
 }
 
@@ -521,7 +569,8 @@ function rematch(game: DuelGame, seat: number): DuelGame | null {
       ? createGame(
           players.map((p) => p.name),
           nextSeed(game.seed),
-          game.round + 1,
+          { bestOf: game.bestOf, windOn: game.windOn },
+          game.table + 1,
           players.map((p) => p.wins),
         )
       : { ...game, players };
@@ -538,7 +587,7 @@ function isThrowInput(input: ThrowInput): boolean {
     input.angle <= ANGLE_MAX &&
     input.power >= 0 &&
     input.power <= 1 &&
-    (input.ability === null || ABILITY_IDS.includes(input.ability))
+    typeof input.special === "boolean"
   );
 }
 
