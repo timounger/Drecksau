@@ -226,6 +226,23 @@ import { HALLOWEEN_PARTY } from "../levels/halloween-party";
 import { MURDER_BURGER } from "../levels/murder-burger";
 import { THE_FARM } from "../levels/the-farm";
 import { THE_LAST_DUEL } from "../levels/the-last-duel";
+import { HOUSE_RULES_PAGE_ONE } from "../levels/house-rules-page-one";
+import { BOOT_WITHOUT_LACES } from "../levels/boot-without-laces";
+import { FRESHLY_DUG } from "../levels/freshly-dug";
+import { WALTERS_SANDWICH } from "../levels/walters-sandwich";
+import { WET_PATCH } from "../levels/wet-patch";
+import { HEDGEHOG_WITHOUT_STUFFING } from "../levels/hedgehog-without-stuffing";
+import { FLOOD } from "../levels/flood";
+import { NO_MORE_PROGRAMME } from "../levels/no-more-programme";
+import { THE_MISSING_KEY } from "../levels/the-missing-key";
+import { FINAL_WHISTLE } from "../levels/final-whistle";
+import { LIGHT_IN_THE_FRIDGE } from "../levels/light-in-the-fridge";
+import { MIDNIGHT_SNACK } from "../levels/midnight-snack";
+import { POWER_CUT } from "../levels/power-cut";
+import { CASHING_UP } from "../levels/cashing-up";
+import { PLUG_PULLED } from "../levels/plug-pulled";
+import { LET_IN_AT_MIDNIGHT } from "../levels/let-in-at-midnight";
+import { THE_LITTLE_BELL } from "../levels/the-little-bell";
 import type { Difficulty, Level, Series } from "./types";
 
 /** Every case, easiest first. */
@@ -454,6 +471,24 @@ export const LEVELS: readonly Level[] = [
   THE_CARICATURE,
   // Treasure
   THE_TREASURE_HUNT,
+  // Waudoku
+  HOUSE_RULES_PAGE_ONE,
+  BOOT_WITHOUT_LACES,
+  FRESHLY_DUG,
+  WALTERS_SANDWICH,
+  WET_PATCH,
+  HEDGEHOG_WITHOUT_STUFFING,
+  FLOOD,
+  NO_MORE_PROGRAMME,
+  THE_MISSING_KEY,
+  FINAL_WHISTLE,
+  LIGHT_IN_THE_FRIDGE,
+  MIDNIGHT_SNACK,
+  POWER_CUT,
+  CASHING_UP,
+  PLUG_PULLED,
+  LET_IN_AT_MIDNIGHT,
+  THE_LITTLE_BELL,
 ];
 
 /** The book series, in the order they came out. */
@@ -465,6 +500,7 @@ export const SERIES_ORDER: readonly Series[] = [
   "family",
   "online",
   "contest",
+  "waudoku",
 ];
 
 /** The difficulties, easiest first. */

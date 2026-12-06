@@ -234,7 +234,8 @@ export type Series =
   | "beyondGrave"
   | "family"
   | "online"
-  | "contest";
+  | "contest"
+  | "waudoku";
 
 export type Difficulty = "veryEasy" | "easy" | "medium" | "hard" | "expert";
 
@@ -324,6 +325,19 @@ export type Level = {
    * treasure hunt. Then nobody is named: the case is solved by where it lies.
    */
   readonly treasure?: string;
+  /**
+   * The clue object of a case without a victim - the knocked-over water bowl
+   * of a Waudoku case. It is a piece of its own (`object`, with a `victim`
+   * clue: it lies on the last free field, alone in its area with exactly
+   * one figure - the culprit), and the dialog names the deed instead of a
+   * crime: "Hektor hat die Überschwemmung ausgelöst".
+   */
+  readonly evidence?: {
+    /** The piece that is the clue object. */
+    readonly piece: string;
+    /** What the culprit did, after the name - "hat die Überschwemmung ausgelöst". */
+    readonly deed: string;
+  };
   /**
    * A lookahead for the solver only, never shown: false when the partial
    * placement can no longer be completed. For a case without printed rules.

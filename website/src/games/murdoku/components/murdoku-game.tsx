@@ -119,6 +119,7 @@ const SERIES_BADGE: Readonly<Record<Series, string>> = {
   online:
     "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200",
   contest: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
+  waudoku: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200",
 };
 
 /** A chosen series chip, in its book's colour - neutral for the cases from no book. */
@@ -131,6 +132,7 @@ const SERIES_CHIP: Readonly<Record<SeriesChoice, string>> = {
   family: "border-pink-600 bg-pink-600 text-white",
   online: "border-yellow-500 bg-yellow-500 text-zinc-900",
   contest: "border-red-600 bg-red-600 text-white",
+  waudoku: "border-teal-600 bg-teal-600 text-white",
 };
 
 /** The look of every label beside a case's name. */
@@ -706,13 +708,7 @@ export function CaseView({
               data-testid="murdoku-confirm"
               onClick={game.confirm}
               disabled={!complete || over}
-              title={
-                complete
-                  ? undefined
-                  : level.treasure === undefined
-                    ? T.confirmHint
-                    : T.confirmTreasureHint
-              }
+              title={complete ? undefined : confirmHintOf(level)}
               className="cursor-pointer rounded-lg bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {T.confirm}
@@ -1291,9 +1287,7 @@ function RevealButton({
                 {T.revealTitle}
               </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-300">
-                {game.level?.treasure === undefined
-                  ? T.revealText
-                  : T.revealTreasureText}
+                {revealTextOf(game.level)}
               </p>
             </div>
           </div>
@@ -1393,7 +1387,8 @@ function SuspectCard({
 }): ReactElement {
   const chosen = game.selected === suspect.id;
   const placed = game.board.placement[suspect.id] !== undefined;
-  const victim = suspect.clue.victim === true;
+  const evidence = level.evidence?.piece === suspect.id;
+  const victim = suspect.clue.victim === true && !evidence;
   const treasure = level.treasure === suspect.id;
   return (
     <button
@@ -1407,7 +1402,7 @@ function SuspectCard({
           ? "border-amber-400 bg-amber-50 shadow-md dark:bg-amber-950/40"
           : victim
             ? "border-rose-200 bg-rose-50 hover:border-rose-300 dark:border-rose-900 dark:bg-rose-950/30"
-            : treasure
+            : treasure || evidence
               ? "border-amber-300 bg-amber-50 hover:border-amber-400 dark:border-amber-800 dark:bg-amber-950/30"
               : "border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900"
       }`}
@@ -1462,9 +1457,46 @@ function SuspectCard({
           {T.treasure}
         </span>
       )}
+      {evidence && (
+        <span className="text-[11px] font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300">
+          {T.evidence}
+        </span>
+      )}
       <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300">
         <Emphasised level={level} text={clueText(level, suspect)} />
       </span>
     </button>
   );
+}
+
+/**
+ * Why "Bestätigen" is not clickable yet: what still has to be set.
+ *
+ * @param level - the open case
+ * @returns the hint for the button
+ */
+function confirmHintOf(level: Level): string {
+  let hint: string = T.confirmHint;
+  if (level.treasure !== undefined) {
+    hint = T.confirmTreasureHint;
+  } else if (level.evidence !== undefined) {
+    hint = T.confirmEvidenceHint;
+  }
+  return hint;
+}
+
+/**
+ * What the question before showing the solution says will happen.
+ *
+ * @param level - the open case, if any
+ * @returns the text of the question
+ */
+function revealTextOf(level: Level | null | undefined): string {
+  let text: string = T.revealText;
+  if (level?.treasure !== undefined) {
+    text = T.revealTreasureText;
+  } else if (level?.evidence !== undefined) {
+    text = T.revealEvidenceText;
+  }
+  return text;
 }

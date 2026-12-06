@@ -163,14 +163,15 @@ function PrintedSuspect({
   readonly level: Level;
   readonly suspect: Suspect;
 }): ReactElement {
-  const victim = suspect.clue.victim === true;
+  const evidence = level.evidence?.piece === suspect.id;
+  const victim = suspect.clue.victim === true && !evidence;
   const treasure = level.treasure === suspect.id;
   return (
     <div
       className={`flex h-full gap-2 rounded-lg border p-1.5 ${
         victim
           ? "border-rose-400"
-          : treasure
+          : treasure || evidence
             ? "border-amber-400"
             : "border-zinc-300"
       }`}
@@ -203,6 +204,11 @@ function PrintedSuspect({
               {T.treasure}
             </span>
           )}
+          {evidence && (
+            <span className="text-[9px] tracking-wide text-amber-700 uppercase">
+              {T.evidence}
+            </span>
+          )}
         </span>
         {(suspect.traits ?? []).length > 0 && (
           <span className="text-[9px] text-zinc-600">
@@ -223,13 +229,27 @@ function PrintedSuspect({
 function Answer({ level }: { readonly level: Level }): ReactElement {
   return (
     <section className="flex break-inside-avoid flex-col gap-2 rounded-xl border-2 border-zinc-900 p-3 text-sm">
-      {level.treasure === undefined ? (
+      {level.treasure !== undefined && (
+        <p className="font-bold">{T.printTreasure}</p>
+      )}
+      {/* A Waudoku case asks, as the book does, for the scene and the suspect. */}
+      {level.treasure === undefined && level.evidence !== undefined && (
+        <>
+          <p className="flex items-end gap-2 font-bold">
+            <span className="shrink-0">{T.printScene}</span>
+            <span className="h-5 flex-1 border-b border-zinc-900" />
+          </p>
+          <p className="flex items-end gap-2 font-bold">
+            <span className="shrink-0">{T.printSuspected}</span>
+            <span className="h-5 flex-1 border-b border-zinc-900" />
+          </p>
+        </>
+      )}
+      {level.treasure === undefined && level.evidence === undefined && (
         <p className="flex items-end gap-2 font-bold">
           <span className="shrink-0">{T.printAnswer(level.culprit.name)}</span>
           <span className="h-5 flex-1 border-b border-zinc-900" />
         </p>
-      ) : (
-        <p className="font-bold">{T.printTreasure}</p>
       )}
       <span className="text-xs font-semibold text-zinc-500">
         {T.printNotes}

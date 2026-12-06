@@ -133,6 +133,49 @@ export function victim(): ClueParts {
 }
 
 /**
+ * The clue object of a Waudoku case: like a victim it lies on the last free
+ * field, alone in its area with exactly one figure - the culprit.
+ *
+ * @returns the clue's parts
+ */
+export function evidence(): ClueParts {
+  return { victim: true };
+}
+
+/**
+ * In front of a window: on a field at the edge of the map with a window in
+ * its wall (`windows` of the case, not a board or a door).
+ *
+ * @returns the clue's parts
+ */
+export function beforeWindow(): ClueParts {
+  return {
+    unary: (c) => hasWindow(c.level, c.cell),
+    glow: (level) => cellsWhere(level, (cell) => hasWindow(level, cell)),
+  };
+}
+
+/**
+ * Whether a field has a real window in its wall - not a board, not a door. A
+ * window over several fields runs to the right in a top or bottom wall and
+ * down in a side wall.
+ */
+function hasWindow(level: Level, cell: Cell): boolean {
+  return (level.windows ?? []).some((one) => {
+    const across = one.side === "top" || one.side === "bottom";
+    const along = across ? cell.col - one.at.col : cell.row - one.at.row;
+    const inLine = across ? cell.row === one.at.row : cell.col === one.at.col;
+    return (
+      one.board !== true &&
+      one.door !== true &&
+      inLine &&
+      along >= 0 &&
+      along < (one.length ?? 1)
+    );
+  });
+}
+
+/**
  * A check that needs other people placed.
  *
  * @param uses - whose places it needs

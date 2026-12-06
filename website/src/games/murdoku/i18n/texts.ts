@@ -26,6 +26,7 @@ export const SERIES_NAMES: Readonly<Record<Series, string>> = {
   family: "Familie Murdoku",
   online: "Online-Rätsel",
   contest: "Wettbewerb",
+  waudoku: "Waudoku",
 };
 
 /**
@@ -96,6 +97,7 @@ export const MURDOKU_TEXTS = {
   suspects: "Die Verdächtigen",
   victim: "Das Opfer",
   treasure: "Der Schatz",
+  evidence: "Das Indiz",
   placed: "gesetzt",
   undo: "Rückgängig",
   restart: "Von vorn",
@@ -116,6 +118,8 @@ export const MURDOKU_TEXTS = {
     "Alle Personen erscheinen auf ihrem Feld und der Täter wird genannt. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
   revealTreasureText:
     "Alle Personen erscheinen auf ihrem Feld und der Schatz wird gefunden. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
+  revealEvidenceText:
+    "Alle Figuren und das Indiz erscheinen auf ihrem Feld, und es steht fest, wer es war. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
   hideSolution: "Lösung ausblenden",
   rightPeeked: (name: string, culprit: string) =>
     `Richtig, ${name} ist ${culprit} - mit Blick in die Lösung.`,
@@ -125,6 +129,8 @@ export const MURDOKU_TEXTS = {
   confirmHint: "Erst wenn alle Personen und das Opfer fest gesetzt sind.",
   confirmTreasureHint:
     "Erst wenn alle Personen und der Schatz fest gesetzt sind.",
+  confirmEvidenceHint:
+    "Erst wenn alle Figuren und das Indiz fest gesetzt sind.",
   solvedTitle: "Fall gelöst!",
   wrongTitle: "Noch nicht ganz",
   wrongCount: (wrong: number, all: number) =>
@@ -138,6 +144,11 @@ export const MURDOKU_TEXTS = {
     `Richtig! ${name} ist ${culprit}. Fall gelöst.`,
   gaveUp: (name: string, culprit: string) =>
     `Aufgelöst: ${name} war ${culprit}.`,
+  deedRight: (name: string, deed: string) =>
+    `Richtig! ${name} ${deed}. Fall gelöst.`,
+  deedRightPeeked: (name: string, deed: string) =>
+    `Richtig, ${name} ${deed} - mit Blick in die Lösung.`,
+  deedGaveUp: (name: string, deed: string) => `Aufgelöst: ${name} ${deed}.`,
   treasureRight: (row: number, col: number) =>
     `Richtig! Der Schatz liegt in Reihe ${String(row)}, Spalte ${String(col)}. Fall gelöst.`,
   treasureRightPeeked: (row: number, col: number) =>
@@ -157,6 +168,8 @@ export const MURDOKU_TEXTS = {
   printAnswer: (culprit: string) =>
     `${culprit.charAt(0).toUpperCase()}${culprit.slice(1)} ist:`,
   printTreasure: "Der Schatz liegt in Reihe ____ , Spalte ____ .",
+  printScene: "Tatort:",
+  printSuspected: "Verdächtigt:",
   printNotes: "Notizen",
 } as const;
 
@@ -180,7 +193,7 @@ export function culpritWord(level: Level, id: string): string {
 
 /**
  * What the dialog says once the case is solved: who the culprit is - or, in a
- * treasure hunt, where the treasure lies.
+ * treasure hunt, where the treasure lies; in a Waudoku case, who did the deed.
  *
  * @param level - the case
  * @param who - the culprit, or the treasure
@@ -195,6 +208,10 @@ export function solvedText(level: Level, who: string, peeked: boolean): string {
     text = peeked
       ? MURDOKU_TEXTS.treasureRightPeeked(at.row, at.col)
       : MURDOKU_TEXTS.treasureRight(at.row, at.col);
+  } else if (level.evidence !== undefined) {
+    text = peeked
+      ? MURDOKU_TEXTS.deedRightPeeked(name, level.evidence.deed)
+      : MURDOKU_TEXTS.deedRight(name, level.evidence.deed);
   } else {
     text = peeked
       ? MURDOKU_TEXTS.rightPeeked(name, culpritWord(level, who))
@@ -213,9 +230,15 @@ export function solvedText(level: Level, who: string, peeked: boolean): string {
 export function revealedText(level: Level, who: string): string {
   const at = treasureAt(level);
   const name = level.suspects.find((one) => one.id === who)?.name ?? "?";
-  return at === null
-    ? MURDOKU_TEXTS.gaveUp(name, culpritWord(level, who))
-    : MURDOKU_TEXTS.treasureGaveUp(at.row, at.col);
+  let text: string;
+  if (at !== null) {
+    text = MURDOKU_TEXTS.treasureGaveUp(at.row, at.col);
+  } else if (level.evidence !== undefined) {
+    text = MURDOKU_TEXTS.deedGaveUp(name, level.evidence.deed);
+  } else {
+    text = MURDOKU_TEXTS.gaveUp(name, culpritWord(level, who));
+  }
+  return text;
 }
 
 /** Where the treasure of a treasure hunt lies, counted from 1 - or null. */

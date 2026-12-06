@@ -40,6 +40,23 @@ Schatz liegt in Reihe 4, Spalte 11". Auch hier hat der Löser die einzige
 Lösung gefunden (mit einem eigenen Vorausblick im Fall, `prune`), und der
 Lösungsweg ist selbst geschrieben.
 
+In der Reihe **Waudoku** (`series: { book: "waudoku" }`) stehen 17 Fälle aus
+"Waudoku" von Nathalie Schäfer (Fotos in `game_instructions/Murdoku/Waudoku/`,
+ohne Lösungsblatt): Hunde, eine Katze und Walter mit seiner Enkelin in einer
+Hundepension. Es gibt kein Opfer, sondern ein **Indiz** - die zerkaute
+Hausordnung, den ausgesteckten Stecker. Es ist ein eigenes Stück
+(`object: true`, `indiz` in [engine/waudoku.ts](engine/waudoku.ts)), liegt auf
+dem letzten freien Feld und ist wie ein Opfer mit genau einer Figur in seinem
+Raum: der Übeltäterin oder dem Übeltäter (`evidence` in
+[engine/clues.ts](engine/clues.ts), `evidence` am Fall nennt Stück und Tat).
+Nach "Bestätigen" nennt der Dialog die Tat: "Richtig! Hektor hat die
+Überschwemmung ausgelöst. Fall gelöst." Helle Möbel (Sofa, Ohrensessel, Teppich,
+Sitzsack, Gartenbank, Liegestuhl, Bodenkissen) sind betretbar, dunkle nicht;
+"vor einem Fenster" ist ein Randfeld mit Fenster (`beforeWindow`). Möbel,
+Räume und Bewohner aller Fälle stehen einmal in
+[engine/waudoku.ts](engine/waudoku.ts). Der Löser beweist für jeden Fall die
+einzige Lösung; die Lösungswege sind selbst geschrieben.
+
 **Figuren, die keine Personen sind.** In "Das Fußballspiel" (Auf Weltreise 27)
 ist der Ball eine Figur: Er belegt wie alle eine eigene Zeile und Spalte, ist
 aber "nur ein Ball". Ein Stück mit `object: true` zählt deshalb nirgends als
@@ -54,7 +71,7 @@ Reihe steht er unter "Weitere Fälle". Die Reihen haben ein farbiges Label
 (`SERIES_BADGE` in [components/murdoku-game.tsx](components/murdoku-game.tsx)):
 Das Murdoku-Original lila, Murdoku 2: Auf Zeitreise orange, Auf Weltreise
 hellblau, Beyond the Grave dunkelgrün, Familie Murdoku pink, Online-Rätsel gelb,
-Wettbewerb rot. Die Fallnummer eines Buchs steht im Titel ("3. English
+Wettbewerb rot, Waudoku türkis. Die Fallnummer eines Buchs steht im Titel ("3. English
 Breakfast", `titleOf`), nicht im Label. Eine Schwierigkeit (`difficulty`)
 haben nur die Online-Rätsel.
 
@@ -97,6 +114,7 @@ haben nur die Online-Rätsel.
 | [engine/catalog.ts](engine/catalog.ts)                                 | Alle Gegenstände und Untergründe: Name, Emoji, besetzbar, Art       |
 | [engine/clues.ts](engine/clues.ts)                                     | Fertige Bausteine für Hinweise: auf, neben, im Bereich, Spalte …    |
 | [engine/rules.ts](engine/rules.ts)                                     | Karte lesen, Hinweise prüfen, Zusammenstöße, Täter, **Löser**       |
+| [engine/waudoku.ts](engine/waudoku.ts)                                 | Waudoku: Möbel, Räume, Bewohner, das Indiz                          |
 | [engine/levels.ts](engine/levels.ts)                                   | Die Liste der Fälle, Reihen, Schwierigkeiten, Sortierung            |
 | [levels/](levels/)                                                     | Ein Fall je Datei                                                   |
 | [engine/board.ts](engine/board.ts)                                     | Die Notizen des Spielers: Personen setzen, Kreuze                   |
