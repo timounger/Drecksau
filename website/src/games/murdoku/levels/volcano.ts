@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/53.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). The
- * cards show no estates and no area has a crown.
- * Vella is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/53. Vulkan!.png`,
+ * solution sheet in `Lösungen 53-56.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Vella is the victim; whoever was alone with her killed her.
  *
  * The map is nine by nine; the volcano's slopes leave two fields missing at
  * each top corner of the first row and one at each end of the second. The

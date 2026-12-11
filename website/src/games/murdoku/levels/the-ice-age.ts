@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/61.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Voruk is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/61. Die Eiszeit.png`,
+ * solution sheet in `Lösungen 61-64.png` of the Spanish edition; the solver
+ * proves it is the only solution). Voruk is the victim; whoever was alone with
+ * him killed him.
  *
  * The cards show no estates and the map no crowns. Instead five kinds of
  * fields are framed and marked: a spear (a hunter - there were two), a fish

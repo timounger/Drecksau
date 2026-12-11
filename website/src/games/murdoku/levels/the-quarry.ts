@@ -6,11 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/71. La Cantera.png`,
- * Spanish edition, no solution sheet - the solved grid and the culprit are
- * pencilled in on the photographed page, and the solver proves it is the
- * only solution). Vahmet is the victim; whoever was alone with him killed
- * him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/71. Der Steinbruch.png`,
+ * Spanish edition, solution sheet in `Lösungen 69-72.png`; the solver proves it
+ * is the only solution). Vahmet is the victim; whoever was alone with him
+ * killed him.
  *
  * The cards show no estates and the map no crowns. Some fields carry the Ra
  * hieroglyph: whoever stood on one was not alone in the area ({@link RA}).

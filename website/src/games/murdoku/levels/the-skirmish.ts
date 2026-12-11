@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/36.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vakham is the victim; whoever was alone with him killed him. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/36. Das Gefecht.png`,
+ * solution sheet in `Lösungen 33-36.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vakham is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is eight by eight. A ship's bottom row is its southernmost row of
  * fields. Blood puddles and rafts can be stood on; barrels, the crate,
@@ -238,7 +237,7 @@ export const THE_SKIRMISH: Level = {
       place: { D: { row: 0, col: 2 }, A: { row: 7, col: 7 } },
     },
     {
-      text: "Esme und Vakham bleiben Zeile 5 und 7, Spalte 1 und 2: einer auf dem Floß in R7 C1, der andere in R5 C2. In R5 C2 wäre Esme nicht neben einem Hai - sie steht auf dem Floß, Vakham in R5 C2 im Wasser, allein mit Esme. Esme ist der Mörder!",
+      text: "Esme und Vakham bleiben Zeile 5 und 7, Spalte 1 und 2: einer auf dem Floß in R7 C1, der andere in R5 C2. In R5 C2 wäre Esme nicht neben einem Hai - sie steht auf dem Floß, Vakham in R5 C2 im Wasser, allein mit Esme. Esme ist die Mörderin!",
       place: { E: { row: 6, col: 0 }, V: { row: 4, col: 1 } },
     },
   ],

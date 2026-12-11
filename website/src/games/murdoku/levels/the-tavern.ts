@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/10.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/10. Die Taverne.png`,
+ * solution sheet in `Lösungen 9-12.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution).
  * Valeria is the victim; whoever was alone with her killed her.
  *
  * The map is nine by nine with fields missing at the top left and top right.

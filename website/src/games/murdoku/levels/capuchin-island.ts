@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/46.png`, no solution
- * sheet - most of the solved grid is pencilled in on the photographed page,
- * and the solver proves it is the only solution). The cards show no estates
- * and no area has a crown.
- * Vara is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/46. Die Kapuzinerinsel.png`,
+ * solution sheet in `Lösungen 45-48.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Vara is the victim; whoever was alone with her killed her.
  *
  * Monkeys and hammocks can be stood on; the lava, rocks, palms, barrels,
  * crates, ropes, the treasure chest, the time machine and the sharks cannot.

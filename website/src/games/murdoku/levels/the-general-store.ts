@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/17.png`, no
- * solution sheet - the solved grid is pencilled in on the photographed page,
- * and the solver proves it is the only solution). Vernon is the victim;
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/17. Der Dorfladen.png`,
+ * solution sheet in `Lösungen 17-20.png` of the Spanish edition - the solved
+ * grid is also pencilled in on the photographed page, and the solver proves
+ * it is the only solution). Vernon is the victim;
  * whoever was alone with him killed him.
  *
  * **Who the outlaw is, is not printed.** Exactly one suspect is the outlaw,

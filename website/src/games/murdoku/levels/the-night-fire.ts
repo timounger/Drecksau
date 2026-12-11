@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/54.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Varka is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/54. Am nächtlichen Lagerfeuer.png`,
+ * solution sheet in `Lösungen 53-56.png` of the Spanish edition; the solver
+ * proves it is the only solution). Varka is the victim; whoever was alone with
+ * her killed her.
  *
  * The cards show no estates and the map no crowns. Instead three kinds of
  * fields are framed and marked: a basket of berries (the gatherer), a stone

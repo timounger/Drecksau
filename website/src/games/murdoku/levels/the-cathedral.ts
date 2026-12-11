@@ -5,12 +5,13 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Leicht/Die Kathedrale/Die Kathedrale.png`,
- * no solution sheet). The book's estates - nobles (purple cards) only in the
- * crowned areas, villagers (wooden cards) only outside them, knights (grey
- * shields) anywhere - make it unique, with the culprit pencilled in on the
- * photographed page. The victim, a guard, lies at the crowned altar:
- * he is a knight, and knights may be anywhere.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/4. Die Kathedrale/Die Kathedrale.png`,
+ * solution sheet in `Lösungen 1-4.png` of the Spanish edition). The book's
+ * estates - nobles (purple cards) only in the crowned areas, villagers
+ * (wooden cards) only outside them, knights (grey shields) anywhere - make
+ * it unique, with the culprit pencilled in on the photographed page. The
+ * victim, a guard, lies at the crowned altar: he is a knight, and knights
+ * may be anywhere.
  * Oswin is the victim; whoever was alone with him killed him.
  *
  * Chairs can be stood on; statues, tables and jugs cannot. The carpet runner

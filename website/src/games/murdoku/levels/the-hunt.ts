@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/49.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). The
- * cards show no estates and no area has a crown.
- * Vek is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/49. Die Jagd.png`,
+ * solution sheet in `Lösungen 49-52.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Vek is the victim; whoever was alone with him killed him.
  *
  * The marked fields - a wolf for a wolf tamer, spears for a hunter - can be
  * stood on. The legend says there was one wolf tamer and three hunters, so

@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/22.png`, no solution
- * sheet - the culprit is pencilled in on the photographed page, and the
- * solver proves it is the only solution). Vidal is the victim; whoever was
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/22. Das Büro des Sheriffs.png`,
+ * solution sheet in `Lösungen 21-24.png` of the Spanish edition - the
+ * culprit is also pencilled in on the photographed page, and the solver
+ * proves it is the only solution). Vidal is the victim; whoever was
  * alone with him killed him. The case plays in the Wild West, so there are
  * no estates.
  *

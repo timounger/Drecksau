@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/50.png`, no solution
- * sheet - part of the solved grid is pencilled in on the photographed page,
- * and the solver proves the rest). The cards show no estates and no area has
- * a crown.
- * Vlyk is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/50. Am Strand.png`,
+ * solution sheet in `Lösungen 49-52.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Vlyk is the victim; whoever was alone with him killed him.
  *
  * The marked fields - a berry basket for a gatherer, a wolf for a wolf
  * tamer, a fish for a fisher - can be stood on, and so can the bed. The

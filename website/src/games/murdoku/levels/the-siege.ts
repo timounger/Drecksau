@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/43.png`, no
- * solution sheet and no culprit on the photographed page, only a few
- * pencilled marks - the solver proves the solution is the only one).
- * Virgil is the victim; whoever was alone with him killed him. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/43. Die Belagerung.png`,
+ * solution sheet in `Lösungen 41-44.png` of the Spanish edition; the solver
+ * proves it is the only solution). Virgil is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is ten by ten. The sea is the water with the three ships on it;
  * the land is the shore, the tavern, the dock and the island. Chairs can be

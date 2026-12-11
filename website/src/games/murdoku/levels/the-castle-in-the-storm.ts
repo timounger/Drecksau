@@ -6,9 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/16.png`, no
- * solution sheet and no culprit on the photographed page - most of the grid
- * is pencilled in, and the solver proves the solution is the only one).
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/16. Die Burg im Sturm.png`,
+ * solution sheet in `Lösungen 13-16.png` of the Spanish edition - no culprit
+ * on the photographed page, where most of the grid is pencilled in, and the
+ * solver proves the solution is the only one).
  * Vigor is the victim; whoever was alone with him killed him.
  *
  * The book's estates: nobles (purple cards: Agnes, Blanche, Casimir, David)

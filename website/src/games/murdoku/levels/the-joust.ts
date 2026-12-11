@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/12.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/12. Das Lanzenstechen.png`,
+ * solution sheet in `Lösungen 9-12.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution).
  * Vincent is the victim; whoever was alone with him killed him.
  *
  * The map is nine rows by eleven columns with two corners missing. Chairs,

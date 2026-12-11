@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/29.png`, no solution
- * sheet - part of the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves the only solution). Viggo is the
- * victim; whoever was alone with him killed him. The case plays in the Wild
- * West, so there are no estates.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/29. Der Saloon.png`,
+ * solution sheet in `Lösungen 29-32.png` of the Spanish edition; the solver
+ * proves it is the only solution). Viggo is the victim; whoever was alone with
+ * him killed him. The case plays in the Wild West, so there are no estates.
  *
  * **Who the outlaws are - and how many - is not printed; it is part of the
  * puzzle.** No outlaw was alone, every outlaw was in another area, Viggo is

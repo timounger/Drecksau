@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/70.png`, no solution
- * sheet - parts of the solved grid are pencilled in on the photographed
- * page, and the solver proves it is the only solution).
- * Veserkaf is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/70. Die Kornspeicher.png`,
+ * solution sheet in `Lösungen 69-72.png` of the Spanish edition; the solver
+ * proves it is the only solution). Veserkaf is the victim; whoever was alone
+ * with him killed him.
  *
  * The cards show no estates and the map no crowns. Some fields carry the
  * Anubis hieroglyph: whoever stood on one was alone in the area

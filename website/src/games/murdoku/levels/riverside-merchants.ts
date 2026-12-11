@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/68.png`, no solution
- * sheet - parts of the solved grid are pencilled in on the photographed
- * page, and the solver proves it is the only solution).
- * Vaneferu is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/68. Die Händler am Fluss.png`,
+ * solution sheet in `Lösungen 65-68.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vaneferu is the victim; whoever was alone
+ * with her killed her.
  *
  * The cards show no estates and the map no crowns. Some fields carry a
  * hieroglyph: whoever stood on Anubis was alone in the area, whoever stood
@@ -295,11 +295,11 @@ export const RIVERSIDE_MERCHANTS: Level = {
       place: { A: { row: 5, col: 5 } },
     },
     {
-      text: "Für Camoses, Emun, Fenet und Vabira bleiben das zweite Ra-Feld sowie Zeile 7-9 mit Spalte 4, 5 und 7. Camoses steht neben einem Tisch: R7C4 oder R8C5. Das Feld in Spalte 4 kann nur R7C4 sein, beim Gewürzhändler - auf dem Anubis-Feld R8C5 wäre Camoses also nicht allein. Er steht in R7C4.",
+      text: "Für Camoses, Emun, Fenet und Vaneferu bleiben das zweite Ra-Feld sowie Zeile 7-9 mit Spalte 4, 5 und 7. Camoses steht neben einem Tisch: R7C4 oder R8C5. Das Feld in Spalte 4 kann nur R7C4 sein, beim Gewürzhändler - auf dem Anubis-Feld R8C5 wäre Camoses also nicht allein. Er steht in R7C4.",
       place: { C: { row: 6, col: 3 } },
     },
     {
-      text: "Das Anubis-Feld R8C5 scheidet aus, es bleiben R9C5 und R8C7 - keines davon ist eine Ecke. Fenet steht also auf der Ecke R4C8, Djehut in R3C9. Emun steht östlich von Ashayet: R8C7. Vabira steht in R9C5 - allein mit Camoses. Camoses ist der Mörder!",
+      text: "Das Anubis-Feld R8C5 scheidet aus, es bleiben R9C5 und R8C7 - keines davon ist eine Ecke. Fenet steht also auf der Ecke R4C8, Djehut in R3C9. Emun steht östlich von Ashayet: R8C7. Vaneferu steht in R9C5 - allein mit Camoses. Camoses ist der Mörder!",
       place: {
         F: { row: 3, col: 7 },
         D: { row: 2, col: 8 },

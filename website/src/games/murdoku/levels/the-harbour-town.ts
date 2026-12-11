@@ -6,11 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/44.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Viper Tom is the victim; whoever was alone with him killed him. No
- * estates in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/44. Der Hafen.png`,
+ * solution sheet in `Lösungen 41-44.png` of the Spanish edition; the solver
+ * proves it is the only solution). Viper Tom is the victim; whoever was alone
+ * with him killed him. No estates in this case.
  *
  * The map is eleven by eleven. The sea is the water with the four ships on
  * it; the land is everything else. Chairs and the bed can be stood on;

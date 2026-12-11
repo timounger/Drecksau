@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/73. El Nino.png` -
- * the page itself is titled "El Nilo"; Spanish edition, no solution sheet -
- * the solved grid and the culprit are pencilled in on the photographed
- * page, and the solver proves it is the only solution). Vekhet is the
- * victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/73. Der Nil.png` - the
+ * page itself is titled "El Nilo"; Spanish edition, solution sheet in
+ * `Lösungen 73-76.png`; the solver proves it is the only solution). Vekhet is
+ * the victim; whoever was alone with her killed her.
  *
  * The map is ten columns by twelve rows, with ten people: every column has
  * somebody in it, two rows stay empty. The rule under the cards says two
@@ -308,14 +307,14 @@ export const THE_NILE: Level = {
       place: { G: { row: 5, col: 3 } },
     },
     {
-      text: "Für die Zeilen 5, 7 und 8 bleiben nur Hapu (R5C6, R7C8, R8C8), Voser, Itet und Eban - die beiden letzten nur in Zeile 8 (Itet im Haus, Eban auf R8C10), denn auf die Westaue darf niemand zu Gahra. Hapu und Voser stehen also in Zeile 5 und 7, Zeile 8 gehört Itet oder Eban.",
+      text: "Für die Zeilen 5, 7 und 8 bleiben nur Hapu (R5C6, R7C8, R8C8), Vekhet, Itet und Eban - die beiden letzten nur in Zeile 8 (Itet im Haus, Eban auf R8C10), denn auf die Westaue darf niemand zu Gahra. Hapu und Vekhet stehen also in Zeile 5 und 7, Zeile 8 gehört Itet oder Eban.",
     },
     {
       text: "Eban steht nicht auf R8C10. Sonst stünde Itet im Tempel oder auf dem Feld, wo jedes Feld eine Hieroglyphe ist. Mit Itet auf dem Feld stünden sie und Fenti auf Ra-Feldern in Spalte 1 und 3, Baufra in R4C6 und Djehuti allein im Tempel auf R1C2 - einem Ra-Feld. Mit Itet im Tempel stünde Fenti allein auf dem Feld, also auf einem Anubis-Feld in Spalte 2, Djehuti und Itet auf R4C1 und R1C3 - einem Anubis-Feld, und das zu zweit. Also steht Eban in R4C9, Itet im Haus in Zeile 8, Djehuti in Zeile 1 und Baufra in R10C5.",
       place: { E: { row: 3, col: 8 }, B: { row: 9, col: 4 } },
     },
     {
-      text: "Zu Fenti kann niemand mehr aufs Feld: Er steht allein auf einem Anubis-Feld, R12C2 (Zeile 10 ist Baufras). Damit steht Itet in R8C3 und Djehuti in R1C1. Cheops bleibt im Sumpf nur Zeile 11: R11C6. Hapu steht in R7C8, Voser in R5C10 - auf der Ostaue allein mit Eban. Eban ist der Mörder!",
+      text: "Zu Fenti kann niemand mehr aufs Feld: Er steht allein auf einem Anubis-Feld, R12C2 (Zeile 10 ist Baufras). Damit steht Itet in R8C3 und Djehuti in R1C1. Cheops bleibt im Sumpf nur Zeile 11: R11C6. Hapu steht in R7C8, Vekhet in R5C10 - auf der Ostaue allein mit Eban. Eban ist der Mörder!",
       place: {
         F: { row: 11, col: 1 },
         I: { row: 7, col: 2 },

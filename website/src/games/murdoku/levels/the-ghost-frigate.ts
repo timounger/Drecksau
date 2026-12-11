@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/38.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vanya is the victim; whoever was alone with her killed her. No estates in
- * this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/38. Die Geisterfregatte.png`,
+ * solution sheet in `Lösungen 37-40.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vanya is the victim; whoever was alone with
+ * her killed her. No estates in this case.
  *
  * The map is six by six. The ghost frigate is not drawn: it lay somewhere in
  * the water as a block three fields wide and two high, not turned and not

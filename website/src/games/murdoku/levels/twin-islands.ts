@@ -6,11 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/45.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Valora is the victim; whoever was alone with her killed her. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/45. Die Zwillingsinseln.png`,
+ * solution sheet in `Lösungen 45-48.png` of the Spanish edition; the solver
+ * proves it is the only solution). Valora is the victim; whoever was alone with
+ * her killed her. No estates in this case.
  *
  * The map is fourteen rows by twelve columns, so two rows stay empty. Each
  * place of the north island has a twin of the same name on the south island

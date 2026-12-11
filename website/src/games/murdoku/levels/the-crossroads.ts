@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/7.png`, no solution
- * sheet - the culprit is pencilled in on the photographed page, and the
- * solver proves it is the only solution). Ortlieb is the victim; whoever
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/7. Die Wegkreuzung.png`,
+ * solution sheet in `Lösungen 5-8.png` of the Spanish edition - the culprit
+ * is also pencilled in on the photographed page, and the solver proves it is
+ * the only solution). Ortlieb is the victim; whoever
  * was alone with him killed him.
  *
  * The map is nine by nine with fields missing at three corners. Beds,

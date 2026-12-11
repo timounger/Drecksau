@@ -5,11 +5,11 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Leicht/Das Wasserrad/Das Wasserrad.png`, no
- * solution sheet). The book's estates - nobles (purple cards) only in the
- * crowned areas, villagers (wooden cards) only outside them, knights (grey
- * shields) anywhere - make it unique, with the culprit pencilled in on the
- * photographed page.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/3. Das Wasserrad/Das Wasserrad.png`,
+ * solution sheet in `Lösungen 1-4.png` of the Spanish edition). The book's
+ * estates - nobles (purple cards) only in the crowned areas, villagers
+ * (wooden cards) only outside them, knights (grey shields) anywhere - make
+ * it unique, with the culprit pencilled in on the photographed page.
  * Osmar is the victim; whoever was alone with him killed him.
  *
  * Chairs, beds and the horses can be stood on; barrels, tables, bushes, the

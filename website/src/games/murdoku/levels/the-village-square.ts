@@ -6,9 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/14.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/14. Der Dorfplatz.png`,
+ * solution sheet in `Lösungen 13-16.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution).
  * Viviana is the victim; whoever was alone with her killed her.
  *
  * The book's estates: nobles (purple cards: Anna, Betsy, Clarence, Dean)

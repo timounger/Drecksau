@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/39.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vera is the victim; whoever was alone with her killed her. No estates in
- * this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/39. Inseln abseits der Karte.png`,
+ * solution sheet in `Lösungen 37-40.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vera is the victim; whoever was alone with
+ * her killed her. No estates in this case.
  *
  * The map is eight by eight. The four islands have lost their names: they
  * are the coconut island, the desert island, the island of mercy and the

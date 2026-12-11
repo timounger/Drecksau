@@ -5,11 +5,11 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Leicht/Der Banditenüberfall/Der Banditenüberfall.png`,
- * no solution sheet). The book's estates - nobles (purple cards) only in the
- * crowned areas, villagers (wooden cards) only outside them, knights (grey
- * shields) anywhere - make it unique, with the culprit
- * pencilled in on the photographed page.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/2. Der Banditenüberfall/Der Banditenüberfall.png`,
+ * solution sheet in `Lösungen 1-4.png` of the Spanish edition). The book's
+ * estates - nobles (purple cards) only in the crowned areas, villagers
+ * (wooden cards) only outside them, knights (grey shields) anywhere - make
+ * it unique, with the culprit pencilled in on the photographed page.
  * Ortimer is the victim; whoever was alone with him killed him. The map has
  * nine rows but only seven people, so two rows stay empty.
  *

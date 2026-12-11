@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/42.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vanessa is the victim; whoever was alone with her killed her. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/42. Der Hurrikan.png`,
+ * solution sheet in `Lösungen 41-44.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vanessa is the victim; whoever was alone
+ * with her killed her. No estates in this case.
  *
  * The map is eight by eight with its four corners missing. The ships are
  * the Dolch, the Fortuna, the Fata Morgana and the Schlange, one each, in

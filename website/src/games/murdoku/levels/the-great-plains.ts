@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/32.png`, no
- * solution sheet - the culprit is pencilled in on the photographed page,
- * and the solver proves the solution is the only one). Vince is the victim;
- * whoever was alone with him killed him. No estates in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/32. Die Großen Ebenen.png`,
+ * solution sheet in `Lösungen 29-32.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vince is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * Exactly one suspect is the outlaw, and the outlaw is a man - but not
  * Vince. Which man it is follows from the clues of Akecheta, Bran and

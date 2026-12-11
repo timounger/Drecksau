@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/30.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vincent is the victim; whoever was alone with him killed him. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/30. Der Zugüberfall.png`,
+ * solution sheet in `Lösungen 29-32.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vincent is the victim; whoever was alone
+ * with him killed him. No estates in this case.
  *
  * **Every wagon is a grid of its own**: four by four, one person per row
  * and column of the wagon, four people in each wagon and three in the

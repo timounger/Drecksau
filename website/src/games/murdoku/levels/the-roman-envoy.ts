@@ -5,10 +5,9 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/72. Emisario Romano.png`,
- * Spanish edition, no solution sheet - only a few fields are crossed out in
- * pencil on the photographed page, and the solver proves the solution is
- * the only one). Voser is the victim; whoever was alone with him killed
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/72. Der römische Gesandte.png`,
+ * Spanish edition, solution sheet in `Lösungen 69-72.png`; the solver proves it
+ * is the only solution). Voser is the victim; whoever was alone with him killed
  * him.
  *
  * The map is ten by ten. Some fields carry a hieroglyph: whoever stood on

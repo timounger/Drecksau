@@ -3620,6 +3620,373 @@ export function CatapultShape({
 }
 /* eslint-enable @typescript-eslint/no-magic-numbers */
 
+/* eslint-disable @typescript-eslint/no-magic-numbers -- proportions of a drawing, read off the picture */
+/**
+ * A shipping container as the freighter's page draws it from above: a long
+ * box in its colour with a lighter lid and a ribbed band along one long side,
+ * over the whole block - two fields lying or standing.
+ *
+ * @param props - where the block is, how big, and the container's colours
+ * @returns the drawing
+ */
+function ContainerShape({
+  x,
+  y,
+  width,
+  height,
+  fill,
+  dark,
+}: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  /** The colour of the lid. */
+  readonly fill: string;
+  /** The colour of the sides and the ribs. */
+  readonly dark: string;
+}): ReactElement {
+  const size = Math.min(width, height);
+  const inset = size * 0.08;
+  const left = x + inset;
+  const top = y + inset;
+  const across = width - inset * 2;
+  const down = height - inset * 2;
+  const lying = width >= height;
+  const band = (lying ? down : across) * 0.3;
+  const length = lying ? across : down;
+  const ribs = Math.max(4, Math.round(length / (size * 0.12)));
+  const line = size * 0.02;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={top}
+        width={across}
+        height={down}
+        rx={size * 0.03}
+        fill={dark}
+        stroke="#1f2937"
+        strokeWidth={line * 1.5}
+      />
+      <rect
+        x={left + line * 2}
+        y={top + line * 2}
+        width={lying ? across - line * 4 : across - band - line * 2}
+        height={lying ? down - band - line * 2 : down - line * 4}
+        fill={fill}
+        stroke="#1f2937"
+        strokeWidth={line}
+      />
+      {Array.from({ length: ribs }, (_, at) => {
+        const along = (length * (at + 0.5)) / ribs;
+        return lying ? (
+          <line
+            key={`rib-${String(at)}`}
+            x1={left + along}
+            y1={top + down - band + line}
+            x2={left + along}
+            y2={top + down - line * 2}
+            stroke="#1f2937"
+            strokeWidth={line}
+            opacity={0.5}
+          />
+        ) : (
+          <line
+            key={`rib-${String(at)}`}
+            x1={left + across - band + line}
+            y1={top + along}
+            x2={left + across - line * 2}
+            y2={top + along}
+            stroke="#1f2937"
+            strokeWidth={line}
+            opacity={0.5}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+/**
+ * A carnival float seen from above, facing east over its whole block: the
+ * rear half (west) is a flat deck with a round pad on every field - the
+ * fields one can stand on - and the front half (east) is the big figure
+ * nobody can stand on, hatched over.
+ *
+ * @param props - where the block is and how big
+ * @returns the drawing
+ */
+function FloatShape({
+  x,
+  y,
+  width,
+  height,
+}: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}): ReactElement {
+  const size = Math.min(width, height) / 2;
+  const inset = size * 0.08;
+  const half = width / 2;
+  const line = size * 0.03;
+  const columns = Math.max(1, Math.round(half / size));
+  const rows = Math.max(1, Math.round(height / size));
+  const field = half / columns;
+  const tall = height / rows;
+  const hatch = Array.from(
+    { length: Math.round((half + height) / (size * 0.25)) },
+    (_, at) => at * size * 0.25,
+  );
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <clipPath id={`float-front-${String(x)}-${String(y)}`}>
+          <rect
+            x={x + half}
+            y={y + inset}
+            width={half - inset}
+            height={height - inset * 2}
+            rx={size * 0.3}
+          />
+        </clipPath>
+      </defs>
+      {/* The skirt of the float round the whole block. */}
+      <rect
+        x={x + inset}
+        y={y + inset}
+        width={width - inset * 2}
+        height={height - inset * 2}
+        rx={size * 0.3}
+        fill="#7e4fa6"
+        stroke="#3b1f52"
+        strokeWidth={line * 1.5}
+      />
+      {/* The rear deck: one pad per field. */}
+      {Array.from({ length: columns * rows }, (_, at) => {
+        const col = at % columns;
+        const row = Math.floor(at / columns);
+        return (
+          <g key={`pad-${String(at)}`}>
+            <rect
+              x={x + col * field + inset * 2}
+              y={y + row * tall + inset * 2}
+              width={field - inset * 4}
+              height={tall - inset * 4}
+              rx={size * 0.12}
+              fill="#fcd34d"
+              stroke="#b45309"
+              strokeWidth={line}
+            />
+            <ellipse
+              cx={x + col * field + field / 2}
+              cy={y + row * tall + tall / 2}
+              rx={field * 0.28}
+              ry={tall * 0.24}
+              fill="#fde68a"
+              stroke="#b45309"
+              strokeWidth={line}
+            />
+          </g>
+        );
+      })}
+      {/* The figure at the front, hatched: nobody stands there. */}
+      <g clipPath={`url(#float-front-${String(x)}-${String(y)})`}>
+        <rect x={x + half} y={y} width={half} height={height} fill="#22c55e" />
+        <ellipse
+          cx={x + half * 1.45}
+          cy={y + height * 0.35}
+          rx={half * 0.35}
+          ry={height * 0.3}
+          fill="#15803d"
+        />
+        <ellipse
+          cx={x + half * 1.6}
+          cy={y + height * 0.7}
+          rx={half * 0.3}
+          ry={height * 0.25}
+          fill="#a855f7"
+        />
+        {hatch.map((along) => (
+          <line
+            key={`hatch-${String(along)}`}
+            x1={x + half + along}
+            y1={y}
+            x2={x + half + along - height}
+            y2={y + height}
+            stroke="#14532d"
+            strokeWidth={line}
+            opacity={0.45}
+          />
+        ))}
+      </g>
+      <line
+        x1={x + half}
+        y1={y + inset}
+        x2={x + half}
+        y2={y + height - inset}
+        stroke="#3b1f52"
+        strokeWidth={line * 2}
+      />
+    </g>
+  );
+}
+
+/**
+ * The evaporator of a sugar shack over two fields side by side: a steel pan
+ * in four compartments of syrup on a brick firebox with the fire showing.
+ *
+ * @param props - where the block is and how big
+ * @returns the drawing
+ */
+function EvaporatorShape({
+  x,
+  y,
+  width,
+  height,
+}: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}): ReactElement {
+  const size = Math.min(width, height);
+  const inset = size * 0.06;
+  const line = size * 0.025;
+  const left = x + inset;
+  const top = y + inset;
+  const across = width - inset * 2;
+  const down = height - inset * 2;
+  const pan = down * 0.55;
+  const parts = 4;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={top}
+        width={across}
+        height={down}
+        fill="#9a4a3a"
+        stroke="#1f2937"
+        strokeWidth={line}
+      />
+      <rect
+        x={left + across * 0.3}
+        y={top + pan + (down - pan) * 0.2}
+        width={across * 0.4}
+        height={(down - pan) * 0.6}
+        rx={size * 0.05}
+        fill="#f97316"
+        stroke="#7c2d12"
+        strokeWidth={line}
+      />
+      <rect
+        x={left}
+        y={top}
+        width={across}
+        height={pan}
+        fill="#6b7280"
+        stroke="#1f2937"
+        strokeWidth={line}
+      />
+      {Array.from({ length: parts }, (_, at) => (
+        <rect
+          key={`pan-${String(at)}`}
+          x={left + (across * at) / parts + line * 2}
+          y={top + line * 2}
+          width={across / parts - line * 4}
+          height={pan - line * 4}
+          fill="#c8a165"
+          stroke="#374151"
+          strokeWidth={line}
+        />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * A lion-dance dragon costume over two fields side by side: a long body of
+ * red scales and the big head with its eye at one end.
+ *
+ * @param props - where the block is, how big, and which way the head looks
+ * @returns the drawing
+ */
+function DragonShape({
+  x,
+  y,
+  width,
+  height,
+  west = false,
+}: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  /** Whether the head is at the west end rather than the east. */
+  readonly west?: boolean;
+}): ReactElement {
+  const size = Math.min(width, height);
+  const line = size * 0.03;
+  const cy = y + height / 2;
+  const head = size * 0.36;
+  const headX = west ? x + size * 0.45 : x + width - size * 0.45;
+  const bodyFrom = west ? headX : x + size * 0.12;
+  const bodyTo = west ? x + width - size * 0.12 : headX;
+  const scales = Math.max(3, Math.round((bodyTo - bodyFrom) / (size * 0.22)));
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={bodyFrom}
+        y={cy - size * 0.28}
+        width={bodyTo - bodyFrom}
+        height={size * 0.56}
+        rx={size * 0.2}
+        fill="#f87171"
+        stroke="#991b1b"
+        strokeWidth={line}
+      />
+      {Array.from({ length: scales }, (_, at) => {
+        const sx = bodyFrom + ((bodyTo - bodyFrom) * (at + 0.5)) / scales;
+        return (
+          <path
+            key={`scale-${String(at)}`}
+            d={`M ${String(sx - size * 0.1)} ${String(cy + size * 0.28)} Q ${String(sx)} ${String(cy + size * 0.1)} ${String(sx + size * 0.1)} ${String(cy + size * 0.28)}`}
+            fill="none"
+            stroke="#991b1b"
+            strokeWidth={line}
+          />
+        );
+      })}
+      <circle
+        cx={headX}
+        cy={cy}
+        r={head}
+        fill="#ef4444"
+        stroke="#7f1d1d"
+        strokeWidth={line}
+      />
+      <circle
+        cx={headX + (west ? -head * 0.35 : head * 0.35)}
+        cy={cy - head * 0.25}
+        r={head * 0.28}
+        fill="#fef2f2"
+        stroke="#7f1d1d"
+        strokeWidth={line}
+      />
+      <circle
+        cx={headX + (west ? -head * 0.35 : head * 0.35)}
+        cy={cy - head * 0.25}
+        r={head * 0.12}
+        fill="#1f2937"
+      />
+    </g>
+  );
+}
+/* eslint-enable @typescript-eslint/no-magic-numbers */
+
 /**
  * The things the map draws itself rather than showing an emoji for.
  *
@@ -3738,6 +4105,42 @@ export function DrawnThing({
       break;
     case "woodCrate":
       drawn = <WoodCrateShape x={x} y={y} width={width} height={height} />;
+      break;
+    case "redContainer":
+      drawn = (
+        <ContainerShape
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          fill="#e07a6a"
+          dark="#b4493d"
+        />
+      );
+      break;
+    case "blueContainer":
+      drawn = (
+        <ContainerShape
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          fill="#5b8fd6"
+          dark="#2f5fa6"
+        />
+      );
+      break;
+    case "float":
+      drawn = <FloatShape x={x} y={y} width={width} height={height} />;
+      break;
+    case "evaporator":
+      drawn = <EvaporatorShape x={x} y={y} width={width} height={height} />;
+      break;
+    case "dragon":
+      drawn = <DragonShape x={x} y={y} width={width} height={height} />;
+      break;
+    case "dragonWest":
+      drawn = <DragonShape x={x} y={y} width={width} height={height} west />;
       break;
     case "boat":
       drawn = <BoatShape x={x} y={y} width={width} height={height} />;
@@ -3903,6 +4306,12 @@ export const DRAWN_THINGS: ReadonlySet<string> = new Set([
   "towel",
   "catapult",
   "woodCrate",
+  "redContainer",
+  "blueContainer",
+  "float",
+  "evaporator",
+  "dragon",
+  "dragonWest",
   "boat",
   "safe",
   "wagon",

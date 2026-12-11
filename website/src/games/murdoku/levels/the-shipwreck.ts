@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/34.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vergo is the victim; whoever was alone with him killed him. No estates in
- * this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/34. Der Schiffbruch.png`,
+ * solution sheet in `Lösungen 33-36.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vergo is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is five rows by six columns, so one column stays empty. "In the
  * sea" means in the water or on the frigate floating in it, "on land" means

@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/21.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). Vaughn
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/21. Das Versteck.png`,
+ * solution sheet in `Lösungen 21-24.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution). Vaughn
  * is the victim; whoever was alone with him killed him.
  *
  * **There are two outlaws, and they were the only two people on beds** - so

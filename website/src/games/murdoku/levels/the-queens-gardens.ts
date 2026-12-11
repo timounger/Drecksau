@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/66.png`, no solution
- * sheet - parts of the solved grid are pencilled in on the photographed
- * page, and the solver proves it is the only solution).
- * Vabira is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/66. Die Gärten der Königin.png`,
+ * solution sheet in `Lösungen 65-68.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vabira is the victim; whoever was alone with
+ * her killed her.
  *
  * The cards show no estates and the map no crowns. Some fields carry a
  * hieroglyph: whoever stood on Anubis was alone in the area, whoever stood
@@ -272,7 +272,7 @@ export const THE_QUEENS_GARDENS: Level = {
       place: { E: { row: 4, col: 5 }, C: { row: 5, col: 3 } },
     },
     {
-      text: "Dedi ist allein: nicht im Garten (Hankhef), nicht im Säulengang (Anippe), und im Speisesaal und im Teich ist kein Feld mehr frei. Sie ist allein im Schlafsaal oder allein in der Vorratskammer, Gilukhipa im anderen Bereich. Im Schlafsaal stünde Gilukhipa allein in R2C9; Spalte 2 und 8 gingen nur noch mit R9C2 und R7C8, und Fekah, Hankhef und Vabira stünden alle im Garten - Vabira wäre nicht allein mit einer Person. Also ist Dedi in der Vorratskammer und Gilukhipa in R2C1.",
+      text: "Dedi ist allein: nicht im Garten (Hankhef), nicht im Säulengang (Anippe), und im Speisesaal und im Teich ist kein Feld mehr frei. Sie ist allein im Schlafsaal oder allein in der Vorratskammer, Gilukhipa im anderen Bereich. Wäre Dedi im Schlafsaal, stünde Gilukhipa allein in R2C9; Spalte 2 und 8 gingen nur noch mit R9C2 und R7C8, und Fekah, Hankhef und Vabira stünden alle im Garten - Vabira wäre nicht allein mit einer Person. Also ist Dedi in der Vorratskammer und Gilukhipa in R2C1.",
       place: { G: { row: 1, col: 0 } },
     },
     {

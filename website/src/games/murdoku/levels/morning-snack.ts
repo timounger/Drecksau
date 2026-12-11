@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/47.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). The
- * cards show no estates and no area has a crown.
- * Vazyk is the victim; whoever was alone with her killed her.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/47. Der Morgenimbiss.png`,
+ * solution sheet in `Lösungen 45-48.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Vazyk is the victim; whoever was alone with her killed her.
  *
  * The marked fields with a berry basket are where a gatherer stands, the
  * marked field with a fish is where a fisher stands; both can be stood on,

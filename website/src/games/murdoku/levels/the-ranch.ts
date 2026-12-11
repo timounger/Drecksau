@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/23.png`, no solution
- * sheet - part of the solved grid is pencilled in on the photographed page,
- * and the solver proves the only solution). Vester is the victim; whoever
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/23. Die Ranch.png`,
+ * solution sheet in `Lösungen 21-24.png` of the Spanish edition - part of the
+ * solved grid is pencilled in on the photographed page, and the solver
+ * proves it is the only solution). Vester is the victim; whoever
  * was alone with him killed him. The case plays in the Wild West, so there
  * are no estates.
  *

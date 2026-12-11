@@ -5,10 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/64.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Vahibre is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/64. Die Papyrusernte.png`,
+ * solution sheet in `Lösungen 61-64.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vahibre is the victim; whoever was alone
+ * with him killed him.
  *
  * The cards show no estates and the map no crowns. Two fields of the thicket
  * carry the Anubis sign: whoever stood on one was alone in the area

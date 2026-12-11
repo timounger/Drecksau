@@ -6,11 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/37.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Varren is the victim; whoever was alone with him killed him. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/37. Die Papageieninsel.png`,
+ * solution sheet in `Lösungen 37-40.png` of the Spanish edition; the solver
+ * proves it is the only solution). Varren is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is nine by nine. Harper's parrot repeats the clue of one other
  * suspect, and that clue holds for Harper; which one is part of the puzzle

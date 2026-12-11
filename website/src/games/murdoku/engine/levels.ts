@@ -69,13 +69,18 @@ import { THE_BEACH_RESORT } from "../levels/the-beach-resort";
 import { THE_DIVE } from "../levels/the-dive";
 import { THE_ROADHOUSE } from "../levels/the-roadhouse";
 import { THE_SHEEP_PASTURE } from "../levels/the-sheep-pasture";
+import { THE_FREIGHTER } from "../levels/the-freighter";
 import { THE_EXCAVATION } from "../levels/the-excavation";
+import { THE_SAFARI_TOUR } from "../levels/the-safari-tour";
 import { THE_OASIS } from "../levels/the-oasis";
 import { THE_FOOTBALL_MATCH } from "../levels/the-football-match";
 import { THE_VILLAGE } from "../levels/the-village";
+import { CARNIVAL } from "../levels/carnival";
 import { MACHU_PICCHU } from "../levels/machu-picchu";
+import { THE_SUGAR_SHACK } from "../levels/the-sugar-shack";
 import { THE_CROSSING } from "../levels/the-crossing";
 import { THE_PC_BANG } from "../levels/the-pc-bang";
+import { THE_LANTERN_FESTIVAL } from "../levels/the-lantern-festival";
 import { TWIN_HOUSES } from "../levels/twin-houses";
 import { THE_FORTRESS } from "../levels/the-fortress";
 import { THE_CROSSROADS } from "../levels/the-crossroads";
@@ -144,6 +149,13 @@ import { THE_GRANARIES } from "../levels/the-granaries";
 import { THE_QUARRY } from "../levels/the-quarry";
 import { THE_ROMAN_ENVOY } from "../levels/the-roman-envoy";
 import { THE_NILE } from "../levels/the-nile";
+import { THE_CARAVANSERAI } from "../levels/the-caravanserai";
+import { ALEXANDRIA } from "../levels/alexandria";
+import { THE_PHARAOHS_PALACE } from "../levels/the-pharaohs-palace";
+import { THE_PYRAMID } from "../levels/the-pyramid";
+import { THE_SPHINX } from "../levels/the-sphinx";
+import { WELCOME_HOME } from "../levels/welcome-home";
+import { TIME_CHAOS } from "../levels/time-chaos";
 import { THE_HOLIDAY_FLAT } from "../levels/the-holiday-flat";
 import { ENGLISH_BREAKFAST } from "../levels/english-breakfast";
 import { THE_CAFE } from "../levels/the-cafe";
@@ -280,13 +292,18 @@ export const LEVELS: readonly Level[] = [
   THE_DIVE,
   THE_ROADHOUSE,
   THE_SHEEP_PASTURE,
+  THE_FREIGHTER,
   THE_EXCAVATION,
+  THE_SAFARI_TOUR,
   THE_OASIS,
   THE_FOOTBALL_MATCH,
   THE_VILLAGE,
+  CARNIVAL,
   MACHU_PICCHU,
+  THE_SUGAR_SHACK,
   THE_CROSSING,
   THE_PC_BANG,
+  THE_LANTERN_FESTIVAL,
   TWIN_HOUSES,
   THE_FORTRESS,
   THE_CROSSROADS,
@@ -355,6 +372,13 @@ export const LEVELS: readonly Level[] = [
   THE_QUARRY,
   THE_ROMAN_ENVOY,
   THE_NILE,
+  THE_CARAVANSERAI,
+  ALEXANDRIA,
+  THE_PHARAOHS_PALACE,
+  THE_PYRAMID,
+  THE_SPHINX,
+  WELCOME_HOME,
+  TIME_CHAOS,
   THE_HOLIDAY_FLAT,
   ENGLISH_BREAKFAST,
   THE_CAFE,

@@ -5,11 +5,11 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/27.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Viviana is the victim; whoever was alone with her killed her. The case
- * plays in the Wild West, so there are no estates.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/27. Der Oregon Trail.png`,
+ * solution sheet in `Lösungen 25-28.png` of the Spanish edition; the solver
+ * proves it is the only solution). Viviana is the victim; whoever was alone
+ * with her killed her. The case plays in the Wild West, so there are no
+ * estates.
  *
  * **Who the outlaws are is not printed - it is part of the puzzle.** There
  * are exactly two, Viviana is none of them, and both stood beside a wagon.

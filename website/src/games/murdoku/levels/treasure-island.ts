@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/33.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Voss is the victim; whoever was alone with him killed him. No estates in
- * this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/33. Die Schatzinsel.png`,
+ * solution sheet in `Lösungen 33-36.png` of the Spanish edition; the solver
+ * proves it is the only solution). Voss is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is five by five. "In the sea" means in the water around the
  * island or on the frigate floating in it (as in case 34, where only that

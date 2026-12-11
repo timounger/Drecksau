@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/51.png`, no solution
- * sheet - part of the solved grid is pencilled in on the photographed page,
- * and the solver proves the rest). The cards show no estates and no area has
- * a crown.
- * Velok is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/51. Die Höhlen unter der Erde.png`,
+ * solution sheet in `Lösungen 49-52.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Velok is the victim; whoever was alone with him killed him.
  *
  * The marked fields - a fish for a fisher, an axe for a toolmaker, spears
  * for a hunter, a wolf for a wolf tamer - can be stood on, and so can the

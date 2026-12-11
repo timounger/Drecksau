@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/48.png`, no solution
- * sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). The
- * cards show no estates and no area has a crown.
- * Varn is the victim; whoever was alone with him killed him.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/48. Die Kuschelhöhle.png`,
+ * solution sheet in `Lösungen 45-48.png` of the Spanish edition; the solver
+ * proves it is the only solution). The cards show no estates and no area has a
+ * crown. Varn is the victim; whoever was alone with him killed him.
  *
  * The marked fields - a berry basket for a gatherer, an axe for a
  * toolmaker, a wolf for a wolf tamer - can be stood on, and so can the beds.
@@ -178,7 +177,7 @@ export const COSY_CAVE: Level = {
       place: { B: { row: 4, col: 1 }, C: { row: 0, col: 0 } },
     },
     {
-      text: "Esha ist südlich des Säbelzahntigers: R6C4. Varn steht in R4C5 im Wald - allein mit Esha. Esha ist der Mörder!",
+      text: "Esha ist südlich des Säbelzahntigers: R6C4. Varn steht in R4C5 im Wald - allein mit Esha. Esha ist die Mörderin!",
       place: { E: { row: 5, col: 3 }, V: { row: 3, col: 4 } },
     },
   ],

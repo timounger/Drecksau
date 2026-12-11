@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/18.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). Verena
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/18. Das Postamt.png`,
+ * solution sheet in `Lösungen 17-20.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution). Verena
  * is the victim; whoever was alone with her killed her.
  *
  * **There are two outlaws.** Elias is one of them; the other is one of

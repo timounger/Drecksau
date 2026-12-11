@@ -5,11 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/31.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution).
- * Virgilio is the victim; whoever was alone with him killed him. No estates
- * in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/31. Die Goldmine.png`,
+ * solution sheet in `Lösungen 29-32.png` of the Spanish edition; the solver
+ * proves it is the only solution). Virgilio is the victim; whoever was alone
+ * with him killed him. No estates in this case.
  *
  * Exactly four suspects are outlaws, each in a different area. Daryl and
  * Gerald are outlaws; Colin, Ingrid and Virgilio are not. Who the other two
@@ -426,7 +425,7 @@ export const THE_GOLD_MINE: Level = {
       place: { D: { row: 4, col: 5 } },
     },
     {
-      text: "Ingrid und Virgilio bleiben Zeile 3 und 4, Spalte 1 und 10. Ingrid steht westlich, also in Spalte 1: R4 C1 ist Dynamit, sie steht in R3 C1. Virgilio steht in R4 C10 auf der Ranch, allein mit Faith. Faith ist der Mörder!",
+      text: "Ingrid und Virgilio bleiben Zeile 3 und 4, Spalte 1 und 10. Ingrid steht westlich, also in Spalte 1: R4 C1 ist Dynamit, sie steht in R3 C1. Virgilio steht in R4 C10 auf der Ranch, allein mit Faith. Faith ist die Mörderin!",
       place: { I: { row: 2, col: 0 }, V: { row: 3, col: 9 } },
     },
   ],

@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/20.png`, no
- * solution sheet - the solved grid and the culprit are pencilled in on the
- * photographed page, and the solver proves it is the only solution). Vann
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/20. Die Spielhölle.png`,
+ * solution sheet in `Lösungen 17-20.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution). Vann
  * is the victim; whoever was alone with him killed him.
  *
  * **There are two outlaws.** Byron is one of them; the other is one of

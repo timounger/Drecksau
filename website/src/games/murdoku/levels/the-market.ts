@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/13.png`, no solution
- * sheet - a solving attempt is pencilled in on the photographed page, and
- * the solver proves the solution is the only one). Valen is the victim;
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/13. Der Markt.png`,
+ * solution sheet in `Lösungen 13-16.png` of the Spanish edition - a solving
+ * attempt is pencilled in on the photographed page, and the solver proves
+ * the solution is the only one). Valen is the victim;
  * whoever was alone with him killed him.
  *
  * The map is twelve by twelve with fields missing at the top right and the
@@ -239,10 +240,10 @@ function ireneStillFits(c: Context): boolean {
 
 /** For the solver only: an area beside Herward is still empty. */
 function herwardStillFits(c: Context): boolean {
-  const herward = c.cellOf("R");
+  const herward = c.cellOf("H");
   return (
     herward === undefined ||
-    besideAnEmptyArea({ ...c, cell: herward, self: "R" })
+    besideAnEmptyArea({ ...c, cell: herward, self: "H" })
   );
 }
 
@@ -470,7 +471,7 @@ export const THE_MARKET: Level = {
       face: "\u{1F482}",
     },
     {
-      id: "R",
+      id: "H",
       traits: ["villager"],
       name: "Herward",
       pronoun: "er",
@@ -544,7 +545,7 @@ export const THE_MARKET: Level = {
     },
     {
       text: "Irene steht südwestlich der einzigen Person in einer Schlammpfütze, also nicht selbst darin - und südlich von R12 C8 ist nichts. In R5 C5 kann niemand stehen: Adlige und Valen nicht im Gang, Kathelyn wäre dort nicht allein, Herward hätte keinen leeren Bereich neben sich, Jacob keinen Bereich Damiens, Edgar kein Tier, Gunther keinen Tisch, Florabel kein Pferd. Aus denselben Gründen bleibt für R8 C10 nur Herward: Er steht dort, und der Fischstand neben ihm ist leer.",
-      place: { R: { row: 7, col: 9 } },
+      place: { H: { row: 7, col: 9 } },
     },
     {
       text: "Neben einem Topf steht jemand - der Fischstand ist leer, also steht jemand in R1 C7 der Waffenkammer. Ein Adliger oder Ritter in R1 kann nur Alden sein. Irene steht südwestlich von Herward, also ab R9, und Cassia eine Zeile darüber in einem gekrönten Bereich: R8 ist Herwards Zeile, R9 bei den Statuen ist voller Statuen, und auf ein Pferd darf nur Florabel - Cassia steht in R11 C11. Irene steht in R12 westlich von C10: R12 C5 ist ein Pferd, R12 C7 Aldens Spalte, R12 C8 eine Schlammpfütze - es bleiben R12 C6 und R12 C9.",
@@ -584,7 +585,7 @@ export const THE_MARKET: Level = {
     E: { row: 9, col: 5 },
     F: { row: 8, col: 11 },
     G: { row: 3, col: 2 },
-    R: { row: 7, col: 9 },
+    H: { row: 7, col: 9 },
     I: { row: 11, col: 8 },
     J: { row: 4, col: 3 },
     K: { row: 5, col: 4 },

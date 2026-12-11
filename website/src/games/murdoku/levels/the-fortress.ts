@@ -5,9 +5,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/6. Die Festung.png`, no solution
- * sheet - the culprit is pencilled in on the photographed page, and the
- * solver proves it is the only solution). Otmar is the victim; whoever was
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/6. Die Festung.png`,
+ * solution sheet in `Lösungen 5-8.png` of the Spanish edition - the culprit
+ * is also pencilled in on the photographed page, and the solver proves it is
+ * the only solution). Otmar is the victim; whoever was
  * alone with him killed him.
  *
  * The map is nine by nine. Beds, chairs and rugs can be stood on; shelves,

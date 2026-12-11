@@ -6,8 +6,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/5. Der Kerker/Der Kerker.png`,
- * no solution sheet - the solved grid and the culprit are pencilled in on
- * the photographed page, and the solver proves it is the only solution).
+ * solution sheet in `Lösungen 5-8.png` of the Spanish edition - the solved
+ * grid and the culprit are also pencilled in on the photographed page, and
+ * the solver proves it is the only solution).
  * Ortolf is the victim; whoever was alone with him killed him.
  *
  * The map is eight by eight with two fields missing at the top left and

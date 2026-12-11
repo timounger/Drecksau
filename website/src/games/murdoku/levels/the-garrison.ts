@@ -6,10 +6,10 @@
  * @module
  * @remarks
  * After the case of Murdoku by Manuel Garand
- * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/40.png`, no
- * solution sheet and no culprit on the photographed page - the solver
- * proves the solution is the only one). Vassel is the victim; whoever was
- * alone with him killed him. No estates in this case.
+ * (`game_instructions/Murdoku/Murdoku 2 - Auf Zeitreise/40. Die Garnison.png`,
+ * solution sheet in `Lösungen 37-40.png` of the Spanish edition; the solver
+ * proves it is the only solution). Vassel is the victim; whoever was alone with
+ * him killed him. No estates in this case.
  *
  * The map is nine by nine with one field missing at the bottom left of the
  * eighth row, two at the bottom left and two at the bottom right of the
