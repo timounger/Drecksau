@@ -10,6 +10,8 @@
  * layers need no change.
  */
 
+import DISABLED_GAMES from "./disabled-games.json";
+
 /** Identifies a game for storage and statistics. Never reuse an old id. */
 export type GameId =
   | "drecksau"
@@ -498,9 +500,24 @@ const ENTRIES: readonly GameDefinition[] = [
  * Compared the German way, so a future "Ärger" lands with the A rather than
  * after Z.
  */
-export const GAMES: readonly GameDefinition[] = [...ENTRIES].sort(
-  (left, right) => left.name.localeCompare(right.name, "de"),
-);
+export const GAMES: readonly GameDefinition[] = ENTRIES.filter(
+  (game) => !isDisabled(game.id),
+).sort((left, right) => left.name.localeCompare(right.name, "de"));
+
+/**
+ * Whether a game is switched off.
+ *
+ * @param id - the game to ask about
+ * @returns true if it is listed in `disabled-games.json`
+ * @remarks
+ * A switched off game keeps its code and its tests, but it is left out of
+ * {@link GAMES} - so no overview, shelf, statistics page or ranking shows it -
+ * and the deploy build drops its pages (`scripts/drop-disabled-games.mjs`).
+ * Switching it back on is deleting its line from the list.
+ */
+export function isDisabled(id: GameId): boolean {
+  return (DISABLED_GAMES as readonly string[]).includes(id);
+}
 
 /**
  * How many games "Neu" shows at most.
@@ -570,7 +587,12 @@ export function newGames(
 ): readonly GameDefinition[] {
   const since = now - NEW_WINDOW_DAYS * DAY_MS;
   const byDay = [...ENTRIES]
-    .filter((game) => !skip.includes(game.id) && addedAt(game.addedOn) > since)
+    .filter(
+      (game) =>
+        !isDisabled(game.id) &&
+        !skip.includes(game.id) &&
+        addedAt(game.addedOn) > since,
+    )
     .sort((left, right) => right.addedOn.localeCompare(left.addedOn));
   const taken: GameDefinition[] = [];
   let at = 0;
@@ -622,7 +644,9 @@ export function gamesIn(category: GameCategory): readonly GameDefinition[] {
  * @throws if the id is not registered
  */
 export function gameById(id: GameId): GameDefinition {
-  const game = GAMES.find((candidate) => candidate.id === id);
+  // All entries, switched off or not: a switched off game is still reachable
+  // during development, and its own statistics page has to find it.
+  const game = ENTRIES.find((candidate) => candidate.id === id);
   if (game === undefined) {
     throw new Error(`unknown game: ${id}`);
   }
