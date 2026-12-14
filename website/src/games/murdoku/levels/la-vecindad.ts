@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/31. La Vecindad.png`,
- * solution sheet `Lösungen 31-32.png` in the book folder - the solver proves
+ * solution sheet `Lösungen 1-80/Lösungen 31-32.png` in the book folder - the solver proves
  * the solution is the only one). The victim was alone with the culprit.
  *
  * The photo of the page cuts off the third column of suspects. Federico's

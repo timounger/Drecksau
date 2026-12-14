@@ -7,7 +7,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/53. Das Autokino.png`,
- * solution sheet `Lösungen 53-54.png` in the book folder - the solver proves
+ * solution sheet `Lösungen 1-80/Lösungen 53-54.png` in the book folder - the solver proves
  * the solution is the only one). Vincent is the victim; whoever was alone
  * with him killed him.
  *

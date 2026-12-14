@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/15. Die Blaue Stadt.png`,
- * solution sheet `Lösungen 15-16.png` in the book folder, English edition -
+ * solution sheet `Lösungen 1-80/Lösungen 15-16.png` in the book folder, English edition -
  * the solver proves the solution is the only one). The victim was alone with
  * the culprit.
  *

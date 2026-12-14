@@ -88,6 +88,58 @@ import { GORILLA_POACHERS } from "../levels/gorilla-poachers";
 import { THE_DESERT_RALLY } from "../levels/the-desert-rally";
 import { THE_RESEARCH_STATION } from "../levels/the-research-station";
 import { THE_ROCKET_LAUNCH } from "../levels/the-rocket-launch";
+import { THE_DESERT_BUS } from "../levels/the-desert-bus";
+import { OFF_THE_GRID } from "../levels/off-the-grid";
+import { BEACH_VOLLEYBALL } from "../levels/beach-volleyball";
+import { THE_CYCLONE_SHELTER } from "../levels/the-cyclone-shelter";
+import { THE_DIAMOND_MINE } from "../levels/the-diamond-mine";
+import { THE_SKELETON_COAST } from "../levels/the-skeleton-coast";
+import { TATA_SOMBA } from "../levels/tata-somba";
+import { THE_SOLAR_COMPLEX } from "../levels/the-solar-complex";
+import { CASA_CHORIZO } from "../levels/casa-chorizo";
+import { THE_LOST_RUINS } from "../levels/the-lost-ruins";
+import { THE_ANIMAL_SANCTUARY } from "../levels/the-animal-sanctuary";
+import { THE_BACHELORETTE_PARTY } from "../levels/the-bachelorette-party";
+import { THE_PANAMA_CANAL } from "../levels/the-panama-canal";
+import { THE_DOMINO_CLUB } from "../levels/the-domino-club";
+import { THE_OIL_RIG } from "../levels/the-oil-rig";
+import { THE_BAZAAR } from "../levels/the-bazaar";
+import { CAPPADOCIA } from "../levels/cappadocia";
+import { THE_EMIRS_VILLA } from "../levels/the-emirs-villa";
+import { THE_SHISHA_LOUNGE } from "../levels/the-shisha-lounge";
+import { THE_BURJ_KHALIFA } from "../levels/the-burj-khalifa";
+import { TRAFFIC_JAM } from "../levels/traffic-jam";
+import { THE_ALLEYWAY } from "../levels/the-alleyway";
+import { THE_SUBWAY } from "../levels/the-subway";
+import { THE_MOUNTAIN_HIKE } from "../levels/the-mountain-hike";
+import { THE_JAZZ_CLUB } from "../levels/the-jazz-club";
+import { THE_FILM_STUDIO } from "../levels/the-film-studio";
+import { CAMPING_IN_THE_WILD } from "../levels/camping-in-the-wild";
+import { AREA_51 } from "../levels/area-51";
+import { THE_BAYOU } from "../levels/the-bayou";
+import { THE_SUBMARINE } from "../levels/the-submarine";
+import { SAKURA_GARDEN } from "../levels/sakura-garden";
+import { MUGHAL_EXPRESS } from "../levels/mughal-express";
+import { MEKONG_RIVER } from "../levels/mekong-river";
+import { THE_FLOATING_VILLAGE } from "../levels/the-floating-village";
+import { THE_RICE_TERRACE } from "../levels/the-rice-terrace";
+import { THE_HONG_KONG_ROOFTOPS } from "../levels/the-hong-kong-rooftops";
+import { THE_MAHJONG_TOURNAMENT } from "../levels/the-mahjong-tournament";
+import { THE_DRAGON_BOAT_RACE } from "../levels/the-dragon-boat-race";
+import { KAITEN_SUSHI } from "../levels/kaiten-sushi";
+import { THE_VINEYARD } from "../levels/the-vineyard";
+import { THE_CAR_FACTORY } from "../levels/the-car-factory";
+import { THE_ICE_HOTEL } from "../levels/the-ice-hotel";
+import { THE_SKI_RESORT } from "../levels/the-ski-resort";
+import { GONDOLA_RIDE } from "../levels/gondola-ride";
+import { THE_BOOK_FAIR } from "../levels/the-book-fair";
+import { WINDMILLS_ON_THE_CANAL } from "../levels/windmills-on-the-canal";
+import { THE_SPA_RESORT } from "../levels/the-spa-resort";
+import { PEDAL_POWER } from "../levels/pedal-power";
+import { LA_TOMATINA } from "../levels/la-tomatina";
+import { HIGH_STAKES } from "../levels/high-stakes";
+import { POLE_POSITION_MONACO } from "../levels/pole-position-monaco";
+import { CHUNNEL_VISION } from "../levels/chunnel-vision";
 import { THE_SUGAR_SHACK } from "../levels/the-sugar-shack";
 import { THE_CROSSING } from "../levels/the-crossing";
 import { THE_PC_BANG } from "../levels/the-pc-bang";
@@ -322,6 +374,58 @@ export const LEVELS: readonly Level[] = [
   THE_DESERT_RALLY,
   THE_RESEARCH_STATION,
   THE_ROCKET_LAUNCH,
+  THE_DESERT_BUS,
+  OFF_THE_GRID,
+  BEACH_VOLLEYBALL,
+  THE_CYCLONE_SHELTER,
+  THE_DIAMOND_MINE,
+  THE_SKELETON_COAST,
+  TATA_SOMBA,
+  THE_SOLAR_COMPLEX,
+  CASA_CHORIZO,
+  THE_LOST_RUINS,
+  THE_ANIMAL_SANCTUARY,
+  THE_BACHELORETTE_PARTY,
+  THE_PANAMA_CANAL,
+  THE_DOMINO_CLUB,
+  THE_OIL_RIG,
+  THE_BAZAAR,
+  CAPPADOCIA,
+  THE_EMIRS_VILLA,
+  THE_SHISHA_LOUNGE,
+  THE_BURJ_KHALIFA,
+  TRAFFIC_JAM,
+  THE_ALLEYWAY,
+  THE_SUBWAY,
+  THE_MOUNTAIN_HIKE,
+  THE_JAZZ_CLUB,
+  THE_FILM_STUDIO,
+  CAMPING_IN_THE_WILD,
+  AREA_51,
+  THE_BAYOU,
+  THE_SUBMARINE,
+  SAKURA_GARDEN,
+  MUGHAL_EXPRESS,
+  MEKONG_RIVER,
+  THE_FLOATING_VILLAGE,
+  THE_RICE_TERRACE,
+  THE_HONG_KONG_ROOFTOPS,
+  THE_MAHJONG_TOURNAMENT,
+  THE_DRAGON_BOAT_RACE,
+  KAITEN_SUSHI,
+  THE_VINEYARD,
+  THE_CAR_FACTORY,
+  THE_ICE_HOTEL,
+  THE_SKI_RESORT,
+  GONDOLA_RIDE,
+  THE_BOOK_FAIR,
+  WINDMILLS_ON_THE_CANAL,
+  THE_SPA_RESORT,
+  PEDAL_POWER,
+  LA_TOMATINA,
+  HIGH_STAKES,
+  POLE_POSITION_MONACO,
+  CHUNNEL_VISION,
   THE_SUGAR_SHACK,
   THE_CROSSING,
   THE_PC_BANG,

@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/59. Die Kreuzung.png`,
- * solution sheet `Lösungen 59-60.png` in the same folder - the solver proves
+ * solution sheet `Lösungen 1-80/Lösungen 59-60.png` in the same folder - the solver proves
  * the solution is the only one).
  * Owais is the victim; whoever was alone with him killed him.
  *

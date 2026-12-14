@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/3. Das Roadhouse.png`,
- * solution sheet `Lösungen 1-3.png` in the same folder - the solver proves the
+ * solution sheet `Lösungen 1-80/Lösungen 1-3.png` in the same folder - the solver proves the
  * solution is the only one).
  * Ossie is the victim; whoever was alone with him killed him.
  *

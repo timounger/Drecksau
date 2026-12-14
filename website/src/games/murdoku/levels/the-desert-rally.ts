@@ -8,7 +8,7 @@
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/33. Die Wüstenrallye.png`
  * and a second photo of the same page, `Unvollständig/33. Die Wüstenrallye (2).png`, solution sheet
- * `Lösungen 33-34.png` in the book folder - the solver proves the solution is
+ * `Lösungen 1-80/Lösungen 33-34.png` in the book folder - the solver proves the solution is
  * the only one). Obaid is the victim; whoever was alone with him killed him.
  *
  * The first photo shows the map and the empty grid, the second one the

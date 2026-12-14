@@ -7,7 +7,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/75. Zwillingshäuser.png`,
- * solution sheet `Lösung 75.png` in the same folder - the solver proves the
+ * solution sheet `Lösungen 1-80/Lösung 75.png` in the same folder - the solver proves the
  * solution is the only one).
  * Otylia is the victim; whoever was alone with her killed her.
  *

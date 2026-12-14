@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/2. Der Tauchgang.png`,
- * solution sheet `Lösungen 1-3.png` in the same folder - the solver proves the
+ * solution sheet `Lösungen 1-80/Lösungen 1-3.png` in the same folder - the solver proves the
  * solution is the only one).
  * Océane is the victim; whoever was alone with her killed her.
  *

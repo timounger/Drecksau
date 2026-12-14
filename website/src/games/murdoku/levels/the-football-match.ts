@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/27. Das Fußballspiel.webp`,
- * solution sheet `Lösungen 27-28.png` in the same folder - the solver proves
+ * solution sheet `Lösungen 1-80/Lösungen 27-28.png` in the same folder - the solver proves
  * the solution is the only one). Odair is the victim; whoever was alone with
  * him killed him.
  *

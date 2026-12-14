@@ -6,7 +6,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/18. Die Safari-Tour.jpg`,
- * the English edition's page, solution sheet `Lösungen 17-18.png` in the
+ * the English edition's page, solution sheet `Lösungen 1-80/Lösungen 17-18.png` in the
  * same folder - the solver proves the solution is the only one). Vidar is the victim; whoever was alone with him
  * killed him.
  *

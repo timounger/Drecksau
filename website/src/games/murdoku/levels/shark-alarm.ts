@@ -7,7 +7,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/41. Haialarm.png`,
- * solution sheet `Lösungen 41-42.png` in the book folder, English edition -
+ * solution sheet `Lösungen 1-80/Lösungen 41-42.png` in the book folder, English edition -
  * the solver proves the solution is the only one). The victim is alone in
  * the sea with Hollie, who killed her.
  *

@@ -7,7 +7,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/43. Der Raketenstart.png`,
- * solution sheet `Lösungen 43-44.png` in the book folder, English edition -
+ * solution sheet `Lösungen 1-80/Lösungen 43-44.png` in the book folder, English edition -
  * the solver proves the solution is the only one). Orval is the victim; he
  * is alone in the launch tower with Dan, who killed him.
  *

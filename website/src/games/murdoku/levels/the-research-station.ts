@@ -7,7 +7,7 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Unvollständig/40. Die Forschungsstation.png`,
- * solution sheet `Lösungen 39-40.png` in the book folder, English edition -
+ * solution sheet `Lösungen 1-80/Lösungen 39-40.png` in the book folder, English edition -
  * the solver proves the solution is the only one). Onkar is the victim,
  * alone in the north field with Christy, who killed him.
  *
