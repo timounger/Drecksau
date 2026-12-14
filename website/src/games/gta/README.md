@@ -109,7 +109,7 @@ unverändert geblieben. Kann der Browser kein WebGL, fällt das Spiel still auf
 und ändert nie etwas. Stadt-x ist three-x, Stadt-y ist three-z, alles in
 Stadtpixeln - nur Höhen (Dächer, Jetpack, Hubschrauber) werden mit
 `HEIGHT_SCALE` (2) gestreckt, damit aus 26 Pixeln Bungalow ein Haus mit
-Stockwerken wird. Weil das für *jede* Höhe gilt, landet der Jetpack auf dem
+Stockwerken wird. Weil das für _jede_ Höhe gilt, landet der Jetpack auf dem
 Dach, das man sieht.
 
 **Wo der Code liegt:** `components/three/`. Geladen wird er erst, wenn 3D
