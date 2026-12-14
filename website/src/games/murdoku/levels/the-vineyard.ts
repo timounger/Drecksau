@@ -11,8 +11,11 @@
  * Valérie is the victim; whoever was alone with her killed her.
  *
  * Read from the book (solution sheet): the map (areas, vines, crates, tanks,
- * the press, the statue, the barrels, the wine spills), the solution, the
- * murderer's name Henri, and the pronouns used in the steps.
+ * the table, the statue, the barrels, the wine spills), the solution, the
+ * murderer's name Henri, and the pronouns used in the steps. The round
+ * brown thing half hidden behind Gaston's pawn (R5 C6) is a barrel like
+ * the two in the cellar - not a grey tank: step 1 puts Antoine, beside a
+ * tank, into the fermentation room, which a tank in R5 C6 would not.
  *
  * Reconstructed from the solution steps:
  * - Antoine "beside a tank" (step 1).
@@ -31,10 +34,10 @@
  * stand in the court in R5 C6 and the case had two solutions; step 3 only
  * weighs R5 C2 against R5 C4, so the book rules the court out somehow. The
  * names other than Henri (French, with the initials of the
- * pawns), the German title and the story line. The press in the
- * fermentation room is not in a legend; it is taken as a thing nobody can
- * stand on, as step 2 needs. The vines are rows of vines over several
- * fields that nobody can stand on.
+ * pawns), the German title and the story line. The grey block on legs in
+ * the fermentation room (R8 C1) is a table, the book's standard object; step
+ * 2 needs it to be a thing nobody can stand on. The vines are rows of vines
+ * over several fields that nobody can stand on, each row drawn as one hedge.
  */
 import {
   about,
@@ -185,7 +188,7 @@ export const THE_VINEYARD: Level = {
     ".xv...v..",
     "v.v...v.v",
     "v.v.s.vxv",
-    "vsv.x.v.v",
+    "vsv.xbv.v",
     "..t.ms...",
     "t......b.",
     "p.x..b.x.",
@@ -194,9 +197,9 @@ export const THE_VINEYARD: Level = {
   things: {
     b: "barrel",
     m: "statue",
-    p: "winePress",
+    p: "table",
     s: "wineSpill",
-    t: "tank",
+    t: "fermentationTank",
     v: "vine",
     x: "crate",
   },
@@ -208,8 +211,11 @@ export const THE_VINEYARD: Level = {
       kinds: ["plant"],
     },
     wineSpill: { name: "Weinpfütze", emoji: "\u{1F377}", standable: true },
-    tank: { name: "Gärtank", emoji: "\u{1F6E2}️", standable: false },
-    winePress: { name: "Weinpresse", emoji: "\u{2699}️", standable: false },
+    fermentationTank: {
+      name: "Gärtank",
+      emoji: "\u{1F6E2}️",
+      standable: false,
+    },
   },
   pieces: [
     { at: { row: 0, col: 6 }, rows: 5, cols: 1 },
@@ -222,7 +228,10 @@ export const THE_VINEYARD: Level = {
       id: "A",
       name: "Antoine",
       pronoun: "er",
-      clue: { text: "Er war neben einem Gärtank.", ...beside("tank") },
+      clue: {
+        text: "Er war neben einem Gärtank.",
+        ...beside("fermentationTank"),
+      },
       colour: "#c2410c",
       face: "\u{1F468}\u{1F3FB}",
     },

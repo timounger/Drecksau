@@ -16,9 +16,10 @@
  *   R7 C4-C5.
  * - The things: the chairs (in the stands, one on the boardwalk in R7 C4),
  *   the two tables of the stands, the coolers, the palm, the volleyball
- *   (R5 C5, it can be stood on) and the purple block in the kiosk (R3 C7),
- *   taken to be its counter. The net drawn at the edge of the courts is left
- *   out - it is no field of its own.
+ *   (R5 C5, small in the bottom left corner of its field; it can be stood
+ *   on) and the third table, the purple block in the kiosk (R3 C7) - drawn
+ *   like the two tables of the stands. The net drawn at the edge of the
+ *   courts is left out - it is no field of its own.
  * - The solution, the culprit and the name Finau.
  *
  * Reconstructed from the solution steps:
@@ -32,8 +33,7 @@
  * - Ana: "the last chair" - sat on a chair.
  *
  * Invented: all names but Finau (placeholders with the book's initials, the
- * pronouns are guesses), the German title, the story line, and that the block
- * in the kiosk is a counter rather than a table.
+ * pronouns are guesses), the German title and the story line.
  */
 import { all, alone, beside, inArea, on, victim } from "../engine/clues";
 import type { Level } from "../engine/types";
@@ -100,7 +100,7 @@ export const BEACH_VOLLEYBALL: Level = {
   thingMap: [
     ".to...o",
     "oc.....",
-    "c.....x",
+    "c.....t",
     "c......",
     "cc..v..",
     ".t....o",
@@ -112,12 +112,10 @@ export const BEACH_VOLLEYBALL: Level = {
     p: "palm",
     t: "table",
     v: "volleyball",
-    x: "counter",
   },
   extraThings: {
     cooler: { name: "Kühlbox", emoji: "\u{1F9CA}", standable: false },
     volleyball: { name: "Volleyball", emoji: "\u{1F3D0}", standable: true },
-    counter: { name: "Theke", emoji: "\u{1F9FE}", standable: false },
   },
   suspects: [
     {

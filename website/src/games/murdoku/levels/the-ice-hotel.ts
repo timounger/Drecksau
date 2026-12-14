@@ -11,7 +11,7 @@
  * Viktor is the victim; whoever was alone with him killed him.
  *
  * Read from the book (solution sheet): the map (rooms, beds, chairs,
- * shelves, rugs, doors, tables, the bar counter), the solution, the
+ * shelves, rugs, doors, tables), the solution, the
  * murderer's name Birgit, and who is a man (Anders, Fredrik, Gustav: "the
  * three men") and who a woman.
  *
@@ -35,9 +35,9 @@
  *
  * Invented: the names other than Birgit (Swedish, with the initials of the
  * pawns), the German title and the story line. The small blue blocks on
- * legs are taken as bedside tables, the big blue one in Room 4 as a table
- * and the L in the bar as the counter - nobody can stand on them, nor on
- * the shelves. Beds, chairs and rugs can be stood on.
+ * legs, the big blue one in Room 4 and the L in the bar (one piece over
+ * three fields) are all tables, the book's standard object - nobody can
+ * stand on them, nor on the shelves. Beds, chairs and rugs can be stood on.
  */
 import {
   about,
@@ -239,28 +239,22 @@ export const THE_ICE_HOTEL: Level = {
     "2222HHHBB",
   ],
   thingMap: [
-    "cn.cn.cb.",
+    "ct.ct.cb.",
     "bbr.c..bs",
-    "bbrrrr..n",
+    "bbrrrr..t",
     "..r.r..tt",
     "s...r..bb",
-    "n...r.s..",
-    "bb.s..kk.",
-    "bb...ck..",
+    "t...r.s..",
+    "bb.s..tt.",
+    "bb...ct..",
     "s.c.....s",
   ],
   things: {
     b: "bed",
     c: "chair",
-    k: "barCounter",
-    n: "bedsideTable",
     r: "rug",
     s: "shelf",
     t: "table",
-  },
-  extraThings: {
-    bedsideTable: { name: "Nachttisch", emoji: "\u{1F9CA}", standable: false },
-    barCounter: { name: "Theke", emoji: "\u{1F378}", standable: false },
   },
   pieces: [
     { at: { row: 1, col: 0 }, rows: 1, cols: 2 },

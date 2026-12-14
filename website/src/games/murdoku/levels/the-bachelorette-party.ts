@@ -28,9 +28,11 @@
  * The victim's clue is the book's usual one.
  *
  * The map is nine by nine, without the top corners. Chairs and the pool can
- * be stood on; the palms, tables, shelves, presents, the record player and
- * the L-shaped kitchen counter (a table here) cannot - the empty grid on the
- * page greys them out. The two windows are the white bars between the deck
+ * be stood on; the palms, tables, shelves, presents, the TV (the dark set
+ * with a note in R9 C7) and the L-shaped kitchen table cannot - the empty
+ * grid on the page greys them out. The kitchen table is one L-shaped piece
+ * (C1 R7-R9 and R9 C2), the tables in the dining room (C8 R5-R6) and in the
+ * living room (C6 R7-R8) one piece over two fields each. The two windows are the white bars between the deck
  * and the living room and between the garden and the dining room.
  */
 import {
@@ -163,19 +165,14 @@ export const THE_BACHELORETTE_PARTY: Level = {
     a: "palm",
     c: "chair",
     g: "present",
-    r: "recordPlayer",
+    r: "tv",
     s: "shelf",
     t: "table",
   },
   extraThings: {
     present: { name: "Geschenk", emoji: "\u{1F381}", standable: false },
-    recordPlayer: {
-      name: "Plattenspieler",
-      emoji: "\u{1F3B5}",
-      standable: false,
-    },
   },
-  // The L-shaped kitchen counter.
+  // The L-shaped kitchen table.
   shapes: [
     [
       { row: 6, col: 0 },

@@ -21,7 +21,8 @@
  * Read from the solution sheet:
  * - the map: areas, the race cars, the yachts, the chairs, the shelves, the
  *   plants, the TVs (the screens in the casino are TVs - step 1 sends Nathalie
- *   "beside a TV" into the casino), the table, the carpet in the casino;
+ *   "beside a TV" into the casino), the table, the carpets in the casino
+ *   and the hotel;
  * - the solution and the culprit ("Imelda is the murderer!"); the steps are
  *   the hints, in order.
  *
@@ -59,10 +60,14 @@
  * is one), the story, the names of the things where the drawing is unclear:
  * the dark grey squares on legs are tables nobody can stand on (in the
  * east grid R6 C5 must be blocked, or the steps would not hold), the white
- * armchairs are chairs, the big pink seat in the hotel (R2-R3
- * C7-C8 of the west grid) is a sofa - step 6 isolates Kévin "in the last
- * chair" there, and it is no carpet, or Louis would not be the only one on a
- * carpet.
+ * armchairs are chairs.
+ *
+ * Read from the zoomed page: the pink piece in the hotel of the west grid is
+ * a rug round the corner over three fields (R2 C7, R2 C8 and R3 C8), not a
+ * sofa; R3 C7 under Kévin is a chair on plain floor. Step 1 keeps Nathalie
+ * away from the TV in the hotel "as L is the only person on a carpet" - the
+ * fields beside it are rug - and step 6 isolates Kévin "in the last chair"
+ * in R3 C7. The yachts are one piece over two fields each.
  */
 /* eslint-disable @typescript-eslint/no-magic-numbers -- the case is data: rows, columns and counts straight off the printed page. */
 import {
@@ -317,8 +322,8 @@ export const POLE_POSITION_MONACO: Level = {
   ],
   groundMap: [
     "ffffffff........",
-    "fssssfff........",
-    "fsffssff........",
+    "fssssfcc........",
+    "fsffssfc........",
     "fsfffsss........",
     "fsffssss........",
     "fsfsswws........",
@@ -343,8 +348,8 @@ export const POLE_POSITION_MONACO: Level = {
   },
   thingMap: [
     "p..f..pv........",
-    "h...atoo........",
-    "t..t..oo........",
+    "h...at..........",
+    "t..t..h.........",
     ".a..............",
     ".......a........",
     "f...............",
@@ -363,7 +368,6 @@ export const POLE_POSITION_MONACO: Level = {
     a: "raceCar",
     f: "shelf",
     h: "chair",
-    o: "sofa",
     p: "plant",
     t: "table",
     v: "tv",
@@ -375,13 +379,17 @@ export const POLE_POSITION_MONACO: Level = {
     yacht: { name: "Jacht", emoji: "\u{1F6E5}\u{FE0F}", standable: true },
   },
   pieces: [
-    { at: { row: 1, col: 6 }, rows: 2, cols: 2 },
     { at: { row: 6, col: 4 }, rows: 1, cols: 2 },
     { at: { row: 7, col: 6 }, rows: 1, cols: 2 },
     { at: { row: 11, col: 9 }, rows: 1, cols: 2 },
     { at: { row: 15, col: 9 }, rows: 1, cols: 2 },
   ],
   carpets: [
+    [
+      { row: 1, col: 6 },
+      { row: 1, col: 7 },
+      { row: 2, col: 7 },
+    ],
     [
       { row: 9, col: 11 },
       { row: 10, col: 11 },

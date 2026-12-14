@@ -14,7 +14,10 @@
  *
  * Read from the book:
  * - The map, twelve columns by ten rows, from the solved map on the solution
- *   sheet: the areas, the chairs, the screens, the palms, the red and the
+ *   sheet: the areas, the chairs, the screens, the palms, the tables (the
+ *   grey blocks in the control station, on the tugboat and on the cargo
+ *   ship), the shelves (the yellow cabinets in the control station and the
+ *   toll station), the red and the
  *   blue containers (each over two fields) and the four mules - the electric
  *   locomotives that tow the ships, "Treidelbahn" on the German page - each
  *   over two fields of a track. Somebody can stand on a mule (Gustavo does)
@@ -38,7 +41,8 @@
  *   only mule that can occupy two empty columns (per the general clue) is the
  *   one in C7 and C8. Block those columns."
  *
- * Suspected book error - the solution differs from the solved map: the sheet
+ * Book error, confirmed by the book's errata ("A belongs in R5 C9; the
+ * solution says R5 C8") - the solution differs from the solved map: the sheet
  * (map and step 7, "A in the last square east of D, R5 C8") puts Alfonso in
  * R5 C8, a column step 3 has just blocked; with him there the empty columns
  * would be C7 and C9, which no mule covers, and the steps would not lead
@@ -51,10 +55,7 @@
  * Invented: the names Carmen, Fernanda (only "Fe..." is legible), Gustavo and
  * the victim's name Víctor with their faces; the story line (the page's
  * subtitle is cut off after "Treidelbahnen führen Schiffe ..."); the German
- * area names; the grey boxes in the control station, on the tugboat and on
- * the cargo ship (taken as crates nobody can stand on) and the yellow desks in
- * the control station and the toll station (taken as control panels nobody
- * can stand on). The water left of the cargo ship has no label of its own and
+ * area names. The water left of the cargo ship has no label of its own and
  * is taken as part of the canal.
  */
 /* eslint-disable @typescript-eslint/no-magic-numbers -- the case is data: rows, columns and counts straight off the printed page. */
@@ -195,26 +196,26 @@ export const THE_PANAMA_CANAL: Level = {
     "BBBBBBBBBBMM",
   ],
   thingMap: [
-    "k.cxctx...p.",
+    "s.cecte...p.",
     "......c.....",
     "......mm..mm",
     ".......bb..c",
     ".....rr...t.",
-    "rrx.....bbx.",
+    "rre.....bbe.",
     "............",
     "mm...mm.....",
     "......p.....",
-    ".p......p.kt",
+    ".p......p.st",
   ],
   things: {
     b: "blueContainer",
     c: "chair",
-    k: "controlPanel",
+    e: "table",
     m: "mule",
     p: "palm",
     r: "redContainer",
+    s: "shelf",
     t: "tv",
-    x: "crate",
   },
   extraThings: {
     mule: {
@@ -233,11 +234,6 @@ export const THE_PANAMA_CANAL: Level = {
       emoji: "\u{1F7E6}",
       standable: false,
       kinds: ["container"],
-    },
-    controlPanel: {
-      name: "Schaltpult",
-      emoji: "\u{1F39B}\u{FE0F}",
-      standable: false,
     },
   },
   pieces: [

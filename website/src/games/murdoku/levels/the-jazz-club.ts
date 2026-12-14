@@ -12,11 +12,11 @@
  * with him in the main room killed him.
  *
  * Read from the book: the map (eight by eight), the chairs, the tables, the
- * two plants, the piano, the bar counter round the corner and the long piece
- * of furniture in the entrance (two fields, drawn as a cloakroom counter), the
- * solution, the culprit's name (Delilah) and the steps of the solution. Only
- * the chairs can be stood on; step 2 isolates E in R8 C6, so the piece in the
- * entrance cannot be stood on either. The field under C (R5 C7) is hidden by
+ * two plants, the piano, the bar (one table round the corner, four fields)
+ * and the table over two fields in the entrance, the solution, the culprit's
+ * name (Delilah) and the steps of the solution. Only the chairs can be stood
+ * on; step 2 isolates E in R8 C6, so the table in the entrance cannot be
+ * stood on either. The field under C (R5 C7) is hidden by
  * the pawn; it belongs to the entrance, or V would not be alone with D. The field under B is a chair (step
  * 1: "the VIP area only contains chairs").
  *
@@ -128,32 +128,28 @@ export const THE_JAZZ_CLUB: Level = {
   ],
   thingMap: [
     "ccp.c...",
-    "ttcctcx.",
-    "..t...x.",
-    "c..c.pxx",
+    "ttcctct.",
+    "..t...t.",
+    "c..c.ptt",
     "tcct....",
-    "...k.b..",
-    "t....b..",
+    "...k.t..",
+    "t....t..",
     "c.......",
   ],
   things: {
-    b: "cloakroom",
     c: "chair",
     k: "piano",
     p: "plant",
     t: "table",
-    x: "counter",
   },
   extraThings: {
     piano: { name: "Klavier", emoji: "\u{1F3B9}", standable: false },
-    counter: { name: "Theke", emoji: "\u{1F378}", standable: false },
-    cloakroom: { name: "Garderobe", emoji: "\u{1F9E5}", standable: false },
   },
   pieces: [
     { at: { row: 1, col: 0 }, rows: 1, cols: 2 },
     { at: { row: 5, col: 5 }, rows: 2, cols: 1 },
   ],
-  // The bar counter round the corner.
+  // The bar: one table round the corner.
   shapes: [
     [
       { row: 1, col: 6 },

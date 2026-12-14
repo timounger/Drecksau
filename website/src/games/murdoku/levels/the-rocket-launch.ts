@@ -34,7 +34,10 @@
  * "Jemand saß ... einem Stu... genau eine Z... südlich von ..."). The German
  * name of the platform is cut off; "Plattform" translates the English sign.
  * The capsule is not visible on the photo of the page; its fields are taken
- * from the solution sheet.
+ * from the solution sheet. Andy's token there hides its field (R3 C1); the
+ * white seat rim showing below it, as below Ernest, Fernanda and Becca on
+ * their chairs, makes it a chair. Below Carissa (R2 C2) no such rim is clear,
+ * so her field stays empty floor.
  */
 import {
   about,
@@ -188,7 +191,7 @@ export const THE_ROCKET_LAUNCH: Level = {
     ".cacc.....",
     "........tt",
     "........c.",
-    ".........t",
+    "........ct",
   ],
   things: {
     a: "table",

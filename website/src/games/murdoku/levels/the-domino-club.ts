@@ -15,9 +15,11 @@
  * Read from the book:
  * - The map, nine by nine, from the solved map on the solution sheet: the
  *   areas, the chairs, the tables, the palms, the cars (each over two
- *   fields), the boxes and the carpets - a runner over three fields in the
- *   repair shop and an L-shaped rug in the musicians' corner, whose corner
- *   field Arnaldo stands on (step 2: "A on the last carpet square").
+ *   fields), the till and the carpets - the long blue runner over three
+ *   fields in the club, a rug over two fields at the fruit stand and an
+ *   L-shaped rug in the musicians' corner, whose corner field Arnaldo stands
+ *   on (step 2: "A on the last carpet square"). The red counter in the
+ *   repair shop is one L-shaped table over four fields.
  * - The solution, the culprit (Humberto) and the numbered solution steps.
  * - From the German page: the names Arnaldo, Bárbaro, Edelis, Gladys and
  *   Humberto, the clues of Arnaldo ("die einzige Person auf einem Teppich"),
@@ -42,11 +44,9 @@
  * (only "Fe..." is legible) and the victim's name Vicente, and the faces; the
  * end of the subtitle, cut off after "Das Opfer liegt jetzt ... noch
  * größeren St..."; the German area names but Domino-Club, Werkstatt and
- * Musiker-Ecke; what some things are: the long blue piece in the club is
- * taken as a long table, the wooden boxes with goods in the repair shop and
- * at the fruit stand as shelves, the blue piece at the fruit stand as a
- * cooling counter, the teal thing there as a till, the tool bench in the repair
- * shop as a workbench - nobody can stand on any of them.
+ * Musiker-Ecke; what some things are: the wooden boxes with goods in the
+ * repair shop and at the fruit stand are taken as shelves, the cardboard
+ * boxes as tables - nobody can stand on any of them.
  */
 import { all, beside, inArea, not, on, victim } from "../engine/clues";
 import type { Cell, Context, Level, Rule } from "../engine/types";
@@ -154,50 +154,41 @@ export const THE_DOMINO_CLUB: Level = {
     "OOOOSSSSS",
   ],
   thingMap: [
-    ".cpc...rs",
-    ".tl..p.rc",
-    "p.lca..rb",
-    "c.lta...x",
-    "tcpc.prx.",
+    ".cpc...ts",
+    ".tr..p.tc",
+    "p.rca..tt",
+    "c.rta...t",
+    "tcpc.prt.",
     "c.c...rrr",
-    "...x.....",
-    "kkt...p.p",
+    "...t.....",
+    "rrt...p.p",
     "s.g..aa..",
   ],
   things: {
     a: "car",
-    b: "workbench",
     c: "chair",
-    g: "till",
-    k: "coolingCounter",
-    l: "table",
+    g: "cashRegister",
     p: "palm",
     r: "rug",
     s: "shelf",
     t: "table",
-    x: "box",
   },
   extraThings: {
-    workbench: {
-      name: "Werkbank",
-      emoji: "\u{1F6E0}\u{FE0F}",
-      standable: false,
-    },
-    till: { name: "Kasse", emoji: "\u{1F4B5}", standable: false },
-    coolingCounter: {
-      name: "Kühltheke",
-      emoji: "\u{1F9CA}",
-      standable: false,
-    },
+    cashRegister: { name: "Kasse", emoji: "\u{1F4B5}", standable: false },
   },
   pieces: [
     { at: { row: 1, col: 2 }, rows: 3, cols: 1 },
-    { at: { row: 0, col: 7 }, rows: 3, cols: 1 },
     { at: { row: 2, col: 4 }, rows: 2, cols: 1 },
     { at: { row: 8, col: 5 }, rows: 1, cols: 2 },
     { at: { row: 7, col: 0 }, rows: 1, cols: 2 },
   ],
   shapes: [
+    [
+      { row: 0, col: 7 },
+      { row: 1, col: 7 },
+      { row: 2, col: 7 },
+      { row: 2, col: 8 },
+    ],
     [
       { row: 4, col: 6 },
       { row: 5, col: 6 },

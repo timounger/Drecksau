@@ -12,7 +12,7 @@
  *
  * Read from the book: the map (nine rows, eleven columns, the six areas,
  * the four dragon boats of seven seats each, the launch over two fields, the
- * chairs, tables, boxes and shelves), the solution, the murderer's name
+ * chairs, tables and shelves), the solution, the murderer's name
  * (Enmei) and the steps of the solution, translated as the hints.
  *
  * Reconstructed from the solution steps: the general clue that nobody was
@@ -25,8 +25,12 @@
  *
  * Invented: every name but Enmei (Chinese names - Vivian for the victim V, as in Hong Kong - with the book's initials,
  * pronouns where the steps give none), the story line, and the area names'
- * German wording. The dragon heads reach over the water past the boats'
- * last seat; they are drawn only, not fields of the boats. The two
+ * German wording. In the book the dragon heads reach over the water past
+ * the boats' last seat; here each boat is drawn as one piece over its seven
+ * fields, the head at the east end of the last one. The small brown
+ * blocks on the dock and in the supplies (R7 C4, R9 C1, R9 C3, R9 C11) are
+ * tables - the book's standard object for a block seen from above; no clue
+ * names them. The two
  * columns left empty (nine people, eleven columns) are C7 and C11.
  */
 import {
@@ -178,9 +182,9 @@ export const THE_DRAGON_BOAT_RACE: Level = {
     "....ggggggg",
     "ggggggg....",
     "...ggggggg.",
-    "...x....c..",
+    "...t....c..",
     ".bb....s...",
-    "x.x..sc..sx",
+    "t.t..sc..st",
   ],
   things: {
     b: "boat",
@@ -188,7 +192,6 @@ export const THE_DRAGON_BOAT_RACE: Level = {
     g: DRAGON_BOAT,
     s: "shelf",
     t: "table",
-    x: "box",
   },
   extraThings: {
     [DRAGON_BOAT]: {

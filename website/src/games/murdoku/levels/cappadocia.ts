@@ -22,7 +22,8 @@
  * Read from the book: the maps with their areas and things, the solution,
  * the murderer's name (Ekrem) and the step by step solution that the hints
  * follow. The camels and the chairs can be stood on, the boulders cannot;
- * the carpets in balloons 1 (R1 C1-C2) and 2 (C6, R1-R2) can.
+ * the carpets in balloons 1 (R1 C1-C2) and 2 (C6, R1-R2) can. The chair
+ * of balloon 2 stands in its top left field, R1 C5, behind Hülya's pawn.
  *
  * Reconstructed from the solution steps:
  * - Ayşe: the only person on a chair ("E can't be in a chair, per A's
@@ -178,7 +179,7 @@ export const CAPPADOCIA: Level = {
     "........33",
   ],
   thingMap: [
-    "m.b..c....",
+    "m.b.cr....",
     ".....r....",
     "....b.....",
     "...m......",

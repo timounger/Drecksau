@@ -29,8 +29,11 @@
  * The map is nine by nine. Every car covers two fields. The cars seen from
  * the side face east: the west field is the back seat. The cars seen from
  * above face south: the north field is the back seat. Cars, chairs and rugs
- * can be stood on; the shelves, the counter, the trash cans, the screen and
- * the projector cannot - the empty grid on the page greys them out.
+ * can be stood on; the shelves, the table, the trash cans, the screen and
+ * the projector cannot - the empty grid on the page greys them out. The
+ * light blue counter round the corner at the snack stand is a table, drawn
+ * as one piece; the screen is one piece over three fields, and the
+ * projector beams west, at it.
  */
 import {
   about,
@@ -185,7 +188,7 @@ export const THE_DRIVE_IN_CINEMA: Level = {
     b: "carBack",
     f: "carFront",
     h: "chair",
-    k: "counter",
+    k: "table",
     l: "screen",
     m: "trashCan",
     p: "projector",
@@ -205,7 +208,6 @@ export const THE_DRIVE_IN_CINEMA: Level = {
       standable: true,
       kinds: ["car"],
     },
-    counter: { name: "Theke", emoji: "\u{1F9CA}", standable: false },
     trashCan: { name: "Mülleimer", emoji: "\u{1F5D1}️", standable: false },
     screen: { name: "Leinwand", emoji: "\u{2B1C}", standable: false },
     projector: { name: "Projektor", emoji: "\u{1F4FD}️", standable: false },

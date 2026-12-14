@@ -12,8 +12,8 @@
  * only one. Volker is the victim; whoever was alone with him killed him.
  *
  * Read from the book (solution sheet): the map (areas, cars and their
- * colours, robotic arms, shelves, computers, cabinets, boxes, chairs), the
- * solution, the murderer's name Hedwig, and the pronouns used in the steps.
+ * colours, robotic arms, shelves, tables, chairs), the solution, the
+ * murderer's name Hedwig, and the pronouns used in the steps.
  *
  * Reconstructed from the solution steps:
  * - Anton: the only person beside a robotic arm (steps 1 and 7).
@@ -28,11 +28,15 @@
  *
  * Invented: the names other than Hedwig (German, with the initials of the
  * pawns), the German title and the story line, and the German names of the
- * areas. The light blue racks are taken as the shelves (step 6 puts Frieda
- * beside one), the dark blue cabinets on legs as tool cabinets and the grey
- * squares with a cross as stacked boxes - nobody can stand on any of them,
- * nor on the computers and the robotic arms. Every car covers two fields
- * and can be sat in.
+ * areas. The light blue racks are the shelves (step 6 puts Frieda beside
+ * one). The dark
+ * blue blocks on legs are tables; the dark desks with a screen showing a
+ * note are TVs (Fernseher), as the user read them - two tables never stand
+ * side by side on the page. No step names either. Nobody can stand on
+ * them, nor on the robotic arms. The grey
+ * squares with a cross in the logistics (R1 C1, R2 C2, R3 C2, R3 C3) are
+ * read as a floor pattern one can stand on; the solution stays the only
+ * one. Every car covers two fields and can be sat in.
  */
 /* eslint-disable @typescript-eslint/no-magic-numbers -- the case is data: rows, columns and counts straight off the printed page. */
 import {
@@ -163,25 +167,24 @@ export const THE_CAR_FACTORY: Level = {
     "DDDUUUPPP",
   ],
   thingMap: [
-    "xk.m.ccww",
-    ".xk...ccm",
-    "sxxhh.k..",
-    "..r...m.m",
+    ".t.f.ccww",
+    "..t...ccf",
+    "s..hh.t..",
+    "..r...f.f",
     "ww.ww.ww.",
-    "..rm.r.ww",
-    "..s.mkr..",
+    "..rf.r.ww",
+    "..s.ftr..",
     "cc.cc.cc.",
-    ".ccmk.kms",
+    ".ccft.tfs",
   ],
   things: {
     c: "blueCar",
+    f: "tv",
     h: "chair",
-    k: "toolCabinet",
-    m: "computer",
     r: "robotArm",
     s: "shelf",
+    t: "table",
     w: "whiteCar",
-    x: "box",
   },
   extraThings: {
     blueCar: {
@@ -197,12 +200,6 @@ export const THE_CAR_FACTORY: Level = {
       kinds: ["car"],
     },
     robotArm: { name: "Roboterarm", emoji: "\u{1F9BE}", standable: false },
-    computer: { name: "Computer", emoji: "\u{1F4BB}", standable: false },
-    toolCabinet: {
-      name: "Werkzeugschrank",
-      emoji: "\u{1F9F0}",
-      standable: false,
-    },
   },
   pieces: [
     { at: { row: 0, col: 5 }, rows: 1, cols: 2 },

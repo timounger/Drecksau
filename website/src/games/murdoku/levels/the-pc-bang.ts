@@ -22,7 +22,12 @@
  * necklace.
  *
  * The map is nine by nine. The chairs and the two rugs can be stood on; the
- * tables, the shelves, the computers, the bins and the plants cannot.
+ * tables, the shelves, the bins and the plants cannot. The gaming desks
+ * with their screens are tables, as the book's furniture goes: one block
+ * over R4-R5 C3-C6, one over R9 C4-C6 and one along the wall of the
+ * tournament room, R4-R7 C9 (no shelf - step 2 has shelves only in the
+ * snacks and the servers). The small purple square in R7 C3 is drawn like
+ * the tables in R9 C1 and R3-R4 C2, so it is a table too.
  */
 import { all, beside, counting, inArea, on, victim } from "../engine/clues";
 import type { Context, Level } from "../engine/types";
@@ -145,17 +150,16 @@ export const THE_PC_BANG: Level = {
     "....hhass",
     "......rr.",
     "pahhh...b",
-    "hacccc.hc",
-    "..cccc.hc",
-    "h.hhhh.hc",
-    "...rrr.hc",
+    "haaaaa.ha",
+    "..aaaa.ha",
+    "h.hhhh.ha",
+    "..arrr.ha",
     "p..hhh.s.",
-    "ahbcccs.s",
+    "ahbaaas.s",
   ],
   things: {
     a: "table",
     b: "bin",
-    c: "computer",
     h: "chair",
     p: "plant",
     r: "rug",
@@ -163,12 +167,14 @@ export const THE_PC_BANG: Level = {
   },
   extraThings: {
     bin: { name: "Mülleimer", emoji: "\u{1F5D1}\u{FE0F}", standable: false },
-    computer: { name: "Computer", emoji: "\u{1F4BB}", standable: false },
   },
   pieces: [
     { at: { row: 2, col: 1 }, rows: 2, cols: 1 },
     { at: { row: 1, col: 6 }, rows: 1, cols: 2 },
     { at: { row: 6, col: 3 }, rows: 1, cols: 3 },
+    { at: { row: 3, col: 2 }, rows: 2, cols: 4 },
+    { at: { row: 3, col: 8 }, rows: 4, cols: 1 },
+    { at: { row: 8, col: 3 }, rows: 1, cols: 3 },
   ],
   suspects: [
     {

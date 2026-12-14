@@ -33,9 +33,9 @@
  *   His clue is guessed to fit that: he was exactly one column east of Chloe.
  *
  * Invented: all names but David's (placeholders with the right initials),
- * the story, the German names of the areas, and the kind of the grey boxes
- * with legs (taken as tables) and of the blue tub in the washroom (taken as a
- * bathtub that cannot be stood on). Nothing in the steps depends on them.
+ * the story, the German names of the areas, and that the grey boxes with
+ * legs are tables and the bathtub over R4 C7-C8 in the washroom cannot be
+ * stood on. Nothing in the steps depends on them.
  */
 import {
   about,

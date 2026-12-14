@@ -14,8 +14,10 @@
  * Read from the book:
  * - The map, nine by nine, from the solved map on the solution sheet: the
  *   areas, the screens (taken as TVs, step 3: "two squares beside a TV"),
- *   the chairs, the oil puddles, the tanks, the crates and the derrick over
- *   four fields. The sea and the oil puddles can be stood on.
+ *   the chairs, the oil puddles, the tanks, the crates, the derrick over
+ *   four fields, the grey table and the white bed over two fields in the
+ *   living quarters - Ghita stands on its right half. The sea, the bed and
+ *   the oil puddles can be stood on.
  * - The solution, the culprit (Charif) and the numbered solution steps.
  *
  * Reconstructed from the solution steps (the wording is invented, the
@@ -36,9 +38,7 @@
  *
  * Invented: every name but Charif (the murderer's name on the sheet), with
  * the right initial and a pronoun the steps do not contradict, and the faces;
- * the German title, area names and story; what some things are: the white
- * piece in the living quarters is taken as a bed and the grey one beside it as
- * a locker - nobody can stand on either.
+ * the German title, area names and story.
  */
 import {
   about,
@@ -156,7 +156,7 @@ export const THE_OIL_RIG: Level = {
   thingMap: [
     ".tt..dd..",
     "t.c.odd.o",
-    "sb.....x.",
+    "tbb....x.",
     ".c..x....",
     "t........",
     "..k.....x",
@@ -165,22 +165,22 @@ export const THE_OIL_RIG: Level = {
     "........x",
   ],
   things: {
-    b: "bunk",
+    b: "bed",
     c: "chair",
     d: "derrick",
     k: "tank",
     o: "oilSlick",
-    s: "locker",
     t: "tv",
     x: "crate",
   },
   extraThings: {
     derrick: { name: "Bohrturm", emoji: "\u{1F5FC}", standable: false },
     tank: { name: "Tank", emoji: "\u{1F6E2}\u{FE0F}", standable: false },
-    locker: { name: "Spind", emoji: "\u{1F5C4}\u{FE0F}", standable: false },
-    bunk: { name: "Koje", emoji: "\u{1F6CF}\u{FE0F}", standable: false },
   },
-  pieces: [{ at: { row: 0, col: 5 }, rows: 2, cols: 2 }],
+  pieces: [
+    { at: { row: 0, col: 5 }, rows: 2, cols: 2 },
+    { at: { row: 2, col: 1 }, rows: 1, cols: 2 },
+  ],
   suspects: [
     {
       id: "A",

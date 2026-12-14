@@ -24,7 +24,7 @@
  *
  * Read from the solution sheets:
  * - the map: areas, trees, boats, cars, the bus, bicycles, phone booths,
- *   lampposts, bins, chairs, tables, shelves, the easel, Big Ben and the
+ *   street lamps, bins, chairs, tables, shelves, the easel, Big Ben and the
  *   Eiffel Tower; the solution and the culprit ("Denise is the murderer!");
  *   the sixteen steps are the hints, in order.
  *
@@ -34,7 +34,7 @@
  *   city (step 10). Denise: in a corner of the Champ-de-Mars (North)
  *   (step 12). Émile: not on grass (step 16). Fiona: in a phone booth
  *   (step 1). Gérard: wears glasses, not beside the border of his area
- *   (step 13). Harry: beside a lamppost (step 8). Ivy: beside a tree in
+ *   (step 13). Harry: beside a street lamp (step 8). Ivy: beside a tree in
  *   London (step 6). Jules: on a chair in Paris, no glasses (step 5). Kate:
  *   south-east of Ulysses (step 8). Léa: beside a shelf (step 4). Mathilde:
  *   beside a tree (step 15). Noël: in the stadium with a person wearing
@@ -49,14 +49,19 @@
  * - Under the pawns: Ivy (R2 C1) and Quentin (R3 C3) sit on the two chairs
  *   of St Thomas' Garden (step 2 speaks of "the chairs in St. Thomas'
  *   Garden"; a chair peeps out beside Quentin), Alice in R1 C12 of London
- *   stands on the chequered carpet of the House of Commons, Léa (Paris R11
+ *   stands on the carpet of the House of Commons, Léa (Paris R11
  *   C1) on a chair (step 14: "J and L are in chairs"), Jules (Paris R9 C6)
  *   on a chair, Ulysses (London R9 C6) in a phone booth.
- * - What the things are, where the drawing alone does not say: the
- *   chequered squares of the House of Commons are its carpet (Alice stands
- *   there), the pale frame beside them a table; the pale runner of
- *   Portcullis House and the pink runner of the stadium are carpets (step 3:
- *   Sophie and Noël stand on carpets there). The dark grey squares on legs
+ * - What the things are, where the drawing alone does not say: the pale
+ *   frame of the House of Commons (R2 C10 to C12 and down C12) is its
+ *   carpet, the chequered squares around it are plain floor. Steps 3 and 9
+ *   put Alice "on a carpet" there in R1 C12, under her pawn, so the carpet
+ *   is taken to run up C12 into R1 - the pawn hides that field. The pale
+ *   runner of Portcullis House and the short pale runner of the stadium (R3
+ *   and R4 C4, under Noël) are carpets (step 3: Sophie and Noël stand on
+ *   carpets there); the pink strip beside the pitch is plain floor. The
+ *   path of the Champ-de-Mars (South) is a closed loop, its bottom along
+ *   R12 C7 to C10. The dark grey squares on legs
  *   are tables (step 2 names every chair Peter could take, and they are not
  *   among them), the grey domes are bins. Big Ben and the Eiffel Tower
  *   cannot be stood on; under the arch of the tower and south of it lies the
@@ -557,9 +562,9 @@ export const CHUNNEL_VISION: Level = {
     "............KKKAMMMMMMRR",
   ],
   groundMap: [
+    "gggggwwffffc............",
     "gggggwwffccc............",
-    "gggggwwfffff............",
-    "gggwwwwffccf............",
+    "gggwwwwffffc............",
     "ssssssssssss............",
     "ssssssssssss............",
     "sswwwwssssss............",
@@ -569,18 +574,18 @@ export const CHUNNEL_VISION: Level = {
     "ssswwssfcccc............",
     "ssswwssfffff............",
     "ssswwssfffff............",
-    "............gggcggssssgg",
-    "............gggcppsssspp",
+    "............gggfggssssgg",
+    "............gggfppsssspp",
     "............gggcggssssgg",
     "............gggcgggssggg",
-    "............gggcgggppggg",
+    "............gggfgggppggg",
     "............ssssssssssss",
     "............fffssgppppgg",
     "............fffsggpggpgg",
     "............fffsggpggpgg",
     "............fffsggpggpgs",
     "............fffsggpggpss",
-    "............fffsggpggpss",
+    "............fffsggppppss",
   ],
   grounds: {
     ".": "floor",
@@ -607,7 +612,7 @@ export const CHUNNEL_VISION: Level = {
     f: "shelf",
     h: "shrub",
     k: "bicycle",
-    l: "lamppost",
+    l: "streetLamp",
     n: "bin",
     u: "busBack",
     v: "carBack",
@@ -643,7 +648,7 @@ export const CHUNNEL_VISION: Level = {
       emoji: "\u{260E}\u{FE0F}",
       standable: true,
     },
-    lamppost: { name: "Laterne", emoji: "\u{1F3EE}", standable: false },
+    streetLamp: { name: "Laterne", emoji: "\u{1F3EE}", standable: false },
     bin: { name: "Mülleimer", emoji: "\u{1F5D1}\u{FE0F}", standable: false },
     bigBen: { name: "Big Ben", emoji: "\u{1F570}\u{FE0F}", standable: false },
     eiffelTower: {
@@ -666,12 +671,6 @@ export const CHUNNEL_VISION: Level = {
   ],
   shapes: [
     [
-      { row: 1, col: 9 },
-      { row: 1, col: 10 },
-      { row: 1, col: 11 },
-      { row: 2, col: 11 },
-    ],
-    [
       { row: 12, col: 18 },
       { row: 12, col: 19 },
       { row: 12, col: 20 },
@@ -686,13 +685,11 @@ export const CHUNNEL_VISION: Level = {
   ],
   carpets: [
     [
-      { row: 0, col: 9 },
-      { row: 0, col: 10 },
       { row: 0, col: 11 },
-    ],
-    [
-      { row: 2, col: 9 },
-      { row: 2, col: 10 },
+      { row: 1, col: 9 },
+      { row: 1, col: 10 },
+      { row: 1, col: 11 },
+      { row: 2, col: 11 },
     ],
     [
       { row: 6, col: 9 },
@@ -707,17 +704,14 @@ export const CHUNNEL_VISION: Level = {
       { row: 9, col: 11 },
     ],
     [
-      { row: 12, col: 15 },
-      { row: 13, col: 15 },
       { row: 14, col: 15 },
       { row: 15, col: 15 },
-      { row: 16, col: 15 },
     ],
   ],
   thingMap: [
     "T.T.n.BXX.f.............",
-    "c.....BXXaaa............",
-    "T.c....XX..a............",
+    "c.....BXX...............",
+    "T.c....XX...............",
     "k.ZF....ZF..............",
     "....k...kuuU............",
     ".P...B..P.n.............",
@@ -820,7 +814,7 @@ export const CHUNNEL_VISION: Level = {
       id: "H",
       name: "Harry",
       pronoun: "er",
-      clue: { text: "Er war neben einer Laterne.", ...beside("lamppost") },
+      clue: { text: "Er war neben einer Laterne.", ...beside("streetLamp") },
       colour: "#1e3a8a",
       face: "\u{1F9D4}",
     },

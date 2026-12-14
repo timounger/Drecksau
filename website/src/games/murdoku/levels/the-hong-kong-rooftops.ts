@@ -30,9 +30,12 @@
  * could swap places.
  *
  * Invented: every name but Hok Yin (Cantonese names with the right initial
- * and the pronouns of the steps where they give one), the story, and what the
- * teal boxes are (air conditioners, which cannot be stood on). The light blue
- * mats are the carpets of the steps; the van in R4 counts as a car.
+ * and the pronouns of the steps where they give one), and the story. The
+ * teal blocks on legs (R1 C2, R3 C1, R2 C7) are tables, the brown boxes on
+ * Rooftops C and D shelves, as the book's furniture goes - neither can be
+ * stood on. The light blue mats are the carpets of the steps; the silver
+ * vehicle in R4 C6-C7 is a car over two fields, like the two in the
+ * parking lot.
  */
 import {
   about,
@@ -141,7 +144,7 @@ export const THE_HONG_KONG_ROOFTOPS: Level = {
     ".k..pp...",
     "rr..rrk..",
     "kr....pp.",
-    "..t..vv..",
+    "..t..cc..",
     "x.cc..wxx",
     "x.cc.....",
     "..w...rr.",
@@ -150,30 +153,18 @@ export const THE_HONG_KONG_ROOFTOPS: Level = {
   ],
   things: {
     c: "car",
-    k: "airCon",
+    k: "table",
     p: "plant",
     r: "rug",
     t: "trashCan",
-    v: "van",
     w: "waterTank",
-    x: "box",
+    x: "shelf",
   },
   extraThings: {
-    airCon: {
-      name: "Klimaanlage",
-      emoji: "\u{2744}\u{FE0F}",
-      standable: false,
-    },
     trashCan: {
       name: "Mülltonne",
       emoji: "\u{1F5D1}\u{FE0F}",
       standable: false,
-    },
-    van: {
-      name: "Lieferwagen",
-      emoji: "\u{1F690}",
-      standable: true,
-      kinds: ["car"],
     },
     waterTank: {
       name: "Wassertank",
@@ -300,7 +291,7 @@ export const THE_HONG_KONG_ROOFTOPS: Level = {
       place: { E: { row: 1, col: 5 }, F: { row: 0, col: 0 } },
     },
     {
-      text: "Das isoliert jemanden auf R6 C8 (dem letzten Feld in C8). Das Feld ist nicht neben einem Wassertank, also kann es nur Chi Ying sein. Außerdem isoliert es jemanden auf R3 C4 (dem letzten Feld in R3) - das ist Gwok Leung, der ja in C4 ist. Das isoliert jemanden auf R4 C7 (dem letzten Feld in R4), und das muss Bo Wai sein, die einzige Person in einem Auto. Sperre das andere Feld des Lieferwagens.",
+      text: "Das isoliert jemanden auf R6 C8 (dem letzten Feld in C8). Das Feld ist nicht neben einem Wassertank, also kann es nur Chi Ying sein. Außerdem isoliert es jemanden auf R3 C4 (dem letzten Feld in R3) - das ist Gwok Leung, der ja in C4 ist. Das isoliert jemanden auf R4 C7 (dem letzten Feld in R4), und das muss Bo Wai sein, die einzige Person in einem Auto. Sperre das andere Feld des Autos.",
       place: {
         C: { row: 5, col: 7 },
         G: { row: 2, col: 3 },

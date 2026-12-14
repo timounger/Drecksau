@@ -13,8 +13,10 @@
  * the only one. Viktor is the victim; whoever was alone with him killed him.
  *
  * Read off the sheet: the nine by nine map (the seven areas, the cherry
- * trees, the path stones, the tables, the cabinets, the futon, the rock in
- * the pond), the solved grid and the murderer, Ginko.
+ * trees, the path stones, the tables in R2 C7, R7 C3 and R9 C7, the shelves
+ * in R1 C6 and R1 C9, the futon in R2 C6 - a bed -, the white rug over R7-R8
+ * C1-C2 in the temple, the rock in the pond), the solved grid and the
+ * murderer, Ginko.
  *
  * Reconstructed from the solution steps (wording ours):
  * - Bunta was in column 9 - step 1 ("B is in C9").
@@ -38,8 +40,13 @@
  * entered (step 2 has to rule it out for Akira); only the rock in it cannot.
  * The plank field west of the pond in R4 C5, where Chiyo stands, belongs to
  * the pond, not to the engawa - step 4 has whoever is in R3 alone on the
- * engawa. The only rug is the one under Ginko in R1 C7 (step 3 leaves just
- * one carpet square); the pink floor of the house is no rug.
+ * engawa. Besides the temple rug there is a rug under Ginko in R1 C7 (step
+ * 3 puts her on the last carpet square once the temple rows are taken); the
+ * pink floor of the house is no rug.
+ *
+ * The futon in R2 C6 is drawn on one field; the grey field beside it, R2
+ * C7, looks exactly like the pondside table in R9 C7, and step 1 names "the
+ * table in the House" - so it stays a table.
  *
  * Invented: the names Akira, Bunta, Chiyo, Daiki, Emi, Fumio, Hiroshi and
  * Viktor (placeholders with the right initial; Emi's and Fumio's pronouns
@@ -211,22 +218,19 @@ export const SAKURA_GARDEN: Level = {
     ".........",
     "t....o...",
     "..t......",
-    "..d......",
-    ".........",
+    "rrd......",
+    "rr.......",
     "......dt.",
   ],
   things: {
-    b: "futon",
+    b: "bed",
     d: "table",
     o: "boulder",
     r: "rug",
-    s: "cabinet",
+    s: "shelf",
     t: "tree",
   },
-  extraThings: {
-    futon: { name: "Futon", emoji: "\u{1F6CF}\u{FE0F}", standable: true },
-    cabinet: { name: "Schrank", emoji: "\u{1F5C4}\u{FE0F}", standable: false },
-  },
+  pieces: [{ at: { row: 6, col: 0 }, rows: 2, cols: 2 }],
   suspects: [
     {
       id: "A",

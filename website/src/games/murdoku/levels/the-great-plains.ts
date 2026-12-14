@@ -279,7 +279,7 @@ export const THE_GREAT_PLAINS: Level = {
       pronoun: "er",
       traits: ["man"],
       clue: {
-        text: "Er war nicht bei dem Gesetzlosen. Er war nordwestlich von Georgia.",
+        text: "Er war nicht der Gesetzlose und nicht bei ihm. Er war nordwestlich von Georgia.",
         ...all(
           about(["G"], (c) => {
             const georgia = c.cellOf("G");

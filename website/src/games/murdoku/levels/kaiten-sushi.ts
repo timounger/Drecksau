@@ -10,20 +10,26 @@
  * one.
  *
  * Read from the book: the map (ten by ten, the eight areas, the conveyor
- * belt round the chefs' island, the tables, the bar counter, the kitchen
- * counter, chairs, plants, sinks and carpets), where the three kinds of
- * sushi lie (maki on the blue plates, nigiri on the pink ones, shrimp rolls
+ * belt round the chefs' island - drawn as one piece, the plates on top -,
+ * the tables - the bar counter over three fields, the counters on the
+ * chefs' island and the two grey blocks in the washroom are tables too, the
+ * book's standard object for a block seen from above -, chairs, plants and
+ * carpets, the washroom's over four fields with one of the tables on it;
+ * Dana stands on a chair, its edge shows below her pawn), where the three
+ * kinds of sushi lie (maki on the blue plates, nigiri on the pink ones, shrimp rolls
  * on the green ones - told apart by the steps: R4 C1 and R3 C9 are "beside
  * maki", R5 C4 and R9 C3 beside shrimp rolls, R7 C7 beside nigiri), the
  * solution, the murderer's name (Chiyoko) and the steps of the solution,
  * translated as the hints. The two fields under Fumiko (R8 C8) and Isamu
  * (R10 C6) are hidden: by step 6 Fumiko sits on "the last chair", Isamu
- * stands where no plate is beside him.
+ * stands where no plate is beside him (drawn as floor).
  *
  * Reconstructed from the solution steps: the general clue that only the
  * chefs (Akira and Bunta) were on the chefs' island (step 1); Gorō in C10
- * and Fumiko the only one on a chair (step 1); Akira beside the same kind of
- * sushi as Dana, Bunta beside the same kind as Hana, Chiyoko beside a kind
+ * and Fumiko on a chair (steps 1 and 6) - the page shows Dana on a chair
+ * too, so Fumiko's clue is reconstructed as "the only one on a chair without
+ * a plate beside it", which keeps Gorō off the chairs in R6 C10 and R8
+ * C10; Akira beside the same kind of sushi as Dana, Bunta beside the same kind as Hana, Chiyoko beside a kind
  * nobody else was beside (step 1, "whichever pair is beside maki (A/D or
  * B/H) ... C must be beside the remaining type"); Dana beside a plate and at
  * a table with a man (steps 2 and 4); Eiji on a carpet (step 3); Hana alone
@@ -169,14 +175,18 @@ function atTableWithAMan(c: Context): boolean {
     });
 }
 
-/** Whether nobody but the suspect sat on a chair. */
+/** Whether nobody but the suspect sat on a chair without a plate beside it. */
 function onlyOneOnAChair(c: Context): boolean {
   return c
     .people()
     .filter((id) => id !== c.self)
     .every((id) => {
       const there = c.cellOf(id);
-      return there === undefined || !c.is(there, "chair");
+      return (
+        there === undefined ||
+        !c.is(there, "chair") ||
+        sushiBeside(c, there).length > 0
+      );
     });
 }
 
@@ -275,7 +285,7 @@ export const KAITEN_SUSHI: Level = {
     "..........",
     "..........",
     "..........",
-    "cc......c.",
+    "cc......cc",
     "cc......cc",
   ],
   grounds: { ".": "floor", c: "carpet" },
@@ -284,41 +294,27 @@ export const KAITEN_SUSHI: Level = {
     "....cttsc.",
     "..bbmnsb.p",
     ".cb....bmc",
-    "mts.k..bsc",
-    "ttbk.bnbrc",
-    ".cbkmb....",
+    "mts.t..bsc",
+    "ttbt.bnbtc",
+    ".cbtmb....",
     ".pbbbb.c.c",
-    "...snc.w.w",
+    "..csnc.t.t",
     "..ctt.....",
   ],
   things: {
-    b: "belt",
+    b: "sushiBelt",
     c: "chair",
-    k: "counter",
     m: "maki",
     n: "nigiri",
     p: "plant",
-    r: "bar",
     s: "shrimpRoll",
     t: "table",
-    w: "sink",
   },
   extraThings: {
-    belt: {
+    sushiBelt: {
       name: "Förderband",
       emoji: "\u{27B0}",
       standable: false,
-    },
-    counter: {
-      name: "Arbeitsplatte",
-      emoji: "\u{1F52A}",
-      standable: false,
-    },
-    bar: {
-      name: "Theke",
-      emoji: "\u{1F376}",
-      standable: false,
-      kinds: ["furniture"],
     },
     maki: {
       name: "Maki",
@@ -338,15 +334,11 @@ export const KAITEN_SUSHI: Level = {
       standable: false,
       kinds: ["sushi"],
     },
-    sink: {
-      name: "Waschbecken",
-      emoji: "\u{1F6B0}",
-      standable: false,
-    },
   },
   pieces: [
+    { at: { row: 2, col: 2 }, rows: 6, cols: 6, thing: "sushiBelt" },
     { at: { row: 0, col: 5 }, rows: 2, cols: 3, thing: "table" },
-    { at: { row: 3, col: 8 }, rows: 3, cols: 1, thing: "bar" },
+    { at: { row: 3, col: 8 }, rows: 3, cols: 1, thing: "table" },
     { at: { row: 4, col: 0 }, rows: 2, cols: 2, thing: "table" },
     { at: { row: 8, col: 3 }, rows: 2, cols: 2, thing: "table" },
   ],
@@ -371,6 +363,7 @@ export const KAITEN_SUSHI: Level = {
     ],
     [
       { row: 8, col: 8 },
+      { row: 8, col: 9 },
       { row: 9, col: 8 },
       { row: 9, col: 9 },
     ],
@@ -435,8 +428,8 @@ export const KAITEN_SUSHI: Level = {
       name: "Fumiko",
       pronoun: "sie",
       clue: {
-        text: "Sie war die einzige Person, die auf einem Stuhl saß.",
-        ...all(on("chair"), counting(onlyOneOnAChair)),
+        text: "Sie war die einzige Person auf einem Stuhl ohne Teller daneben.",
+        ...all(on("chair"), not(own(besidePlate)), counting(onlyOneOnAChair)),
       },
       colour: "#7f1d1d",
       face: "\u{1F475}\u{1F3FB}",
@@ -493,10 +486,10 @@ export const KAITEN_SUSHI: Level = {
   ],
   hints: [
     {
-      text: "Gorō ist in C10, sitzt laut Fumiko aber nicht auf einem Stuhl - alle Stühle in C10 sind gesperrt. Damit bleibt in R6 nur R6 C5, und dort steht laut der allgemeinen Regel ein Koch, Akira oder Bunta. Das Feld ist neben Maki, also ist auch Dana oder Hana neben Maki. Alle anderen freien Felder der Kocheninsel sind neben anderen Sorten: Das Paar neben Maki (Akira/Dana oder Bunta/Hana) - die anderen beiden sind entweder beide neben Nigiri oder beide neben Garnelenrollen, und Chiyoko ist neben der übrigen Sorte. Neben jeder Sorte steht also mindestens ein Gast.",
+      text: "Gorō ist in C10. Laut Fumiko sitzt außer ihr niemand auf einem Stuhl ohne Teller daneben - die Stühle in R6 C10 und R8 C10 sind für Gorō gesperrt. Damit bleibt in R6 nur R6 C5, und dort steht laut der allgemeinen Regel ein Koch, Akira oder Bunta. Das Feld ist neben Maki, also ist auch Dana oder Hana neben Maki. Alle anderen freien Felder der Kocheninsel sind neben anderen Sorten: Das Paar neben Maki (Akira/Dana oder Bunta/Hana) - die anderen beiden sind entweder beide neben Nigiri oder beide neben Garnelenrollen, und Chiyoko ist neben der übrigen Sorte. Neben jeder Sorte steht also mindestens ein Gast.",
     },
     {
-      text: "C5 hat ein Koch, die Stühle in C10 sind gesperrt - Dana und ein Mann passen nicht zusammen an Tisch 1 oder an die Bar. Sie sitzen an Tisch 2 oder Tisch 3: dort belegen sie entweder C1 und C2 oder R9 und R10. Die Schnittfelder dieser Zeilen und Spalten sind gesperrt: die vier Teppichfelder unten links.",
+      text: "C5 hat ein Koch, C10 hat Gorō - Dana und ein Mann passen nicht zusammen an Tisch 1 oder an die Bar. Sie sitzen an Tisch 2 oder Tisch 3: dort belegen sie entweder C1 und C2 oder R9 und R10. Die Schnittfelder dieser Zeilen und Spalten sind gesperrt: die vier Teppichfelder unten links.",
     },
     {
       text: "Ohne den Teppich unten links muss Eiji auf einem Teppich in R2 oder C9 stehen (nicht in C10, dort ist Gorō). Das Schnittfeld R2 C9 ist gesperrt. Damit bleibt nur ein Feld, auf dem ein Gast neben einer Garnelenrolle sein kann: R9 C3 - und laut Schritt 1 muss dort ein Gast stehen. Ein weiterer Gast steht auf dem letzten freien Feld neben Nigiri: R7 C7.",
@@ -514,7 +507,7 @@ export const KAITEN_SUSHI: Level = {
       place: { C: { row: 6, col: 6 }, H: { row: 3, col: 0 } },
     },
     {
-      text: "Das isoliert Fumiko auf dem letzten Stuhl und Eiji auf dem letzten Teppichfeld, dann Gorō auf dem letzten Feld in C10, dann Isamu als den Mann in R10 C6 (das letzte Feld, das nicht neben einem Teller ist), und schließlich Wakana: allein an der Bar mit Chiyoko. Chiyoko ist die Mörderin!",
+      text: "Das isoliert Fumiko auf dem letzten Stuhl ohne Teller daneben und Eiji auf dem letzten Teppichfeld, dann Gorō auf dem letzten Feld in C10, dann Isamu als den Mann in R10 C6 (das letzte Feld, das nicht neben einem Teller ist), und schließlich Wakana: allein an der Bar mit Chiyoko. Chiyoko ist die Mörderin!",
       place: {
         F: { row: 7, col: 7 },
         E: { row: 1, col: 1 },

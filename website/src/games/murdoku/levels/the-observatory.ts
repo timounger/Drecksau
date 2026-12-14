@@ -12,8 +12,10 @@
  * with her killed her.
  *
  * The map is ten by ten. Each telescope stands on a block of two by two
- * fields and cannot be stood on, nor can the shelves, the boxes, the tables,
- * the plant and the screens - the empty grid on the page greys them out. The
+ * fields and cannot be stood on, nor can the shelves, the tables, the plant
+ * and the screens (the TVs of Isidor's clue) - the empty grid on the page
+ * greys them out. The two brown blocks in R2 C1 and R9 C2 look like
+ * cardboard boxes; as no clue or step names them, they are plain tables. The
  * two cars (each over two fields) and the chairs can be sat in. The dirt on
  * the floor of the quarters is only a picture.
  */
@@ -125,14 +127,14 @@ export const THE_OBSERVATORY: Level = {
   ],
   thingMap: [
     "s..aa.tt..",
-    "x..tt.tttt",
+    "b..tt.tttt",
     "...tt...tt",
     "tt....tt..",
     "tttt..tttt",
     "..tt....tt",
     ".....f....",
     "....pbcff.",
-    ".x..bs.cc.",
+    ".b..bs.cc.",
     "aa...c...f",
   ],
   things: {
@@ -143,7 +145,6 @@ export const THE_OBSERVATORY: Level = {
     p: "plant",
     s: "shelf",
     t: "telescope",
-    x: "box",
   },
   extraThings: {
     telescope: {

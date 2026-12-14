@@ -15,10 +15,14 @@
  * Read from the book: the map (twelve by twelve) and everything on it, the
  * title and the subtitle, the names and clues of Alexa, Bella, Cornelius,
  * Evan, Falcon, Gilbert, Isla, Johnny and Kris, the rule about the cameras,
- * the solution and the steps. Cacti, barrels, trees, flowers, cameras,
- * monitors, the console, the tables, the shelves and the boxes cannot be
- * stood on; chairs, beds (the one in the star trailer and the one on the
- * horror set, two fields each) and mud puddles can.
+ * the solution and the steps. Only the book's standard objects are on the
+ * map: the three pink pieces on the fantasy set are trees, the long sci-fi
+ * desk is one table over four fields, the dark blocks in the star trailer and
+ * the editing room and the two pieces beside the horror bed are tables, the
+ * screens (sci-fi set, editing room, horror set) are TVs. Cacti, barrels,
+ * trees, flowers, cameras, TVs, tables and shelves cannot be stood on;
+ * chairs, beds (the one in the star trailer and the one on the horror set,
+ * two fields each) and mud puddles can.
  *
  * The photo cuts off the third column of cards below Cornelius: the cards of
  * D, H (Hanako - her name is on Gilbert's card) and the victim are hidden.
@@ -175,18 +179,18 @@ export const THE_FILM_STUDIO: Level = {
     "TTTTTEEEHHHH",
   ],
   thingMap: [
-    "..k..k...t..",
+    "..k..k...r..",
     "bk..c.k..m..",
-    "kmb.m.b.t.ct",
+    "kmb.m.b.r.cr",
     "m....k......",
     ".fc.....oo..",
     ".hhf...ohho.",
-    "f......xxxx.",
+    "f......tttt.",
     "hh.tt.c.....",
-    "tt.hh....sds",
+    "tt.hh....tdt",
     ".s......c.d.",
     "dd.h.o...o..",
-    "..qf.qhos..s",
+    "..tf.thos..s",
   ],
   things: {
     b: "barrel",
@@ -196,23 +200,10 @@ export const THE_FILM_STUDIO: Level = {
     h: "chair",
     k: "cactus",
     m: "mud",
-    o: "monitor",
-    q: "box",
+    o: "tv",
+    r: "tree",
     s: "shelf",
     t: "table",
-    x: "console",
-  },
-  extraThings: {
-    monitor: {
-      name: "Bildschirm",
-      emoji: "\u{1F5A5}\u{FE0F}",
-      standable: false,
-    },
-    console: {
-      name: "Steuerpult",
-      emoji: "\u{1F39B}\u{FE0F}",
-      standable: false,
-    },
   },
   pieces: [
     { at: { row: 6, col: 7 }, rows: 1, cols: 4 },

@@ -40,11 +40,12 @@
  *
  * Invented: the names Chenguang, Guiying and Wenling (with the pronouns the
  * steps give: "the only man" left is Dingxiang, so Guiying and Wenling are
- * women; Chenguang's is free), the story, and what some things are: the
- * washstand in the washroom cannot be stood on and the counter beside it is
- * its table, the cart in the tea pavilion is a tea trolley, not a table (the
- * solution stays the only one if it were a table), and the board in its
- * corner is a table. The gate posts at the top edge are only decoration.
+ * women; Chenguang's is free) and the story. The things are the book's
+ * standard ones: the cabinet in the washroom (R2 C1) is a shelf - step 2
+ * leaves Bing only R1 C2 and R2 C3, so it is no table - and the block beside
+ * it is its table; the cart in the tea pavilion is a table, the box in its
+ * top right corner (R1 C9) a shelf. The gate posts at the top edge are
+ * only decoration.
  * The lookahead ({@link lookahead}) only speeds up the solver.
  */
 import {
@@ -311,7 +312,7 @@ export const THE_MAHJONG_TOURNAMENT: Level = {
     "AAAAAAOOO",
   ],
   thingMap: [
-    "......k.t",
+    "......t.s",
     "sth.h....",
     ".p.hth.h.",
     "..h.h.h..",
@@ -323,22 +324,9 @@ export const THE_MAHJONG_TOURNAMENT: Level = {
   ],
   things: {
     h: "chair",
-    k: "teaTrolley",
     p: "plant",
-    s: "washstand",
+    s: "shelf",
     t: "table",
-  },
-  extraThings: {
-    teaTrolley: {
-      name: "Teewagen",
-      emoji: "\u{1FAD6}",
-      standable: false,
-    },
-    washstand: {
-      name: "Waschtisch",
-      emoji: "\u{1F6B0}",
-      standable: false,
-    },
   },
   suspects: [
     {

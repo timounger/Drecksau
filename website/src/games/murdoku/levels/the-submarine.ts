@@ -23,8 +23,11 @@
  * section.
  *
  * Read off the sheet: the map (shape of both sections, the six areas, the
- * torpedoes, beds, chairs, tables, screens, counters, the console and the
- * grey lumps), the solved grid and the murderer, Drew.
+ * torpedoes (each one piece over two fields, the warhead to the north),
+ * beds, chairs, tables, screens, the grey lumps, the patterned cabinet in
+ * the control room, taken as a shelf, and the galley counters, taken as
+ * tables: the L round the corner and the one over two fields), the solved
+ * grid and the murderer, Drew.
  *
  * Reconstructed from the solution steps (wording ours):
  * - Gina: the two bottom rows of her section were empty - step 1 ("If G were
@@ -51,8 +54,7 @@
  * The square under Gina in the stern's R1 C2 is a chair ("someone sitting in
  * R1 C2"); every other field under a pawn is plain floor or, under Drew, the
  * bed. The grey lumps in the engine room are called rocks after the picture;
- * like the torpedoes, tables, screens, counters and the console they cannot
- * be stood on.
+ * like the torpedoes, tables, screens and the shelf they cannot be stood on.
  */
 import { all, beside, inArea, not, on, victim } from "../engine/clues";
 import type { Cell, Context, Level } from "../engine/types";
@@ -196,7 +198,7 @@ export const THE_SUBMARINE: Level = {
     ".h.b......",
     "bd.b......",
     "b.h.t.....",
-    "......hxkk",
+    "......hskk",
     "......hh.k",
     ".....t.dh.",
     ".......hkk",
@@ -208,20 +210,14 @@ export const THE_SUBMARINE: Level = {
     b: "bed",
     d: "table",
     h: "chair",
-    k: "counter",
+    k: "table",
     o: "torpedo",
     r: "boulder",
+    s: "shelf",
     t: "tv",
-    x: "console",
   },
   extraThings: {
     torpedo: { name: "Torpedo", emoji: "\u{1F680}", standable: false },
-    counter: { name: "Theke", emoji: "\u{1F9CA}", standable: false },
-    console: {
-      name: "Schaltpult",
-      emoji: "\u{1F39B}\u{FE0F}",
-      standable: false,
-    },
   },
   pieces: [
     { at: { row: 2, col: 0 }, rows: 2, cols: 1 },

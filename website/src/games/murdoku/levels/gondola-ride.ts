@@ -31,7 +31,9 @@
  * story. The gondolas lie over three fields each and can be stood on, as can
  * the canals' water around them, the chairs and the carpets (a ground; the
  * restaurant's carpet is read as an L over R8 C11, R8 C12 and R9 C11, with
- * the chair at R10 C11 below it, as the steps require); the shelves,
+ * the chair at R10 C11 below it, as the steps require; the Piazza's carpet
+ * runs along R4 C2-C4 and turns up round the corner to R3 C2, under
+ * Antonella); the shelves,
  * the tables, the flowers and the statue under the flower pot at R2-R3 C3
  * cannot.
  */
@@ -362,7 +364,7 @@ export const GONDOLA_RIDE: Level = {
   groundMap: [
     "sssssssssfff",
     "sssssssscfff",
-    "ssssssssccff",
+    "sscsssssccff",
     "scccswsswwww",
     "sswwwwsswwww",
     "sswwwwsswwww",
@@ -414,6 +416,7 @@ export const GONDOLA_RIDE: Level = {
       { row: 2, col: 9 },
     ],
     [
+      { row: 2, col: 1 },
       { row: 3, col: 1 },
       { row: 3, col: 2 },
       { row: 3, col: 3 },

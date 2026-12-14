@@ -21,18 +21,12 @@
  * on Anubis was alone in the area, whoever stood on Ra was not; every field
  * of the fountain is an Anubis field. The three cats sit on corners between
  * four fields; beside a cat is any of those four ({@link CAT_CORNERS}).
- * Chairs and the TVs can be stood on; tables (the counter and the
- * restaurant tables too), shelves, the safe, the till, the chest, the piano,
- * the pillars, the sarcophagi, the statue, the museum's showcases and the
- * plants cannot. **The plants are a reading of the solution sheet, not of
- * the page:** the page's legend says TVs and plants "pueden estar
- * ocupadas", but with standable plants the case has several solutions (Aset
- * or Blake on the plant in the bank office, Cedric on the one in the
- * restaurant, Dediya on the one in the corridor), and the sheet's own
- * reasoning leaves Blake only R4C1 or R12C7 and Cedric only R12C7 - both
- * true only when nobody stands on a plant. So plants are in the way here,
- * as in the catalog; the TVs stay standable as the legend says (no
- * solution uses one either way). Whether the three pillars of the museum
+ * Chairs can be stood on; tables (the counter and the restaurant tables
+ * too), shelves, the safe, the till, the chest, the piano, the pillars, the
+ * sarcophagi, the statue, the museum's showcases, the TVs and the plants
+ * cannot. The page's legend says TVs and plants "pueden estar ocupadas"; the
+ * book's errata corrects that: they cannot. (With standable plants the case
+ * would have several solutions.) Whether the three pillars of the museum
  * entrance stand in row 5 or 6 (the photo is not clear) and what the teal
  * box at R12C9 is changes nothing - the solution is the only one either
  * way.
@@ -240,7 +234,7 @@ export const TIME_CHAOS: Level = {
     z: "shelf",
   },
   extraThings: {
-    tv: { name: "Fernseher", emoji: "\u{1F4FA}", standable: true },
+    tv: { name: "Fernseher", emoji: "\u{1F4FA}", standable: false },
     showcase: { name: "Vitrine", emoji: "\u{1F451}", standable: false },
     pillar: { name: "Säule", emoji: "\u{1F3DB}\u{FE0F}", standable: false },
     cashRegister: { name: "Kasse", emoji: "\u{1F4B5}", standable: false },

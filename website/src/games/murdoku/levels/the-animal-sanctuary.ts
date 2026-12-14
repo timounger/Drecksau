@@ -28,7 +28,7 @@
  * unique. Also
  * invented: the names other than Fernanda (placeholders with the right
  * initials), the German title and the story line. Object types: the long
- * counter in the clinic is a table over three fields, the flowering bushes
+ * block in the clinic is one table over three fields, the flowering bushes
  * are shrubs, the palms are trees - none of them, nor the shelves, can be
  * stood on. The two pale mats (each over two fields) are rugs, the carpets
  * of the steps. The fence of the sloth enclosure is its area border.

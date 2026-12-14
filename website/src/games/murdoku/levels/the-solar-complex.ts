@@ -12,8 +12,10 @@
  *
  * Read from the book: the nine by nine map with its five areas, the things on
  * it, the solved grid, the title and Ghenima as the murderer. The
- * transformers, the solar panels, the computers and the table cannot be stood
- * on; the chairs can.
+ * transformers, the solar panels (one per field), the TVs and the table
+ * cannot be stood on; the chairs can. The three dark boxes with a white
+ * screen in the control room are the book's TV, the same picture as the TV
+ * of case 29.
  *
  * Reconstructed from the solution steps (the clue texts are not printed on
  * the sheet): G was in field 3 and not beside a solar panel (step 1), B in a
@@ -132,7 +134,7 @@ export const THE_SOLAR_COMPLEX: Level = {
   ],
   things: {
     c: "chair",
-    l: "computer",
+    l: "tv",
     p: "solarPanel",
     t: "table",
     x: "transformer",
@@ -146,11 +148,6 @@ export const THE_SOLAR_COMPLEX: Level = {
     transformer: {
       name: "Transformator",
       emoji: "\u{26A1}",
-      standable: false,
-    },
-    computer: {
-      name: "Computer",
-      emoji: "\u{1F4BB}",
       standable: false,
     },
   },

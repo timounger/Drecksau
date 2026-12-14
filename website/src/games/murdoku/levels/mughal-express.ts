@@ -21,8 +21,10 @@
  * book does, counted within each car.
  *
  * Read off the sheet: the map (shape of both cars, the seven areas, chairs,
- * tables, suitcases, screens, beds, rugs, the basin in the restroom and the
- * luggage chest in sleeper 2), the solved grid and the murderer, Diya.
+ * tables - one of them in the restroom (R2 C1) -, suitcases, screens, two
+ * beds in each sleeper (over C3-C4 and C7-C8, floor behind them), rugs - in
+ * sleeper 2 one over R1-R2 C6 -, a shelf in sleeper 2 (R4 C8)), the solved
+ * grid and the murderer, Diya.
  *
  * Reconstructed from the solution steps (wording ours):
  * - The general rule: nobody was in adjacent columns of the same car - steps
@@ -56,8 +58,8 @@
  *
  * Every field under a pawn is plain floor, but Diya's (the hallway rug of car
  * 1), Harini's (bed) and Isha's (the hallway rug of car 2). Chairs,
- * beds and rugs can be stood on; tables, suitcases, screens, the basin and
- * the chest cannot.
+ * beds and rugs can be stood on; tables, suitcases, screens and the shelf
+ * cannot.
  */
 import {
   about,
@@ -219,14 +221,14 @@ export const MUGHAL_EXPRESS: Level = {
   ],
   thingMap: [
     ".k...hd.h...........",
-    "w.h.hkh.h...........",
+    "d.h.hkh.h...........",
     "....rrrrr...........",
     ".h.hdhrrt...........",
     ".hd..h.d............",
     "............k.trbb..",
     "............bbrrbb..",
     "...........dbbr...t.",
-    "............hrr..x..",
+    "............hrr..s..",
     "............krrrrrr.",
   ],
   things: {
@@ -236,19 +238,17 @@ export const MUGHAL_EXPRESS: Level = {
     k: "suitcase",
     r: "rug",
     t: "tv",
-    w: "basin",
-    x: "chest",
+    s: "shelf",
   },
   extraThings: {
     suitcase: { name: "Koffer", emoji: "\u{1F9F3}", standable: false },
-    basin: { name: "Waschbecken", emoji: "\u{1F6B0}", standable: false },
   },
   pieces: [
     { at: { row: 2, col: 4 }, rows: 1, cols: 5 },
     { at: { row: 3, col: 6 }, rows: 1, cols: 2 },
-    { at: { row: 5, col: 16 }, rows: 2, cols: 1 },
-    { at: { row: 5, col: 17 }, rows: 1, cols: 2 },
-    { at: { row: 6, col: 17 }, rows: 1, cols: 2 },
+    { at: { row: 5, col: 15 }, rows: 2, cols: 1 },
+    { at: { row: 5, col: 16 }, rows: 1, cols: 2 },
+    { at: { row: 6, col: 16 }, rows: 1, cols: 2 },
     { at: { row: 6, col: 12 }, rows: 1, cols: 2 },
     { at: { row: 7, col: 12 }, rows: 1, cols: 2 },
     { at: { row: 9, col: 13 }, rows: 1, cols: 6 },

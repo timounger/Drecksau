@@ -11,8 +11,9 @@
  * with him killed him. No estates in this case.
  *
  * Exactly four suspects are outlaws, each in a different area. Daryl and
- * Gerald are outlaws; Colin, Ingrid and Virgilio are not. Who the other two
- * are follows from the clues of Anya, Eugene and Honora
+ * Gerald are outlaws; Colin, Ingrid and Virgilio are not, and neither are
+ * Anya and Eugene (the book's errata says so). Who the other two are
+ * follows from the clues of Anya, Eugene and Honora
  * ({@link outlawsFit}). "West of" means in a column further left. The map
  * is twelve by twelve. Mine carts and chairs can be stood on; gold veins
  * (as the legend says), dynamite, rocks, sacks, hay bales, cows, cacti and
@@ -35,7 +36,7 @@ import type { Context, Level } from "../engine/types";
 const KNOWN_OUTLAWS: readonly string[] = ["D", "G"];
 
 /** The suspects who may or may not be outlaws. */
-const MAYBE_OUTLAWS: readonly string[] = ["A", "B", "E", "F", "H", "J", "K"];
+const MAYBE_OUTLAWS: readonly string[] = ["B", "F", "H", "J", "K"];
 
 /** Every pair of the suspects who may be outlaws. */
 const PAIRS: readonly (readonly string[])[] = MAYBE_OUTLAWS.flatMap((one, at) =>
@@ -389,7 +390,7 @@ export const THE_GOLD_MINE: Level = {
   ],
   rules: [
     {
-      text: "Unter den Verdächtigen sind genau vier Gesetzlose, alle in verschiedenen Bereichen.",
+      text: "Unter den Verdächtigen sind genau vier Gesetzlose, alle in verschiedenen Bereichen. Anya und Eugene sind keine Gesetzlosen.",
       note: true,
     },
   ],
@@ -400,7 +401,7 @@ export const THE_GOLD_MINE: Level = {
       place: { H: { row: 0, col: 6 } },
     },
     {
-      text: "Neben Dynamit passt als Gesetzloser nur Gerald oder Eugene. Eugene stünde dort in R11 C5 in der Mine - und sein eigener Gesetzloser neben einer Goldader ebenfalls in der Mine: zwei Gesetzlose in einem Bereich. Also steht Gerald neben Dynamit, in Anyas Bereich. Beim Sprengstoff bräuchten die beiden die Spalten 1 und 2, aber Spalte 2 ist Blakes - Gerald steht in R11 C5 in der Goldmine, Anya auch in der Mine.",
+      text: "Anya und Eugene sind keine Gesetzlosen. Neben Dynamit passt als Gesetzloser damit nur Gerald, in Anyas Bereich. Beim Sprengstoff bräuchten die beiden die Spalten 1 und 2, aber Spalte 2 ist Blakes - Gerald steht in R11 C5 in der Goldmine, Anya auch in der Mine.",
       place: { G: { row: 10, col: 4 } },
     },
     {

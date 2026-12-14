@@ -11,10 +11,10 @@
  * the culprit.
  *
  * The map is nine by nine. The beds (each over two fields) and the chairs
- * can be stood on; the shelves, the tables, the plants, the workbench in the
- * workshop (over two fields), the L-shaped counter in the tannery (a table
- * here) and the tanning vat cannot - the empty grid on the page greys them
- * out. The steps in the alley are only a picture.
+ * can be stood on; the shelves, the tables (the one in the workshop over two
+ * fields, the L-shaped one in the tannery), the plants and the tanning vat
+ * cannot - the empty grid on the page greys them out. The steps in the
+ * alley are only a picture.
  *
  * The photo of the page cuts off the right edge of the third column of
  * suspects. Chadi, Farah and Oualid are completions of the cut-off names
@@ -109,7 +109,7 @@ export const THE_BLUE_CITY: Level = {
   ],
   thingMap: [
     "s.....psh",
-    "et...shww",
+    "et...shtt",
     "eh.p.t...",
     ".p..ee...",
     "...t..h..",
@@ -125,15 +125,9 @@ export const THE_BLUE_CITY: Level = {
     s: "shelf",
     t: "table",
     v: "vat",
-    w: "workbench",
   },
   extraThings: {
     vat: { name: "Gerbbottich", emoji: "\u{1FAA3}", standable: false },
-    workbench: {
-      name: "Werkbank",
-      emoji: "\u{1F6E0}\u{FE0F}",
-      standable: false,
-    },
   },
   pieces: [
     { at: { row: 1, col: 0 }, rows: 2, cols: 1 },

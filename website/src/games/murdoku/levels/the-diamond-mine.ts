@@ -23,8 +23,9 @@
  * Read off the book (the solved maps and the steps):
  * - Both maps, their areas (the grading lab takes R4 C3 of the facility, the
  *   vault R4 C4; the blasting zone takes R4 C4 of the mine), the shelves,
- *   the chairs, the sorting table over R2-R3 C1 of the facility, the grey
- *   table in the foreman's office and the rough rocks of the mine. The chair
+ *   the chairs, the table with the rough diamonds over R2-R3 C1 of the
+ *   facility (one plain table over two fields), the grey table in the
+ *   foreman's office and the rough rocks of the mine. The chair
  *   under Emily's pawn is shown at its edge and taken from step 6.
  * - The solution, and Ashton as the culprit ("Ashton is the murderer").
  * - Ashton, Cedric and Frikkie are men, Hettie is a woman (the steps say
@@ -158,8 +159,8 @@ export const THE_DIAMOND_MINE: Level = {
   ],
   thingMap: [
     "css......",
-    "kc.......",
-    "k........",
+    "tc.......",
+    "t........",
     ".s.s.....",
     "....st...",
     ".....c...",
@@ -169,18 +170,9 @@ export const THE_DIAMOND_MINE: Level = {
   ],
   things: {
     c: "chair",
-    k: "sortingTable",
     r: "boulder",
     s: "shelf",
     t: "table",
-  },
-  extraThings: {
-    sortingTable: {
-      name: "Sortiertisch",
-      emoji: "\u{1F48E}",
-      standable: false,
-      kinds: ["furniture"],
-    },
   },
   pieces: [{ at: { row: 1, col: 0 }, rows: 2, cols: 1 }],
   suspects: [

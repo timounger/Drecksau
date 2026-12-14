@@ -28,8 +28,10 @@
  * appear), the German wording of all clues, the title's translation and the
  * story. The dark forest strips with their trees are drawn on the sheet
  * without a sign; here they form the unnamed area "Wald". The trees, ski
- * racks, crates and tables cannot be stood on; the chairlift seats (two per
- * lift), the cars (each over two fields) and the lodge's chairs can. The
+ * racks (named by step 4) and tables cannot be stood on - the wooden crates
+ * are tables too, the book's standard object for a block seen from above,
+ * as no step names them; the chairlift seats (two per lift), the cars (each
+ * over two fields) and the lodge's chairs can. The
  * chairlifts hang off the left edge of the map, as on the sheet, so a field
  * next to a lift lies in another area - "beside a chairlift" counts it all
  * the same.
@@ -299,7 +301,7 @@ export const THE_SKI_RESORT: Level = {
     "XXXXXXXLLLLL",
   ],
   thingMap: [
-    ".......x....",
+    ".......b....",
     ".ssr...r....",
     "............",
     ".....t.t....",
@@ -314,7 +316,7 @@ export const THE_SKI_RESORT: Level = {
     ".aa.........",
     "aa......cc..",
     ".....r..bb..",
-    "x.aax..r..bb",
+    "b.aab..r..bb",
   ],
   things: {
     a: "car",
@@ -323,7 +325,6 @@ export const THE_SKI_RESORT: Level = {
     r: "skiRack",
     s: LIFT,
     t: "tree",
-    x: "crate",
   },
   extraThings: {
     skiRack: {

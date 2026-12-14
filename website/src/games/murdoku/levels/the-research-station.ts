@@ -14,8 +14,14 @@
  * The map is nine by nine. The rocks, the computers, the tables and the
  * shelves cannot be stood on, as the empty grid on the page greys them out;
  * the chairs and the two beds (each over two fields) can. The frozen lake can
- * be walked on. A field with a penguin can only be taken by Hopper, the
- * penguin among the suspects - the rule printed beside the map.
+ * be walked on. The screens are TVs, drawn as in case 39 ("beside a TV").
+ * Nobody can stand on a penguin field: the figure in R8 C1 of the solution
+ * sheet is Hopper himself, standing on bare ice, not a penguin of the map.
+ * The page prints the rule "Pinguin kann nur von Hopper besetzt sein" beside
+ * the map, and solution step 5 calls R8 C1 "a penguin square, where only H
+ * can fit". The case prints that rule as the book does, although it changes
+ * nothing here: Hopper never stands on a penguin field and nobody else may
+ * either.
  *
  * The photo of the page cuts off the left column of suspects. Diane's name is
  * read off Francisco's clue, the end of Greg's name ("...EG") and of the
@@ -147,26 +153,17 @@ export const THE_RESEARCH_STATION: Level = {
     "...s..bbs",
     "r..bbt.t.",
     ".....c...",
-    "p........",
+    ".........",
     "r.p...p..",
   ],
   things: {
     b: "bed",
     c: "chair",
-    m: "computer",
+    m: "tv",
     p: "penguin",
     r: "boulder",
     s: "shelf",
     t: "table",
-  },
-  extraThings: {
-    computer: { name: "Computer", emoji: "\u{1F4BB}", standable: false },
-    penguin: {
-      name: "Pinguin",
-      emoji: "\u{1F427}",
-      standable: true,
-      kinds: ["animal"],
-    },
   },
   pieces: [
     { at: { row: 4, col: 6 }, rows: 1, cols: 2 },
@@ -290,7 +287,7 @@ export const THE_RESEARCH_STATION: Level = {
       },
     },
     {
-      text: "Das einzige freie Feld in C1 ist ein Pinguin-Feld, auf das nur Hopper passt. Das isoliert Hopper in R8 C1.",
+      text: "Das einzige freie Feld in C1 ist R8 C1 am See. Francisco östlich von Diane kann nicht dort sein, und Christy wäre dort neben keinem Pinguin. Auch Onkar nicht: Dann müssten Francisco in R9 C8, Christy in R1 C2 und Hopper in R6 C3 stehen, und Onkar wäre ganz allein am See. Das isoliert Hopper in R8 C1.",
       place: { H: { row: 7, col: 0 } },
     },
     {

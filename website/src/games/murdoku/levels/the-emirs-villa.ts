@@ -26,9 +26,11 @@
  *   Courtyard").
  *
  * The map: the lawn is the green part of the courtyard. Chairs, beds, cars
- * and the rugs (the light mats: in the bathroom, beside the bed in the main
- * bedroom, in the majlis, in the dining room and in the kitchen) can be stood
- * on; tables, counters, the bathtub, shelves, palms and plants cannot. The
+ * and the rugs (the light mats without legs: the L over three fields in the
+ * bathroom, beside the bed in the main bedroom, in the majlis, in the dining
+ * room and in the kitchen) can be stood on; tables (with legs, among them the
+ * single one below the bathroom chair and the L-shaped kitchen counter),
+ * shelves, palms and plants cannot. The
  * border between the garage and the courtyard below R3 C7-C8 is hidden under
  * a pawn and a palm; the cars are in the garage and Inas in R4 C7 is in the
  * courtyard, as the steps say.
@@ -270,9 +272,9 @@ export const THE_EMIRS_VILLA: Level = {
     "....c.aa.b.",
     "....c..ptbs",
     ".f.........",
-    "tww.....ttr",
-    "cwtp..fct.r",
-    "rr..c......",
+    "trr.....ttr",
+    "crtp..fct.r",
+    "t...c......",
     ".br...crrc.",
     "sbrc.rrcttf",
     "....ccfscc.",
@@ -286,12 +288,8 @@ export const THE_EMIRS_VILLA: Level = {
     r: "rug",
     s: "shelf",
     t: "table",
-    w: "bathtub",
   },
-  extraThings: {
-    bathtub: { name: "Badewanne", emoji: "\u{1F6C1}", standable: false },
-  },
-  // The L-shaped bathtub and the L-shaped kitchen counter.
+  // The L-shaped rug in the bathroom and the L-shaped kitchen counter.
   shapes: [
     [
       { row: 5, col: 1 },
@@ -310,7 +308,6 @@ export const THE_EMIRS_VILLA: Level = {
     { at: { row: 2, col: 6 }, rows: 1, cols: 2 },
     { at: { row: 2, col: 9 }, rows: 2, cols: 1 },
     { at: { row: 5, col: 10 }, rows: 2, cols: 1 },
-    { at: { row: 7, col: 0 }, rows: 1, cols: 2 },
     { at: { row: 8, col: 1 }, rows: 2, cols: 1 },
     { at: { row: 8, col: 2 }, rows: 2, cols: 1 },
     { at: { row: 8, col: 7 }, rows: 1, cols: 2 },

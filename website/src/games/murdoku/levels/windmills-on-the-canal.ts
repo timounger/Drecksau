@@ -14,8 +14,8 @@
  * Read from the book (solution sheet):
  * - The map, nine by nine: the clog workshop (a cabinet and an L-shaped
  *   workbench nobody can stand on), the windmill dike (yellow field with a
- *   cobbled path, three barrels and a hay bale), the canal, the bridge over
- *   three fields of C9 and the tulip field with a hay bale. The four
+ *   cobbled path, three barrels and a sheaf of grain), the canal, the bridge
+ *   over three fields of C9 and the tulip field with a sheaf of grain. The four
  *   windmills each stand on a block of two by two fields and cannot be stood
  *   on; one of them stands in the tulip field and reaches up into R6.
  * - The solution, the culprit (Femke) and the numbered solution steps.
@@ -186,12 +186,13 @@ export const WINDMILLS_ON_THE_CANAL: Level = {
   ],
   things: {
     b: "barrel",
-    h: "hay",
+    h: "grain",
     m: "windmill",
     s: "shelf",
     t: "table",
   },
   extraThings: {
+    grain: { name: "Getreide", emoji: "\u{1F33E}", standable: false },
     windmill: {
       name: "Windmühle",
       emoji: "\u{1F3ED}",

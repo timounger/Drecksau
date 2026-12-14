@@ -19,7 +19,10 @@
  * be stood on (the books on it, the clothes rail, the phones, the spices); so
  * can the shelves and the baskets. The orange rugs can be stood on - the
  * steps put Driss "on the carpet in R2 C3". The rug in the books stall is
- * modelled as one L-shaped rug over R1 C3, R2 C2 and R2 C3.
+ * modelled as one L-shaped rug over R1 C3, R2 C2 and R2 C3. The small rug
+ * in the spices stall shows in R9 C8 and runs on under the victim's pawn,
+ * so it is taken as one rug over R9 C7 and R9 C8 - that rug is what keeps
+ * Farid (not on a rug) out of R9 C7, as step 4 says without giving a reason.
  *
  * Reconstructed from the solution steps:
  * - the general clue "Keine Frau war im Hauptbereich." ("C is in C1, but not
@@ -39,12 +42,6 @@
  * - Esra is a woman: step 2 takes the people in R1-R3 to be "E, B, and the
  *   man in the Books Stall with B", so E cannot be that man; as a man she
  *   would leave two more solutions.
- * - Farid's second sentence ("Er war nördlich von Ghali.") is an extra clue,
- *   not in the steps: without it Farid could also stand in R9 C7 at the
- *   spices stall, with Nour alone with Chadia in R5 C4. Step 4 of the book
- *   ("This isolates F in R5 C4") rules that square out without saying why,
- *   so something on the missing page must - a hidden rug under the victim's
- *   pawn in R9 C7 would do it as well.
  */
 import {
   about,
@@ -153,7 +150,7 @@ export const THE_BAZAAR: Level = {
     "..tt..r.k",
     "..tk..k..",
     "..tr.tt.k",
-    "s..rkt...",
+    "s..rktrr.",
   ],
   things: {
     k: "basket",
@@ -197,6 +194,7 @@ export const THE_BAZAAR: Level = {
     { at: { row: 4, col: 1 }, rows: 1, cols: 2 },
     { at: { row: 4, col: 6 }, rows: 2, cols: 1 },
     { at: { row: 7, col: 3 }, rows: 2, cols: 1 },
+    { at: { row: 8, col: 6 }, rows: 1, cols: 2 },
   ],
   suspects: [
     {
@@ -253,8 +251,8 @@ export const THE_BAZAAR: Level = {
       name: "Farid",
       pronoun: "er",
       clue: {
-        text: "Er war nicht auf einem Teppich. Er war nördlich von Ghali.",
-        ...all(not(on("rug")), about(["G"], northOf("G"))),
+        text: "Er war nicht auf einem Teppich.",
+        ...not(on("rug")),
       },
       colour: "#7f1d1d",
       face: "\u{1F468}\u{1F3FE}",
@@ -315,7 +313,7 @@ export const THE_BAZAAR: Level = {
       },
     },
     {
-      text: "Farid steht auf keinem Teppich, kann aber nicht in R3 C2 sein: Driss ist nördlich von ihm, und dann bliebe kein Platz für Basma. In R9 C7 kann er auch nicht sein, denn er ist nördlich von Ghali. Das isoliert Farid in R5 C4, was Driss auf dem Teppich in R2 C3 und Basma in R3 C2 isoliert.",
+      text: "Farid steht auf keinem Teppich, kann aber nicht in R3 C2 sein: Driss ist nördlich von ihm, und dann bliebe kein Platz für Basma. Das isoliert Farid in R5 C4, was Driss auf dem Teppich in R2 C3 und Basma in R3 C2 isoliert.",
       place: {
         F: { row: 4, col: 3 },
         D: { row: 1, col: 2 },

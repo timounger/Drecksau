@@ -37,12 +37,15 @@
  * same diagonal as Bonnie, Forrester beside a crate, Dwight with a woman.
  *
  * Invented: the names but Forrester, the pronouns of Elena, Hazel, Isaac
- * and Vernon, the subtitle, and what the objects are called - the grey
- * boxes are crates, the laptops are TVs, the blue cabinets, the blueprint
- * boards, the books and the long workbench in Hangar A are named after
- * their look. Only the chairs and the jets' cockpits can be stood on.
+ * and Vernon, and the subtitle. The objects are the book's usual ones, by
+ * their look: the grey boxes are crates (Forrester's clue), the laptops TVs,
+ * the blue boxes on legs tables, the long blue block in Hangar A one table
+ * over two fields, the blue boards with drawings and the open book in the
+ * research room shelves. Only the chairs and the jets' cockpits can be
+ * stood on.
  *
- * **The jets.** Each jet covers three fields; somebody "in a jet" sits in
+ * **The jets.** Each jet is one piece over three fields, its nose to the
+ * south, the east and the west as on the sheet; somebody "in a jet" sits in
  * its cockpit, the field behind the nose (R3 C5, R6 C3, R6 C8), where
  * Arthur's pawn stands. The fuselage and the tail cannot be stood on. This
  * is read from the steps, not printed: only so do the jets "align" on
@@ -60,6 +63,12 @@ import {
   victim,
 } from "../engine/clues";
 import type { Context, Level } from "../engine/types";
+
+/**
+ * What a jet's fields are: a jet, and the west-facing jet the piece on the
+ * right draws, so the piece hides their own signs.
+ */
+const JET_KINDS: readonly string[] = ["jet", "jetWest"];
 
 /** Whether the field directly south of the suspect holds a TV. */
 function northOfATv(c: Context): boolean {
@@ -170,13 +179,13 @@ export const AREA_51: Level = {
     "DDDDDDDDDD",
   ],
   thingMap: [
-    "v.s.jp..h.",
-    "o...j..vsv",
-    "ph.hc..hhh",
-    ".v.....k.p",
-    "....s....h",
+    "v.a.js..h.",
+    "s...j..vav",
+    "sh.hc..hhh",
+    ".v.....k.s",
+    "....a....h",
     "jjc....cjj",
-    "tt..v.....",
+    "aa..v.....",
     "k......k..",
     "b.......b.",
     ".b........",
@@ -186,11 +195,9 @@ export const AREA_51: Level = {
     h: "chair",
     c: "cockpit",
     j: "jet",
+    a: "table",
     k: "crate",
-    o: "books",
-    p: "blueprint",
-    s: "cabinet",
-    t: "workbench",
+    s: "shelf",
     v: "tv",
   },
   extraThings: {
@@ -198,38 +205,20 @@ export const AREA_51: Level = {
       name: "Jet",
       emoji: "\u{2708}\u{FE0F}",
       standable: false,
-      kinds: ["jet"],
+      kinds: JET_KINDS,
     },
     cockpit: {
       name: "Jet (Cockpit)",
       emoji: "\u{2708}\u{FE0F}",
       standable: true,
-      kinds: ["jet"],
-    },
-    books: { name: "Bücher", emoji: "\u{1F4D6}", standable: false },
-    blueprint: {
-      name: "Bauplan",
-      emoji: "\u{1F5FA}\u{FE0F}",
-      standable: false,
-    },
-    cabinet: { name: "Schrank", emoji: "\u{1F5C4}\u{FE0F}", standable: false },
-    workbench: {
-      name: "Werkbank",
-      emoji: "\u{1F6E0}\u{FE0F}",
-      standable: false,
-      kinds: ["furniture"],
+      kinds: JET_KINDS,
     },
   },
   pieces: [
     { at: { row: 0, col: 4 }, rows: 3, cols: 1, thing: "jet" },
     { at: { row: 5, col: 0 }, rows: 1, cols: 3, thing: "jet" },
-    { at: { row: 5, col: 7 }, rows: 1, cols: 3, thing: "jet" },
+    { at: { row: 5, col: 7 }, rows: 1, cols: 3, thing: "jetWest" },
     { at: { row: 6, col: 0 }, rows: 1, cols: 2 },
-  ],
-  turned: [
-    { row: 0, col: 4 },
-    { row: 1, col: 4 },
-    { row: 2, col: 4 },
   ],
   suspects: [
     {

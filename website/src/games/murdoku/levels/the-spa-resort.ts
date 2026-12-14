@@ -9,8 +9,9 @@
  * sheet `game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/Lösungen 1-80/Lösung 74.png`
  * (the solver proves the solution is the only one). There is no picture of
  * the puzzle page, so only this is read off the book:
- * - the map (areas, chairs, trees, tables, lockers, the carpet in the
- *   courtyard, the off-map fields), the solved grid and the culprit;
+ * - the map (areas, chairs, trees, tables, shelves, the carpet in the
+ *   courtyard and the one in the reception, the off-map fields), the
+ *   solved grid and the culprit;
  * - the name Essi ("Essi is the murderer!");
  * - who is a man and who a woman: men stand in odd columns, women in even
  *   ones (step 1), so C, D, G, H, K and V are men, A, B, E, F, I and J women.
@@ -32,21 +33,26 @@
  *   sitting on a chair" (step 3: "an area that can fit three people in it,
  *   one of whom is a woman sitting in a chair" and "the man in the Courtyard
  *   with B and J"). The man is read from the second phrase; without him a
- *   second solution appears, with Essi on a chair in the courtyard;
+ *   second solution appears, with Essi on a chair in the courtyard. The
+ *   book's errata adds that the woman is the only one there on a chair and
+ *   that Jenni herself was not on one;
  * - Kalle's clue "the only person sitting on a chair in a sauna" (steps 3
  *   and 4: no woman and not Heikki or Iida in a sauna chair).
  *
  * Invented: every name but Essi (placeholders with the right initials, and
  * Finnish after Essi and the saunas), the German title, the story, and the
  * kinds of a few objects: the teal boxes in the courtyard and the massage
- * room are tables, the long blue block in the reception is a front desk
- * nobody can stand on, the white ledge in Spa B (under Amber) is plain floor.
+ * room are tables; the long block on legs in the reception (R11 C6 to C8)
+ * is a table over three fields, and the flat one without legs below it (R12
+ * C6 to C8) is a carpet over three fields that can be stood on (the book
+ * uses no special desk object); the two lockers in the locker room are
+ * shelves; the white ledge in Spa B (under Amber) is plain floor.
  * The field under each pawn is read from the steps: Birgitta and Kalle sit
  * on chairs, the other hidden fields are empty.
  *
  * The map is twelve by twelve with off-map fields in the south-west and
  * south-east corners. Chairs and the water of the two spas can be stood on;
- * trees, tables, the desk and the lockers cannot. "Beside" counts only
+ * trees, tables and shelves cannot. "Beside" counts only
  * fields of the same area, so a door does not join two areas.
  */
 /* eslint-disable @typescript-eslint/no-magic-numbers -- the case is data: rows, columns and counts straight off the printed page. */
@@ -178,7 +184,9 @@ function withManAndSeatedWoman(c: Context): boolean {
     const there = c.cellOf(id);
     return c.has(id, "woman") && there !== undefined && c.is(there, "chair");
   };
+  // The book's errata: Jenni herself did not sit on a chair.
   return (
+    !c.is(c.cell, "chair") &&
     others.length === 2 &&
     others.some((id) => c.has(id, "man")) &&
     others.some(seated)
@@ -321,7 +329,7 @@ export const THE_SPA_RESORT: Level = {
     "ffffkfffkfff",
     "ffffffffffff",
     "ffffffffffff",
-    "ffffffffffff",
+    "fffffkkkffff",
   ],
   grounds: { f: "floor", k: "carpet", w: "water" },
   thingMap: [
@@ -336,23 +344,15 @@ export const THE_SPA_RESORT: Level = {
     ".h.h......s.",
     ".hhh......s.",
     ".....TTT....",
-    "...h.DDD....",
+    "...h........",
   ],
   things: {
-    D: "frontDesk",
     T: "table",
     h: "chair",
-    s: "locker",
+    s: "shelf",
     t: "tree",
   },
-  extraThings: {
-    frontDesk: { name: "Empfangstheke", emoji: "\u{1F6CE}️", standable: false },
-    locker: { name: "Spind", emoji: "\u{1F5C4}️", standable: false },
-  },
-  pieces: [
-    { at: { row: 10, col: 5 }, rows: 1, cols: 3 },
-    { at: { row: 11, col: 5 }, rows: 1, cols: 3 },
-  ],
+  pieces: [{ at: { row: 10, col: 5 }, rows: 1, cols: 3 }],
   carpets: [
     [
       { row: 1, col: 2 },
@@ -392,6 +392,11 @@ export const THE_SPA_RESORT: Level = {
     [
       { row: 7, col: 8 },
       { row: 8, col: 8 },
+    ],
+    [
+      { row: 11, col: 5 },
+      { row: 11, col: 6 },
+      { row: 11, col: 7 },
     ],
   ],
   windows: [
@@ -497,7 +502,7 @@ export const THE_SPA_RESORT: Level = {
       name: "Jenni",
       pronoun: "sie",
       clue: {
-        text: "Sie war mit genau zwei anderen Personen in einem Bereich: einem Mann und einer Frau, die auf einem Stuhl saß.",
+        text: "Sie war mit genau zwei anderen Personen in einem Bereich: einem Mann und der einzigen Frau dort, die auf einem Stuhl saß. Sie selbst saß nicht auf einem Stuhl.",
         ...counting(withManAndSeatedWoman),
       },
       colour: "#a16207",

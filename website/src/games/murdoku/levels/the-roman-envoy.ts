@@ -12,9 +12,9 @@
  *
  * The map is ten by ten. Some fields carry a hieroglyph: whoever stood on
  * Anubis was alone in the area, whoever stood on Ra was not, and no Roman
- * (the trait "roman") stood on either ({@link RULES}). A corner of an area
- * is a field with the area's edge on one side and on a side next to it
- * ({@link isCorner}). The rug in the reception hall is carpet underfoot, so
+ * (the trait "roman") stood on either ({@link RULES}). Cassius' corner is a
+ * corner of the grid ({@link isCorner}): the page says "a corner of his
+ * area", the book's errata says a corner of his grid was meant. The rug in the reception hall is carpet underfoot, so
  * the Ra field on it is on the rug too. Chairs and horses can be stood on;
  * pillars, tables, the obelisk, the rock in the sea, weapon racks, palms
  * and the shrub cannot. The dark square in the arbour, half under the
@@ -202,7 +202,7 @@ export const THE_ROMAN_ENVOY: Level = {
       pronoun: "er",
       traits: ["roman"],
       clue: {
-        text: "Er war in einer Ecke seines Bereichs.",
+        text: "Er war in einer Ecke des Rasters.",
         ...own((c) => isCorner(c)),
       },
       colour: "#a16207",
@@ -293,11 +293,11 @@ export const THE_ROMAN_ENVOY: Level = {
       text: "Die Zeilen 3, 5, 6, 7 und 8 füllen also Balbus (R7C9 oder R8C10), Domitia (R5C4 oder R7C4), Enebet, ihre Begleitung und Hatshep - ihre Stühle R3C7 und R7C2 scheiden aus, es bleiben R5C3, R6C5 und R8C7. Augustus, Cassius, Gallus, Ipuy und Fenuku oder Voser stehen in den Zeilen 1, 2, 4, 9 und 10: Augustus in R1C2 oder R10C2, Ipuy auf R4C5, R9C7, R10C6 oder R10C8.",
     },
     {
-      text: "Voser ist nicht Enebets Begleitung. Sonst müssten Augustus, Cassius, Fenuku, Gallus und Ipuy die Zeilen 1, 2, 4, 9 und 10 füllen, Zeile 2 könnten nur Fenuku oder Gallus nehmen, und Gallus fände seinen zweiten Römer dort nur in der Wüste (Cassius auf R1C7 oder R1C10), im Stall, im Innenhof oder in der Laube. Spielt man diese Fälle durch, lässt sich keiner zu Ende legen. Fenuku steht also in R6C1, Enebet in Zeile 3.",
+      text: "Voser ist nicht Enebets Begleitung. Sonst müssten Augustus, Cassius, Fenuku, Gallus und Ipuy die Zeilen 1, 2, 4, 9 und 10 füllen, Zeile 2 könnten nur Fenuku oder Gallus nehmen, und Gallus fände seinen zweiten Römer dort nur in der Wüste (Cassius auf R1C10), im Stall, im Innenhof oder in der Laube. Spielt man diese Fälle durch, lässt sich keiner zu Ende legen. Fenuku steht also in R6C1, Enebet in Zeile 3.",
       place: { F: { row: 5, col: 0 } },
     },
     {
-      text: "In den Zeilen 5, 7 und 8 stehen Balbus, Domitia und Hatshep. Mit Hatshep auf R5C3 stünde Domitia in R7C4, Balbus in R8C10 und Enebet in R3C5. Die Zeilen 2 und 4 könnten dann nur Gallus und Voser füllen; Gallus bräuchte in der Wüste Cassius auf R1C7, Augustus stünde in R10C2 - und für Ipuy bliebe nur R9C7, in der Spalte von Cassius. Also sitzt Hatshep auf R8C7, Domitia steht in R5C4, Balbus in R7C9.",
+      text: "In den Zeilen 5, 7 und 8 stehen Balbus, Domitia und Hatshep. Mit Hatshep auf R5C3 stünde Domitia in R7C4, Balbus in R8C10 und Enebet in R3C5. Die Zeilen 2 und 4 könnten dann nur Gallus und Voser füllen; Gallus bräuchte in der Wüste Cassius als zweiten Römer - doch die einzige Rasterecke dort, R1C10, liegt in der Spalte von Balbus. Also sitzt Hatshep auf R8C7, Domitia steht in R5C4, Balbus in R7C9.",
       place: {
         H: { row: 7, col: 6 },
         D: { row: 4, col: 3 },
@@ -348,12 +348,14 @@ function everyOn(
   });
 }
 
-/** Whether the suspect's field is a corner of its area: the edge on two sides that meet. */
+/** Whether the suspect's field is one of the four corners of the grid. */
 function isCorner(c: Context): boolean {
-  const area = c.areaOf(c.cell);
-  const out = (row: number, col: number) =>
-    c.areaOf({ row: c.cell.row + row, col: c.cell.col + col }) !== area;
-  return (out(-1, 0) || out(1, 0)) && (out(0, -1) || out(0, 1));
+  const lastRow = c.rows - 1;
+  const lastCol = c.cols - 1;
+  return (
+    (c.cell.row === 0 || c.cell.row === lastRow) &&
+    (c.cell.col === 0 || c.cell.col === lastCol)
+  );
 }
 
 /**

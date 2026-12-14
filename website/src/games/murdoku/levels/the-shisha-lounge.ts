@@ -14,12 +14,13 @@
  *
  * Read from the solution sheet:
  * - The map: nine by nine without the four corner fields, its five areas,
- *   the chairs, tables, plants, the counter (four fields in the top row) and
- *   the carpets - the cross in the main lounge (C5 from R3 to R7 and R5 C3-C4),
+ *   the chairs, tables (the service counter is one table over four fields
+ *   in the top row), plants and the carpets - the cross in the main lounge
+ *   (C5 from R3 to R7 and R5 C3-C4),
  *   two fields on the terrace (R3-R4 C9; the upper one is hidden under E,
  *   the steps call it "the only carpet available for E, in C9"), two in the
  *   washroom and two by two in the VIP area. Chairs and carpets can be stood
- *   on, the tables, the counter and the plants cannot.
+ *   on, the tables and the plants cannot.
  * - The solution, the murderer's name (Dhikrullah) and who is a woman (B, G,
  *   H - "she" in the steps) and who has no beard (D and E, "beardless").
  *
@@ -34,7 +35,7 @@
  * - C: in the main lounge, not on a chair (step 7, see A).
  * - F: beside a table and in one room with a woman ("no woman can be with
  *   him in the Main Lounge", "at the Service Counter with G"). His only field
- *   beside a table is next to the counter, so the counter counts as a table.
+ *   beside a table is next to the counter, so the counter is a table.
  *
  * Invented: every name but Dhikrullah (Arabic names with the right initials
  * and genders), who of A, C and F wears a beard (they are bearded, as A and
@@ -169,7 +170,7 @@ export const THE_SHISHA_LOUNGE: Level = {
     ".VVVVWWW.",
   ],
   thingMap: [
-    "..kkkkp..",
+    "..ttttp..",
     "....p..p.",
     "c.ccrcccr",
     "..ctrtctr",
@@ -181,18 +182,9 @@ export const THE_SHISHA_LOUNGE: Level = {
   ],
   things: {
     c: "chair",
-    k: "counter",
     p: "plant",
     r: "rug",
     t: "table",
-  },
-  extraThings: {
-    counter: {
-      name: "Theke",
-      emoji: "\u{1F37D}\u{FE0F}",
-      standable: false,
-      kinds: ["table"],
-    },
   },
   pieces: [
     { at: { row: 0, col: 2 }, rows: 1, cols: 4 },

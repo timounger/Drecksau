@@ -12,13 +12,14 @@
  * her killed her.
  *
  * The map is ten by ten. The trees, the woodpiles, the evaporator (over two
- * fields), the tables, the shelves and the kitchen counter cannot be stood
- * on, as the empty grid on the page greys them out; the chairs, the horses,
+ * fields, it has its own stamp in the legend), the tables and the shelves
+ * cannot be stood on, as the empty grid on the page greys them out; the chairs, the horses,
  * the carpets and the mud puddles can. The two dark boxes on legs in the
  * boiling room are tables, as in the other cases of the book, and so is the
  * long table on legs at the taffy stand (over three fields), with snow and
- * maple taffy on it. The kitchen counter with the pan is no table; the
- * solution is the same either way.
+ * maple taffy on it. The kitchen counter with the pan is a table as well,
+ * one piece round the corner over three fields; the solution is the same
+ * either way.
  */
 import { all, beside, counting, inArea, on, victim } from "../engine/clues";
 import type { Context, Level } from "../engine/types";
@@ -127,7 +128,7 @@ export const THE_SUGAR_SHACK: Level = {
     f: "table",
     h: "horse",
     m: "mud",
-    n: "counter",
+    n: "table",
     r: "rug",
     s: "shelf",
     t: "table",
@@ -135,7 +136,6 @@ export const THE_SUGAR_SHACK: Level = {
     w: "woodpile",
   },
   extraThings: {
-    counter: { name: "Küchentheke", emoji: "\u{1F373}", standable: false },
     evaporator: {
       name: "Verdampfer",
       emoji: "\u{2668}\u{FE0F}",

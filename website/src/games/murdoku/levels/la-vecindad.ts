@@ -18,8 +18,11 @@
  * clue is the book's usual one.
  *
  * The map is nine by nine. Beds, rugs and chairs can be stood on; shelves,
- * tables, plants and the L-shaped kitchen counter in Camilo's flat (a table
- * here) cannot - the empty grid on the page greys them out. The stairs and
+ * tables (the L-shaped one in Camilo's flat and the long one over three
+ * fields in Dora's included) and plants cannot - the empty grid on the page
+ * greys them out. The pale pink piece in Dora's flat (C8, R6-R7) has no
+ * pillow and is drawn like the rugs of Bea and Camilo, so it is a rug, not a
+ * bed - as step 2 implies ("nor is he in C8"). The stairs and
  * the patio are areas of their own inside the ring of the balcony.
  */
 import { about, alone, beside, on, own, victim } from "../engine/clues";
@@ -147,8 +150,8 @@ export const LA_VECINDAD: Level = {
     "t.....p..",
     "p......sb",
     "bbp..p..b",
-    ".....c.bt",
-    "cupc...bt",
+    ".....c.ut",
+    "cupc...ut",
     "tuu.....t",
     "tts.bb.cp",
   ],

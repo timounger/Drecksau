@@ -14,12 +14,13 @@
  * Read from the book (solution sheet):
  * - The map, thirteen by thirteen: Kiosk 1 to 5, the north, west and east
  *   walkways, the central lawn, the food truck and the terrace, with the
- *   shelves, the tables and counters, the trash cans, the trees, the chairs
- *   and the bench. The novels lie on fields: a field framed in yellow holds a
+ *   shelves, the tables and counters, the trash cans, the trees and the
+ *   chairs. The novels lie on fields: a field framed in yellow holds a
  *   crime novel, red a romance novel, blue a science-fiction novel - some of
  *   them on a chair. Whoever stands on such a field reads that novel. On the
  *   lawn only the light green patches can be stood on, the dark green hedges
- *   cannot ("the only three squares not blocked by objects" in R4). Row 6 of
+ *   cannot ("the only three squares not blocked by objects" in R4); they
+ *   are shrubs, the book's standard plant, one per field. Row 6 of
  *   C12 and C13 belongs to the east walkway, not to Kiosk 3 - the map has no
  *   wall there, and step 3 counts R6 C13 as a square of the east walkway.
  * - The solution, the culprit (Heloísa) and the numbered solution steps.
@@ -48,7 +49,8 @@
  *   the victim Vitor, the faces, the story line and the German area names.
  *   The grey boxes are taken as tables and counters, the tall grey cabinet
  *   in Kiosk 5 and the yellow stand in Kiosk 3 as shelves, the yellow stand
- *   in Kiosk 5 as a table, the purple seats in Kiosk 4 as a bench. The small
+ *   in Kiosk 5 as a table, the grey block with two purple cushions in Kiosk 4 as a table over two
+ *   fields, nobody stands on it (step 2 knows no chair there). The small
  *   dark thing in R10 C11, half hidden under the sign, is taken as plain
  *   floor.
  */
@@ -305,17 +307,16 @@ export const THE_BOOK_FAIR: Level = {
     ".rk.h.h.hk.xr",
     "...Thfh.hT..r",
     "f..khhhhhk.s.",
-    ".b.T.hfh.T.sf",
-    ".b..kT..T..t.",
+    ".t.T.hfh.T.sf",
+    ".t..kT..T..t.",
     ".tsfRtR.t..tt",
     ".ftxr...K.K..",
     "tt.KtKf...tKt",
   ],
   things: {
-    b: "bench",
     c: "chair",
     f: "scifiNovel",
-    h: "hedge",
+    h: "shrub",
     k: "crimeNovel",
     r: "romanceNovel",
     s: "shelf",
@@ -355,12 +356,6 @@ export const THE_BOOK_FAIR: Level = {
       emoji: "\u{1FA91}",
       standable: true,
       kinds: ["chair", "seat", "romance", "novel"],
-    },
-    hedge: {
-      name: "Hecke",
-      emoji: "\u{1F33F}",
-      standable: false,
-      kinds: ["plant"],
     },
     trashCan: {
       name: "Mülleimer",

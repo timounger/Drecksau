@@ -29,11 +29,13 @@
  * Genevieve. "B, G and H are in three consecutive rows" is read as the two
  * clues of Genevieve and Hank.
  *
+ * The house furniture as the page draws it: shelves in R4 C7, R7 C7 and
+ * R7 C8, and a table in R6 C9 - none of them can be stood on.
+ *
  * Invented: the names but Farley, the pronouns of Antoinette, Beau, Dale,
- * Genevieve, Hank and Vivienne, the subtitle, and what the furniture of the
- * house is called (bookshelf, dressers, a small table - none of them can be
- * stood on). The rocks, trees, shrubs and alligators cannot be stood on
- * either; the boats, the bed and the chairs can, and so can the water.
+ * Genevieve, Hank and Vivienne, and the subtitle. The rocks, trees, shrubs
+ * and alligators cannot be stood on; the boats, the bed and the chairs can,
+ * and so can the water.
  *
  * Suspected book error: step 2 says only R6 C3 and R7 C3 are beside a shrub
  * with two rows south of them, but R5 C6 (beside the shrub in R6 C6) is
@@ -161,14 +163,13 @@ export const THE_BAYOU: Level = {
     "r...t.f..",
     "...ta.b.h",
     ".t.stsb.k",
-    "as.t.hdd.",
+    "as.t.hff.",
     ".....h...",
     ".....s.s.",
   ],
   things: {
     a: "alligator",
     b: "bed",
-    d: "dresser",
     f: "shelf",
     h: "chair",
     k: "table",
@@ -183,12 +184,6 @@ export const THE_BAYOU: Level = {
       emoji: "\u{1F40A}",
       standable: false,
       kinds: ["animal"],
-    },
-    dresser: {
-      name: "Kommode",
-      emoji: "\u{1F5C4}\u{FE0F}",
-      standable: false,
-      kinds: ["furniture"],
     },
   },
   pieces: [

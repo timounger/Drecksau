@@ -14,10 +14,12 @@
  * areas, the things on it, the seven doors in the walls, the solved grid, the
  * title and Emiliano as the murderer. The two beds stand over two fields each
  * (C4 and C7, R5 and R6), the dark table on the terrace over two fields (C2,
- * R4 and R5), the dresser in the bedroom over two (R5, C5 and C6); the
- * kitchen counter is an L round R11 C7 and R12 C6-C7, with a cupboard in
- * R11 C6 inside the L. Chairs and beds can be stood on; the shelves, tables,
- * plants, the TV, the stove, the sink and the counter cannot.
+ * R4 and R5), the dark table in the bedroom over two (R5, C5 and C6); the
+ * kitchen table is an L round R11 C7 and R12 C6-C7, with a shelf in R11 C6
+ * inside the L. The book draws only plain dark tables (without books) and
+ * shelves (with books) as furniture - the single dark blocks in R6 C3, R9 C6,
+ * R10 C3 and R11 C1 are plain tables too. Chairs and beds can be stood on;
+ * the shelves, tables, plants and the TV cannot.
  *
  * Reconstructed from the solution steps (the clue texts are not printed on
  * the sheet): A was the only person in a corner, B the only person beside a
@@ -31,9 +33,8 @@
  *
  * Invented: every name but Emiliano (placeholders with the right initial,
  * Spanish names), all pronouns but his, the story line and the German area
- * names. The dark pieces of furniture are named after what they look like
- * (table, dresser, nightstand, stove, sink), and the white seat under D in
- * the bathroom is taken for a chair, as step 4 calls it "the last chair".
+ * names. The white seat under D in the bathroom is taken for a chair, as
+ * step 4 calls it "the last chair".
  */
 import { all, beside, counting, on, own, victim } from "../engine/clues";
 import type { Cell, Context, Level } from "../engine/types";
@@ -170,52 +171,22 @@ export const CASA_CHORIZO: Level = {
     "c....pc",
     ".ssc.t.",
     ".t..ccp",
-    ".tsbddb",
-    ".pnb.cb",
+    ".tsbttb",
+    ".ptb.cb",
     ".......",
     ".sp.c..",
-    ".....w.",
-    ".po....",
-    "n....sk",
-    "ppsp.kk",
+    ".....t.",
+    ".pt....",
+    "t....st",
+    "ppsp.tt",
   ],
   things: {
     b: "bed",
     c: "chair",
-    d: "dresser",
-    k: "counter",
-    n: "nightstand",
-    o: "stove",
     p: "plant",
     s: "shelf",
     t: "table",
     v: "tv",
-    w: "sink",
-  },
-  extraThings: {
-    dresser: {
-      name: "Kommode",
-      emoji: "\u{1F5C4}\u{FE0F}",
-      standable: false,
-      kinds: ["furniture"],
-    },
-    nightstand: {
-      name: "Nachttisch",
-      emoji: "\u{1F7EB}",
-      standable: false,
-      kinds: ["furniture"],
-    },
-    sink: {
-      name: "Waschbecken",
-      emoji: "\u{1F6B0}",
-      standable: false,
-    },
-    counter: {
-      name: "Küchenzeile",
-      emoji: "\u{1F52A}",
-      standable: false,
-      kinds: ["furniture"],
-    },
   },
   pieces: [
     { at: { row: 4, col: 3 }, rows: 2, cols: 1 },

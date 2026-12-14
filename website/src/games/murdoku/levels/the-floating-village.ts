@@ -14,12 +14,13 @@
  *
  * Read from the book (the solution sheet):
  * - The map, nine by nine: the bank (R1 C1-C4, R2 C1), the lake, house A
- *   (R1-R2 C6-C8), house B (R4 C3-C4, R5 C2-C4), house C (R5-R9 C8-C9), the
- *   boat cove (R6-R8 C4-C7 with the planks in R6-R7 C7), the food stall
+ *   (R1-R2 C6-C8), house B (R4 C3-C4, R5 C2-C4), house C (R5-R9 C8-C9 and
+ *   R6-R7 C7, the table there and the field above it), the boat cove (R6-R7
+ *   C4-C6 and R8 C4-C7), the food stall
  *   (R7-R9 C1-C2) and the dock (R5 C1, R6 C1-C3, R7-R8 C3, R9 C3-C7). The
  *   shrubs, the potted plants, the three beds, the five boats, the armchairs
- *   (here chairs), the tables, the counter of the food stall and the crate
- *   are drawn on it; the lake and the cove can be waded in (E stands in the
+ *   (here chairs), the tables (one over R8-R9 C2 at the food stall) and the
+ *   shelves in R7 C1 and R8 C9 are drawn on it; the lake and the cove can be waded in (E stands in the
  *   lake).
  * - The solution, the culprit's name Khat and the solution steps (the hints).
  *
@@ -39,8 +40,6 @@
  *   (only Khat is named in the book), their pronouns, the German title, the
  *   place and the story line.
  * - The exact wording of every clue; the book's own sentences are unknown.
- * - The object in R8 C9 is taken for a chest nobody can stand on, the
- *   checkered one in R7 C1 for a crate.
  */
 import {
   about,
@@ -162,8 +161,8 @@ export const THE_FLOATING_VILLAGE: Level = {
     "LLLLLLLLL",
     "LLbbLLLLL",
     "SbbbLLLcc",
-    "SSSKKKKcc",
-    "IISKKKKcc",
+    "SSSKKKccc",
+    "IISKKKccc",
     "IISKKKKcc",
     "IISSSSScc",
   ],
@@ -186,23 +185,18 @@ export const THE_FLOATING_VILLAGE: Level = {
     "oo.t...oo",
     ".eep...h.",
     "h.h....e.",
-    "x..oo.tep",
-    ".n...oo.z",
-    ".n......h",
+    "f..oo.tep",
+    ".t...oo.f",
+    ".t......h",
   ],
   things: {
     e: "bed",
     h: "chair",
-    n: "counter",
     o: "boat",
     p: "plant",
     s: "shrub",
     t: "table",
-    x: "crate",
-    z: "chest",
-  },
-  extraThings: {
-    counter: { name: "Theke", emoji: "\u{1F9CA}", standable: false },
+    f: "shelf",
   },
   pieces: [
     { at: { row: 0, col: 6 }, rows: 1, cols: 2 },

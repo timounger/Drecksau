@@ -21,10 +21,11 @@
  * book does, counted within each terminal.
  *
  * The buses (each over three fields), the cars (each over two fields) and the
- * chairs can be stood on. The snack fridges, the counter of the snack shop
- * and the tall locker at the ticket office cannot - the empty grid on the
- * page greys them out. They are not in the legend; their names follow the
- * pictures.
+ * chairs can be stood on. The shelves (the two snack racks of the snack
+ * shop, and the tall cabinet over two fields and the rack of the ticket
+ * office) and the table of the snack shop cannot - the empty grid on the
+ * page greys them out. None of them is named by a clue or
+ * a step; they are drawn as the book's plain shelf and table.
  *
  * The photo of the page is cut off at the left edge and at the fold, so some
  * of it is reconstructed from the (English) solution steps and not read off
@@ -152,29 +153,21 @@ export const THE_BUS_TERMINAL: Level = {
     "uuu.......",
     "...aa.....",
     "..uuu.....",
-    ".....hnnl.",
-    ".....hx.lh",
-    ".........n",
+    ".....hsss.",
+    ".....ht.sh",
+    ".........s",
     "......uuu.",
     ".....aa...",
   ],
   things: {
     a: "car",
     h: "chair",
-    l: "locker",
-    n: "fridge",
+    s: "shelf",
+    t: "table",
     u: "bus",
-    x: "counter",
   },
   extraThings: {
     bus: { name: "Bus", emoji: "\u{1F68C}", standable: true },
-    fridge: { name: "Snack-Kühlschrank", emoji: "\u{1F36B}", standable: false },
-    counter: { name: "Theke", emoji: "\u{1F9FE}", standable: false },
-    locker: {
-      name: "Schließfach",
-      emoji: "\u{1F5C4}\u{FE0F}",
-      standable: false,
-    },
   },
   pieces: [
     { at: { row: 0, col: 1 }, rows: 1, cols: 3 },

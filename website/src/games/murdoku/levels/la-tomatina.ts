@@ -150,7 +150,7 @@ function southEastOfTheAlleyway(c: Context): boolean {
         one.row < c.cell.row &&
         one.col < c.cell.col &&
         c.standable(one) &&
-        !c.is(one, "tomato") &&
+        !c.is(one, "tomatoSplat") &&
         c.areaOf(c.cell) !== "y",
     );
 }
@@ -173,7 +173,7 @@ function aloneWithAManOnABed(c: Context): boolean {
 
 /** How many people stood on a tomato splatter. */
 function onTomatoes(c: Context): number {
-  return c.people().filter((id) => standsOn(c, id, "tomato")).length;
+  return c.people().filter((id) => standsOn(c, id, "tomatoSplat")).length;
 }
 
 /** How many people stood in the area of somebody placed, or none if not placed. */
@@ -409,10 +409,14 @@ export const LA_TOMATINA: Level = {
     p: "plant",
     s: "shelf",
     t: "table",
-    x: "tomato",
+    x: "tomatoSplat",
   },
   extraThings: {
-    tomato: { name: "Tomatenfleck", emoji: "\u{1F345}", standable: true },
+    tomatoSplat: {
+      name: "Tomatenfleck",
+      emoji: "\u{1F345}",
+      standable: true,
+    },
   },
   pieces: [
     { at: { row: 2, col: 1 }, rows: 2, cols: 1 },
@@ -511,7 +515,7 @@ export const LA_TOMATINA: Level = {
       pronoun: "er",
       clue: {
         text: "Er war in der Gasse, aber nicht auf einem Tomatenfleck.",
-        ...all(inArea("y"), not(on("tomato"))),
+        ...all(inArea("y"), not(on("tomatoSplat"))),
       },
       colour: "#1e3a8a",
       face: "\u{1F9D4}\u{1F3FD}",

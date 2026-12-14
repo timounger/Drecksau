@@ -38,6 +38,8 @@ import type {
   Side,
   WallWindow,
 } from "@/games/murdoku/engine/types";
+import { TRAVEL_MACHINES, TravelMachine } from "./travel-machines";
+import { TRAVEL_THINGS, TravelThing } from "./travel-things";
 import { MURDOKU_TEXTS as T } from "@/games/murdoku/i18n/texts";
 
 /** One field, in units of the picture. */
@@ -4278,7 +4280,9 @@ export function DrawnThing({
       );
       break;
     default:
-      drawn = null;
+      drawn =
+        TravelThing({ thing, x, y, width, height }) ??
+        TravelMachine({ thing, x, y, width, height });
   }
   return drawn;
 }
@@ -4359,6 +4363,8 @@ export const DRAWN_THINGS: ReadonlySet<string> = new Set([
   "blood",
   "cannon",
   "raft",
+  ...TRAVEL_THINGS,
+  ...TRAVEL_MACHINES,
 ]);
 
 /* eslint-disable @typescript-eslint/no-magic-numbers -- proportions of a drawing, read off the picture */

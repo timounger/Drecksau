@@ -13,9 +13,10 @@
  *
  * The map is eleven by eleven. Each float covers two by four fields, and only
  * its rear half can be stood on, as the legend says: both floats face east,
- * so the west half is the rear ({@link FLOAT_REAR}). The tables, the counters,
- * the shelves, the trash cans and the palms cannot be stood on, as the empty
- * grid on the page greys them out; the chairs, the bed and the confetti can.
+ * so the west half is the rear ({@link FLOAT_REAR}). The tables (the two
+ * L-shaped ones in the bedroom and the food stall included), the shelves,
+ * the trash cans and the palms cannot be stood on, as the empty grid on the
+ * page greys them out; the chairs, the bed and the confetti can.
  */
 import {
   about,

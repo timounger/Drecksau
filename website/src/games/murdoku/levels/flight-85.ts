@@ -136,7 +136,9 @@ export const FLIGHT_85: Level = {
       name: "Angela",
       pronoun: "sie",
       clue: {
-        text: "Sie war die einzige Person in einer der Toiletten.",
+        // Worded after the book's errata: she was the only person in both
+        // toilets together - the other toilet was empty.
+        text: "Sie war die einzige Person in einer der Toiletten. Die andere Toilette war leer.",
         ...all(inArea("T", "U"), counting(onlyOneInTheToilets)),
       },
       colour: "#b91c1c",

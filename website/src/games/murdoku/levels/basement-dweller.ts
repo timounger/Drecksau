@@ -188,7 +188,9 @@ export const BASEMENT_DWELLER: Level = {
       name: "Ethan",
       pronoun: "er",
       clue: {
-        text: "Er war neben einem Fenster.",
+        // The book prints "neben einem Fenster"; its errata says that means
+        // the same as "vor einem Fenster", the wording of the other cases.
+        text: "Er war vor einem Fenster.",
         ...own((c) => byWindow(c.cell)),
         glow: (level) => cellsWhere(level, byWindow),
       },
