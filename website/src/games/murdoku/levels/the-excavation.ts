@@ -6,8 +6,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/14. Die Ausgrabung.jpeg`,
- * no solution sheet - the solver proves the solution is the only one).
- * Omnia is the victim; whoever was alone with her killed her.
+ * solution sheet `Lösungen 13-14.png` in the same folder - the solver proves
+ * the solution is the only one). Omnia is the victim; whoever was alone with
+ * her killed her.
  *
  * The map is eight by eight. The statues and the obelisk (the legend's two
  * things), the rocks, the crates and the table in the tent cannot be stood
@@ -195,27 +196,27 @@ export const THE_EXCAVATION: Level = {
   ],
   hints: [
     {
-      text: "Im Zelt sind genau zwei: Gamila und eine andere Frau. Chaima steht neben dem Obelisken auf Grabungsfeld 2, nicht im Zelt. Basim kann also auf keinem der beiden Zeltstühle sitzen - er sitzt in R7 C2.",
+      text: "Gamila war allein mit einer Frau im Zelt. Basim, ein Mann, kann also auf keinem der beiden Stühle im Zelt sitzen - er sitzt auf der Hauptgrabung in R7 C2.",
       place: { B: { row: 6, col: 1 } },
     },
     {
-      text: "Ebrahim war neben einer Kiste. Neben der Kiste in R6 C1 liegen auf der Hauptgrabung nur R7 C1 und R6 C2 - Basims Zeile und Spalte. Er steht also im Lager neben der anderen Kiste: R8 C3.",
+      text: "Das isoliert Ebrahim auf dem letzten Feld neben einer Kiste.",
       place: { E: { row: 7, col: 2 } },
     },
     {
-      text: "Gamila steht im Zelt, aber nicht in den Zeilen 7 und 8. Fatiha war südlich von ihr - das geht nur, wenn Gamila in Zeile 5 steht: R5 C7 (R5 C6 ist eine Statue). Fatiha steht dann in Zeile 6.",
-      place: { G: { row: 4, col: 6 } },
+      text: "Im Zelt bleiben nur drei Felder für Gamila und eine Frau. Damit beide Platz haben, muss eine in R5 C7 stehen und die andere in R6 C8. Fatiha ist südlich von Gamila, und R7 und R8 sind schon von Basim und Ebrahim belegt - Gamila kann also nicht in R6 sein. Sie steht in R5 C7, Fatiha in R6 C8.",
+      place: { G: { row: 4, col: 6 }, F: { row: 5, col: 7 } },
     },
     {
-      text: "Stünde Fatiha in R6 C4 auf der Hauptgrabung, wären die Zeilen 5 bis 8 vergeben und Gamila allein im Zelt. Fatiha ist die andere Frau im Zelt: R6 C8 (R6 C5 und R6 C6 sind der Tisch, C7 ist Gamilas Spalte).",
-      place: { F: { row: 5, col: 7 } },
+      text: "Das isoliert Chaima auf dem letzten Feld neben dem Obelisken.",
+      place: { C: { row: 2, col: 5 } },
     },
     {
-      text: "Neben dem Obelisken liegen R2 C7, R4 C7, R3 C6 und R3 C8 - frei ist nur R3 C6 für Chaima. Abdullah war neben einer Statue: Im Zelt ist kein Platz mehr, und die Statue auf Grabungsfeld 2 hat nur Felder in vergebenen Zeilen und Spalten. Bleibt R1 C1 auf Grabungsfeld 1.",
-      place: { C: { row: 2, col: 5 }, A: { row: 0, col: 0 } },
+      text: "Das isoliert Abdullah auf dem letzten Feld neben einer Statue.",
+      place: { A: { row: 0, col: 0 } },
     },
     {
-      text: "Frei sind noch die Zeilen 2 und 4 und die Spalten 4 und 5. Dawoud auf der Hauptgrabung steht in R4 C4 (R2 C4 ist ein Felsen). Für Omnia bleibt R2 C5 auf Grabungsfeld 2 - allein mit Chaima. Chaima ist die Mörderin!",
+      text: "Das isoliert Dawoud auf dem letzten Feld der Hauptgrabung, dann Omnia - allein mit Chaima auf Grabungsfeld 2. Chaima ist die Mörderin!",
       place: { D: { row: 3, col: 3 }, O: { row: 1, col: 4 } },
     },
   ],

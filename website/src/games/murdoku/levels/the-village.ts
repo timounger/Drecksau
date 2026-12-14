@@ -6,8 +6,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/20. Das Dorf.png`,
- * no solution sheet - the solver proves the solution is the only one).
- * Opio is the victim; whoever was alone with him killed him.
+ * solution sheet `Lösungen 19-20.png` in the same folder - the solver proves
+ * the solution is the only one). Opio is the victim; whoever was alone with
+ * him killed him.
  *
  * **Every grid is a map of its own**: one person per row and column of the
  * grid. The engine knows one map only, so the six grids are laid out corner
@@ -355,30 +356,34 @@ export const THE_VILLAGE: Level = {
   ],
   hints: [
     {
-      text: "Haus A mit dem Dorfplatz (R1 bis R4) ist voll: Wäre es leer, müssten die zehn Personen alle fünf übrigen Raster füllen - dann wäre nur eines leer. Also sind dort vier Personen und von den fünf kleinen Rastern genau drei voll.",
+      text: "Deo ist auf dem Dorfplatz, aber nicht neben einem Huhn - er kann nur in C1 sein. Der Rest von C1 in diesem Raster ist gesperrt.",
+      cross: [
+        { row: 0, col: 0 },
+        { row: 1, col: 0 },
+      ],
     },
     {
-      text: "Deo steht auf dem Dorfplatz, nicht neben einem Huhn: nur R3 C1 oder R4 C1. In C2 ist in Haus A und auf dem Dorfplatz nur R4 C2 frei - dort muss jemand stehen, also steht Deo in R3 C1. Die anderen beiden stehen in Haus A in R1 und R2, in C3 und C4.",
-      place: { D: { row: 2, col: 0 } },
-    },
-    {
-      text: "Godfrey war auf einem Bett neben einem Regal: Das Bett in Haus A liegt in Deos Spalte, an den Betten in Haus B und Haus D steht kein Regal, auch nicht an R15 C14 - es bleibt R14 C14 in Haus C. Catherine war mit ihm zusammen: Im vollen Haus C bleibt R15 C15, der Stuhl. Da nur eine Person auf einem Stuhl saß, bleiben die Stühle in R5 C6 und R12 C11 leer.",
+      text: "Das isoliert Godfrey auf dem letzten Bettfeld neben einem Regal: R14 C14 in Haus C. Das isoliert Catherine bei Godfrey in Haus C, auf dem Stuhl in R15 C15. Da sie auf einem Stuhl sitzt, sitzt laut der allgemeinen Regel sonst niemand auf einem Stuhl - die anderen Stühle sind gesperrt.",
       place: { G: { row: 13, col: 13 }, C: { row: 14, col: 14 } },
+      cross: [
+        { row: 4, col: 5 },
+        { row: 11, col: 10 },
+      ],
     },
     {
-      text: "Eseza war neben einem Regal und einem Tisch. Das gilt nur für R7 C6 im Laden (und den leeren Stuhl in R12 C11). Henry war mit ihr zusammen: Im Laden bleibt ihm R5 C7.",
+      text: "Das isoliert Eseza auf dem letzten Feld neben einem Tisch und einem Regal, im Laden (R7 C6). Das isoliert Henry im Laden bei Eseza (R5 C7).",
       place: { E: { row: 6, col: 5 }, H: { row: 4, col: 6 } },
     },
     {
-      text: "Illa war neben einem Tisch. Außer Esezas Feld und den leeren Stühlen liegt nur R1 C3 in Haus A neben einem Tisch - dort steht Illa.",
-      place: { I: { row: 0, col: 2 } },
+      text: "Das isoliert Illa auf dem letzten Feld neben einem Tisch, in Haus A (R1 C3). Damit bleibt in R3 nur R3 C1 frei, und da Deo in C1 ist, steht er dort.",
+      place: { I: { row: 0, col: 2 }, D: { row: 2, col: 0 } },
     },
     {
-      text: "Fred war mit einer Frau zusammen, die südlich von ihm war. In Haus A wäre Illa nördlich von ihm, auf dem Dorfplatz ist nur Deo. Fred füllt also das dritte kleine Raster mit Akello südlich von ihm, neben einem Kanister: In Haus B und Haus D liegt das südliche Feld an keinem Kanister, auf der Lichtung ist es R9 C8. Akello steht dort, Fred in R8 C9.",
+      text: "Fred muss mit der einzigen übrigen Frau, Akello, in einem Raster mit Platz für zwei Personen sein. (Mit Illa ist er nicht zusammen, denn sie könnte nicht südlich von ihm sein.) Nur in einem Bereich kann Akello neben einem Kanister und südlich von Fred sein: auf der Lichtung. Das isoliert Akello (R9 C8), dann Fred (R8 C9). Damit sind Haus B und Haus D leer.",
       place: { A: { row: 8, col: 7 }, F: { row: 7, col: 8 } },
     },
     {
-      text: "Bbosa war nicht in einem Haus: Er steht in R4 C2 auf dem Dorfplatz. Für Opio bleibt R2 C4 in Haus A - allein mit Illa. Illa ist die Mörderin!",
+      text: "Bbosa muss auf dem Dorfplatz in R4 sein, und zwar in C2, wo nur noch R4 frei ist: R4 C2. Das isoliert Opio - allein mit Illa in Haus A. Illa ist die Mörderin!",
       place: { B: { row: 3, col: 1 }, O: { row: 1, col: 3 } },
     },
   ],

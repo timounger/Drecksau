@@ -7,9 +7,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/22. Karneval!.jpg`,
- * the English edition's page, no solution sheet - the solver proves the
- * solution is the only one). Vânia is the victim; whoever was alone with her
- * killed her.
+ * the English edition's page, solution sheet `Lösungen 21-22.png` in the same
+ * folder - the solver proves the solution is the only one). Vânia is the
+ * victim; whoever was alone with her killed her.
  *
  * The map is eleven by eleven. Each float covers two by four fields, and only
  * its rear half can be stood on, as the legend says: both floats face east,
@@ -313,27 +313,36 @@ export const CARNIVAL: Level = {
   ],
   hints: [
     {
-      text: "Gabriel liegt auf dem Bett in Zeile 1. Neben einem Regal bleiben Bernardo damit R2 C5 und R3 C11. In R3 C11 nähme er Ivo die letzte Spalte - Bernardo steht in R2 C5.",
+      text: "Gabriel ist auf dem Bett in R1 - der Rest von R1 ist gesperrt. Ivo ist in C11, also kann sonst niemand in dieser Spalte sein. Damit bleibt für Bernardo nur ein Feld neben einem Regal: R2 C5.",
       place: { B: { row: 1, col: 4 } },
     },
     {
-      text: "Cláudio saß auf einem Stuhl. In freien Zeilen und Spalten bleiben R3 C1, R10 C1 und R10 C3. Die beiden letzten liegen am Imbissstand, wo Ariana allein war - Cláudio sitzt in R3 C1. Für Ariana bleibt R10 C3.",
+      text: "Ariana ist allein am Imbissstand, also sitzt Cláudio nicht in diesem Bereich. Das isoliert Cláudio auf dem einzigen anderen freien Stuhl (R3 C1), und das isoliert Ariana.",
       place: { C: { row: 2, col: 0 }, A: { row: 9, col: 2 } },
     },
     {
-      text: "Helena war am Souvenirstand: Zeile 10 ist vergeben, R9 C11 ist Ivos Spalte - sie steht in R9 C8. Judite steht auf einer hinteren Festwagenhälfte, Florinda nordwestlich von ihr. Das geht nur mit Judite in R5 C7 und Florinda in Zeile 4.",
-      place: { H: { row: 8, col: 7 }, J: { row: 4, col: 6 } },
+      text: "Das isoliert Helena am Souvenirstand. (Sie kann nicht in C11 sein, dort ist Ivo.)",
+      place: { H: { row: 8, col: 7 } },
     },
     {
-      text: "Dalva war auf Konfetti. Frei sind nur noch R6 C11 und R8 C10 - R6 C11 ist Ivos Spalte. Dalva steht in R8 C10, Gabriel damit in R1 C9.",
-      place: { D: { row: 7, col: 9 }, G: { row: 0, col: 8 } },
+      text: "Das isoliert Dalva auf dem letzten Konfettifeld, das nicht in C11 liegt (und das Konfettifeld in C11 ist gesperrt).",
+      place: { D: { row: 7, col: 9 } },
+      cross: [{ row: 5, col: 10 }],
     },
     {
-      text: "Estevão war neben einem Mülleimer. In freien Zeilen und Spalten bleibt nur R11 C2. Florinda steht damit in R4 C4.",
-      place: { E: { row: 10, col: 1 }, F: { row: 3, col: 3 } },
+      text: "Das isoliert Gabriel auf dem Bett.",
+      place: { G: { row: 0, col: 8 } },
     },
     {
-      text: "Frei sind die Zeilen 6 und 7 und die Spalten 6 und 11. R6 C11 ist Konfetti und gehört Dalva allein, also steht Ivo in R7 C11. Für Vânia bleibt R6 C6 auf dem Boulevard - allein mit Judite. Judite ist die Mörderin!",
+      text: "Judite ist auf einem Festwagen in C2 oder C7. Damit Florinda nordwestlich von Judite ist, kann Florinda nur in R4 C4 sein, mit Judite in R5 C7.",
+      place: { F: { row: 3, col: 3 }, J: { row: 4, col: 6 } },
+    },
+    {
+      text: "Das isoliert Estevão auf dem letzten Feld neben einem Mülleimer.",
+      place: { E: { row: 10, col: 1 } },
+    },
+    {
+      text: "Das isoliert Ivo auf dem letzten Feld in C11, dann Vânia - allein mit Judite auf dem Boulevard. Judite ist die Mörderin!",
       place: { I: { row: 6, col: 10 }, V: { row: 5, col: 5 } },
     },
   ],

@@ -6,8 +6,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/4. Die Schafweide.png`,
- * no solution sheet - the solved grid and the culprit are pencilled in on
- * the photographed page, and the solver proves it is the only solution).
+ * solution sheet `Lösungen 4-6.png` in the same folder - the solver proves the
+ * solution is the only one).
  * Oriini is the victim; whoever was alone with her killed her.
  *
  * The map is six by six. The bed and the chair can be stood on; the sheep,

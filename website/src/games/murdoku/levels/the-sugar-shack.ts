@@ -7,8 +7,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/46. Die Zuckerhütte.jpg`,
- * the English edition's page, no solution sheet - the solver proves the
- * solution is the only one). Vivianne is the victim; whoever was alone with
+ * the English edition's page, solution sheet `Lösungen 45-46.png` in the
+ * same folder - the solver proves the solution is the only one). Vivianne is the victim; whoever was alone with
  * her killed her.
  *
  * The map is ten by ten. The trees, the woodpiles, the evaporator (over two
@@ -250,28 +250,44 @@ export const THE_SUGAR_SHACK: Level = {
   ],
   hints: [
     {
-      text: "Fabrice saß auf einem Pferd: R2 C7, R3 C7 oder R6 C9. Säße er in Spalte 7, bliebe Charles neben einem Holzstapel nur R3 C10 oder R4 C9 (die Pfützen gehören Élodie allein). Dann wären mit Ian die Spalten 9 und 10 voll, Amélie müsste nach R4 C3 - Charles also nach R3 C10, Fabrice nach R2 C7, und Ian fände keinen Platz mehr. Fabrice sitzt in R6 C9.",
-      place: { F: { row: 5, col: 8 } },
+      text: "Dany ist auf einem Teppich. Die einzigen zwei Teppiche liegen in R9 und in C10 - sperre das Kreuzungsfeld R9 C10.",
     },
     {
-      text: "Ian war im Siederaum: R1 C10 oder R2 C9 - Spalte 9 gehört Fabrice, also R1 C10. Am Toffeestand ist kein Platz mehr: Amélie steht neben dem Regal in der Küche, R4 C3.",
-      place: { I: { row: 0, col: 9 }, A: { row: 3, col: 2 } },
+      text: "Amélie ist neben einem Regal: Sie kann nur in R4 C3 oder R10 C9 sein. Sperre die Kreuzungsfelder R4 C9 und R10 C3.",
     },
     {
-      text: "Charles war neben einem Holzstapel: R3 C10, R4 C9 und R6 C7 liegen in vergebenen Zeilen oder Spalten. Er steht in R10 C7 im Hof. Dany bleibt nur der Teppich im Speisesaal, und R9 C3 ist Amélies Spalte: R9 C2.",
-      place: { C: { row: 9, col: 6 }, D: { row: 8, col: 1 } },
+      text: "Charles ist neben einem Holzstapel, aber laut Élodie nicht in einer Schlammpfütze und laut Fabrice nicht auf einem Pferd. Es bleiben drei Felder: R3 C10, R6 C7 und R10 C7. Sperre das Kreuzungsfeld R3 C7.",
     },
     {
-      text: "Élodie war in einer Schlammpfütze: R2 C3 ist Amélies Spalte, R6 C5 Fabrices Zeile - sie steht in R5 C6. Hélène war neben einem Baum: In freien Zeilen und Spalten bleibt nur R2 C4.",
-      place: { E: { row: 4, col: 5 }, H: { row: 1, col: 3 } },
+      text: "Für Fabrice bleiben zwei Pferde: R2 C7 und R6 C9. Sperre die Kreuzungsfelder R2 C9 und R6 C7.",
     },
     {
-      text: "Frei sind die Zeilen 3, 7 und 8 und die Spalten 1, 5 und 8. Benoît war neben einem Tisch: R7 C1 oder R7 C5. Ginette sitzt damit nicht in Zeile 7, sondern in R3 C5 - und Benoît in R7 C1.",
-      place: { G: { row: 2, col: 4 }, B: { row: 6, col: 0 } },
+      text: "Das isoliert Ian auf dem letzten Feld im Siederaum.",
+      place: { I: { row: 0, col: 9 } },
     },
     {
-      text: "Für Vivianne bleibt R8 C8 im Hof - allein mit Charles. Charles ist der Mörder!",
-      place: { V: { row: 7, col: 7 } },
+      text: "Das isoliert Charles auf dem letzten freien Feld neben einem Holzstapel. Damit bleibt Fabrice nur das letzte Pferd und Amélie das letzte Feld neben einem Regal.",
+      place: {
+        C: { row: 9, col: 6 },
+        F: { row: 5, col: 8 },
+        A: { row: 3, col: 2 },
+      },
+    },
+    {
+      text: "Das isoliert Dany auf dem letzten Teppichfeld, dann Élodie auf der letzten Schlammpfütze, dann Hélène auf dem letzten Feld neben einem Baum.",
+      place: {
+        D: { row: 8, col: 1 },
+        E: { row: 4, col: 5 },
+        H: { row: 1, col: 3 },
+      },
+    },
+    {
+      text: "Benoît ist neben einem Tisch und muss in R7 sein (in C1 oder C5). Das isoliert Ginette auf dem letzten anderen Stuhl, dann Benoît, dann Vivianne - allein im Hof mit Charles. Charles ist der Mörder!",
+      place: {
+        G: { row: 2, col: 4 },
+        B: { row: 6, col: 0 },
+        V: { row: 7, col: 7 },
+      },
     },
   ],
   solution: {

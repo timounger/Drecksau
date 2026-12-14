@@ -7,7 +7,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/61. Das PC-Bang.png`,
- * no solution sheet - the solver proves the solution is the only one).
+ * solution sheet `Lösung 61.png` in the same folder - the solver proves the
+ * solution is the only one).
  * Ogre is the victim; whoever was alone with Ogre killed Ogre.
  *
  * The pawns are the nine gamertags. The page shows nine portraits, A to I,
@@ -279,23 +280,30 @@ export const THE_PC_BANG: Level = {
   ],
   hints: [
     {
-      text: "Wraith war neben einem Regal: R2 C8 ist ein Teppich (dort darf nur Proxyrax stehen), also R2 C9, R8 C9 oder R9 C8. Im Server müsste Lingrush das andere Server-Feld nehmen - dann wären R8, R9, C8 und C9 belegt, und Ydra fände neben keinem Mülleimer (R3 C8, R8 C3, R9 C2) Platz. Wraith steht also in R2 C9, und Lingrush ist allein mit ihm bei den Snacks, in Zeile 1.",
+      text: "Porträt B und Porträt E sind die einzigen mit Hoodie - sie sind Jeejee und Wraith, in irgendeiner Reihenfolge. Damit ist Porträt G, die einzige andere Person mit Kopfhörern, Proxyrax. Die übrigen Gamertags können zu mehreren Porträts gehören: Rageqt zu C oder I, Lingrush zu A, C, D oder I, Sixpool zu A, C, H oder I, Massmuta zu D oder F, Ydra zu A oder C - und Ogre zu jedem, der noch nicht zugeordnet ist.",
+    },
+    {
+      text: "Lingrush ist mit Wraith zusammen, und Wraith ist neben einem Regal. Die beiden sind also bei den Snacks oder im Server, den einzigen Bereichen mit Regalen. Im Server würden sie alle Felder neben einem Mülleimer sperren, und für Ydra bliebe kein Platz - also sind sie bei den Snacks. Wraith ist laut Proxyrax nicht auf einem Teppich - das isoliert Wraith auf R2 C9. Lingrush ist in R1 C5 oder R1 C6 - sperre den Rest von R1.",
       place: { W: { row: 1, col: 8 } },
     },
     {
-      text: "Die Teppiche bei den Snacks liegen in Zeile 2 - Proxyrax steht auf dem Teppich in R7 im Gaming-Bereich. Massmuta war drei Zeilen südlich und eine Spalte westlich von jemandem mit Kopfhörern: Von Zeile 7 aus geht das nicht, und Jeejee (Hoodie, also vielleicht Porträt B) müsste in Zeile 1 oder 2 stehen - beide sind belegt. Also trägt Wraith die Kopfhörer (Porträt B), und Massmuta sitzt in R5 C8. Jeejee bleibt im Eingang nur R4 C1.",
-      place: { M: { row: 4, col: 7 }, J: { row: 3, col: 0 } },
+      text: "Damit steht Proxyrax (G) in R7 auf dem Teppich - sperre den Rest von R7.",
     },
     {
-      text: "In Zeile 9 kann man nur auf R9 C2 und R9 C8 stehen; C8 ist Massmutas Spalte, also steht dort jemand in R9 C2. In Spalte 7 sind alle freien Felder im Turnierraum. Ydra kann nicht dorthin (kein Mülleimer in Reichweite), Rageqt auch nicht (dort sitzt nur Massmuta, auf einem Stuhl). Also steht Sixpool oder Ogre in Spalte 7.",
+      text: "Massmuta ist drei Zeilen südlich und eine Spalte westlich von jemandem mit Kopfhörern. Das kann nicht Proxyrax (G) sein, R7 liegt zu weit südlich. Gemeint ist also die andere Person mit Kopfhörern, Porträt B - Jeejee oder Wraith. Jeejee ist im Eingang, in R4 C1, R5 C1 oder R5 C2. Von dort aus kann Massmuta nirgends drei Zeilen südlich und eine Spalte westlich stehen (C1 liegt zu weit westlich, und in R8 C1 steht eine Pflanze) - Jeejee ist nicht B. Damit ist Jeejee Porträt E und Wraith Porträt B, und Massmuta steht drei Zeilen südlich und eine Spalte westlich von Wraith, in R5 C8.",
+      place: { M: { row: 4, col: 7 } },
     },
     {
-      text: "Rageqt war mit jemandem mit Halskette (Porträt F oder I), der nicht auf einem Stuhl saß. Massmuta sitzt; Ogre kann es nicht sein - beide wären allein, aber im Gaming-Bereich steht Proxyrax, und im Waschraum sind nur R8 C3 und R9 C2 frei, wo auch Ydra hin muss. Also ist es Sixpool, im selben Bereich wie Rageqt und nicht im Turnierraum. In Spalte 7 bleibt Ogre - allein im Turnierraum mit Massmuta.",
+      text: "Das isoliert Jeejee (E) auf dem letzten Feld im Eingang. Ydra ist neben dem Mülleimer im Waschraum, in R8 C3 oder R9 C2.",
+      place: { J: { row: 3, col: 0 } },
     },
     {
-      text: "Rageqt und Sixpool waren im Gaming-Bereich (im Waschraum ist neben Ydra kein Platz für zwei). Sixpool sitzt nicht: frei bleibt in Zeile 3, 6 oder 8 nur R3 C6. Dann sitzt Lingrush in R1 C5, Proxyrax steht in R7 C4, Rageqt sitzt in R6 C3, Ydra in R9 C2 und Ogre steht in R8 C7. Wer wer ist: Ydra A, Wraith B, Rageqt C, Lingrush D, Jeejee E, Massmuta F, Proxyrax G, Ogre H, Sixpool I. Massmuta ist der Mörder!",
+      text: "Rageqt ist mit jemandem zusammen, der nicht sitzt - also nicht mit Massmuta im Turnierraum. Ydra ist A oder C, beide ohne Halskette, also ist Rageqt nicht mit Ydra im Waschraum. Der einzige andere freie Bereich mit Platz für zwei ist der Gaming-Bereich - dort ist Rageqt. Proxyrax (G) steht dort auf dem Teppich, trägt aber keine Halskette, also ist noch eine dritte Person dort. Sie sitzt nicht auf einem Stuhl, also steht sie in R3 C6. Wer ist das? Nach allen bisher Platzierten kann es nur Sixpool oder Ogre sein - das Opfer ist aber nicht in einem Bereich mit drei Personen, also ist es Sixpool. Nur F und I tragen eine Halskette, Sixpool trägt keine Kappe - Sixpool ist I. Damit ist Rageqt C (die letzte Person mit gefärbten Haaren), Ydra A (die letzte Person mit Brille), Lingrush D (die letzte Person ohne Bart), Massmuta F (die letzte Person mit Kappe) und Ogre H.",
+      place: { S: { row: 2, col: 5 } },
+    },
+    {
+      text: "Sixpool (I) isoliert Lingrush (D) auf R1 C5, dann Proxyrax (G) auf dem letzten Teppichfeld, dann Rageqt (C) auf dem letzten Feld im Gaming-Bereich, dann Ydra (A) auf dem letzten Feld neben einem Mülleimer, dann Ogre (H), das Opfer, auf dem letzten freien Feld - allein im Turnierraum mit Massmuta (F). Massmuta ist der Mörder!",
       place: {
-        S: { row: 2, col: 5 },
         L: { row: 0, col: 4 },
         P: { row: 6, col: 3 },
         R: { row: 5, col: 2 },

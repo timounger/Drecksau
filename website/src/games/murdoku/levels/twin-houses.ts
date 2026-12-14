@@ -7,7 +7,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/75. Zwillingshäuser.png`,
- * no solution sheet - the solver proves the solution is the only one).
+ * solution sheet `Lösung 75.png` in the same folder - the solver proves the
+ * solution is the only one).
  * Otylia is the victim; whoever was alone with her killed her.
  *
  * **Every house is a grid of its own**: five by five, one person per row and
@@ -282,22 +283,26 @@ export const TWIN_HOUSES: Level = {
   ],
   hints: [
     {
-      text: "Haus A liegt in R1-R5 und C1-C5, Haus B in R6-R10 und C6-C10; jedes Haus hat eine Person pro Zeile und Spalte. Filip ist in Haus B. Damit in Haus A mehr Männer sind, darf von Andrzej, Grzegorz, Hubi und Ignacy höchstens einer in Haus B sein.",
+      text: "Haus A liegt in R1-R5 und C1-C5, Haus B in R6-R10 und C6-C10. Bogna und Hubi sind im selben Haus, Bogna im Garten und Hubi auf einem Stuhl. In ihrem Haus kann niemand außer Bogna die Ecke oben rechts besetzen, denn wer dort steht, sperrt jedes Feld des Gartens. Ebenso kann niemand die Ecke unten links besetzen, denn wer dort steht, sperrt alle Stühle. Elżbieta ist in einer Ecke ihres Hauses, also nicht im selben Haus wie Bogna und Hubi. Elżbieta ist in Haus A - also sind Bogna und Hubi in Haus B.",
     },
     {
-      text: "Elżbieta war in einer Ecke von Haus A: R1 C1 ist eine Pflanze, R5 C5 ein Tisch - also R1 C5 oder R5 C1. In R1 C5 fände Bogna im Garten von Haus A keinen Platz (R1 C4 liegt in Zeile 1, R3 C5 in Spalte 5); in R5 C1 fände Hubi keinen Stuhl (R2 C1 in Spalte 1, R5 C2 und R5 C3 in Zeile 5). Bogna und Hubi sind also zusammen in Haus B - Hubi ist dort der eine Mann neben Filip, und Andrzej, Grzegorz und Ignacy sind in Haus A.",
+      text: "Es gibt fünf Männer, zwei davon sind sicher in Haus B: Filip (laut seinem Hinweis) und Hubi (laut Schritt 1). Laut der allgemeinen Regel müssen die anderen drei Männer - Andrzej, Grzegorz und Ignacy - alle in Haus A sein.",
     },
     {
-      text: "In Haus A liegt Andrzej auf einem Bett in Spalte 3. Ignacy ist im Schlafzimmer, nicht auf dem Bett: R2 C4, R4 C3 oder R4 C4 - ohne Spalte 3 bleibt Spalte 4. Grzegorz in der Küche (R4 C5 oder R5 C4) steht also in R4 C5. Dann steht Ignacy in R2 C4, Andrzej liegt in R3 C3 und Elżbieta steht in R5 C1.",
+      text: "Andrzej ist auf dem Bett in Haus A - sperre den Rest von C3 (und das Bett in Haus B). Damit ist Ignacy im Schlafzimmer von Haus A in C4, und das isoliert Grzegorz auf dem letzten Feld der Küche von Haus A. Das isoliert Elżbieta in der letzten freien Ecke von Haus A und Ignacy auf R2 C4, dann Andrzej auf R3 C3. Sperre das Feld an Ignacys Position in Haus B, R7 C9.",
       place: {
         G: { row: 3, col: 4 },
+        E: { row: 4, col: 0 },
         I: { row: 1, col: 3 },
         A: { row: 2, col: 2 },
-        E: { row: 4, col: 0 },
       },
     },
     {
-      text: "In Haus A bleibt nur R1 C2 - dort ist kein Fernseher daneben, also ist Celinka in Haus B. In Zeile 7 von Haus B ist R7 C7 ein Tisch, R7 C8 ein Bett (nur Andrzej), R7 C9 das Feld an Ignacys Position (frei) und R7 C10 sind Blumen: Jemand sitzt in R7 C6. Celinka neben dem Fernseher in R9 C6 steht also in R9 C7 (R8 C6 und R10 C6 liegen in Spalte 6). Filip, nicht in einer Ecke, kann nach R8 C7, R9 C7, R10 C7 oder R6 C9 - ohne Spalte 7 bleibt R6 C9. Bogna im Garten steht in R8 C10.",
+      text: "In Haus B ist in der zweiten Zeile nur ein Feld frei: R7 C6. Dort kann nicht Celinka sein (kein Fernseher daneben), nicht Dorota (kein Tisch daneben), nicht Filip (eine Ecke) und nicht Otylia (sie kann nicht allein sein) - also nur Hubi. Sperre den Rest von C6.",
+      place: { H: { row: 6, col: 5 } },
+    },
+    {
+      text: "Das isoliert Celinka auf dem letzten Feld neben einem Fernseher. Das isoliert Filip auf dem letzten freien Feld von Haus B, das keine Ecke seines Bereichs ist. Das isoliert Bogna im Garten von Haus B.",
       place: {
         C: { row: 8, col: 6 },
         F: { row: 5, col: 8 },
@@ -305,12 +310,8 @@ export const TWIN_HOUSES: Level = {
       },
     },
     {
-      text: "In Haus B bleiben R7 C6 und R10 C8 für Hubi und eine Frau. Dorota hat dort keinen Tisch neben sich - sie steht in Haus A in R1 C2, neben dem Tisch. Die Frau ist Otylia. Allein im Badezimmer hätte sie niemanden bei sich, also sitzt sie in R10 C8 im Wohnzimmer, allein mit Celinka, und Hubi in R7 C6. Celinka ist die Mörderin!",
-      place: {
-        D: { row: 0, col: 1 },
-        H: { row: 6, col: 5 },
-        O: { row: 9, col: 7 },
-      },
+      text: "Das isoliert Dorota auf dem letzten Feld neben einem Tisch: R1 C2 in Haus A. Das isoliert Otylia auf dem letzten Feld beider Häuser: R10 C8 in Haus B - allein im Wohnzimmer mit Celinka. Celinka ist die Mörderin!",
+      place: { D: { row: 0, col: 1 }, O: { row: 9, col: 7 } },
     },
   ],
   solution: {

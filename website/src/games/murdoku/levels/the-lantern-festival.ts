@@ -7,8 +7,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/63. Das Laternenfest.jpg`,
- * the English edition's page, no solution sheet - the solver proves the
- * solution is the only one). Wangshu is the victim; whoever was alone with
+ * the English edition's page, solution sheet `Lösungen 62-63.png` in the
+ * same folder - the solver proves the solution is the only one). Wangshu is the victim; whoever was alone with
  * him killed him.
  *
  * The map is ten by ten. The lanterns, the flowers, the tables and the
@@ -341,32 +341,32 @@ export const THE_LANTERN_FESTIVAL: Level = {
   prune: atMostOneEach,
   hints: [
     {
-      text: "Genau eine Person saß auf einem Stuhl, Hong zwei Zeilen südlich von ihr und Enlai eine Zeile südlich und eine Spalte westlich von Hong. Der Stuhl in R9 C10 fällt also weg - Hong stünde in Zeile 11. Wer die übrigen Stühle durchprobiert, landet jedes Mal in einer Sackgasse, außer mit Baozhai neben den Blumen der Gasse: Sie sitzt in R2 C4, sonst sitzt niemand.",
-      place: { B: { row: 1, col: 3 } },
+      text: "Guangming ist nicht allein, und alle in seinem Bereich (auch er selbst) sind neben einer Laterne. Auf dem zentralen Platz kann er nicht sein, denn dort ist An Yue in einem Drachenkostüm, und keines der beiden Drachenkostüme ist neben einer Laterne. Auf der Bühne kann er auch nicht mit jemandem sein, denn zusammen würden sie beide Drachenkostüme sperren. In der Gasse und im Garten kann höchstens eine Person neben einer Laterne sein. Guangming kann also nur bei den Laternenrätseln sein - sperre dort jedes Feld, das nicht neben einer Laterne liegt.",
     },
     {
-      text: "Hong steht damit in Zeile 4, Enlai diagonal südwestlich in Zeile 5. Möglich sind nur R4 C2 mit R5 C1 und R4 C9 mit R5 C8. Mit Hong in R4 C2 müssten Dofung nach R6 C3, An Yue nach R7 C5 und Cuifen auf einen Teppich in Zeile 3 - und der Rest geht nicht mehr auf. Hong steht in R4 C9, Enlai in R5 C8.",
+      text: "Laut Hong sitzt genau eine Person auf einem Stuhl. Dieser Stuhl kann nicht R4 C10 sein, sonst wären Hong (zwei Zeilen südlich) und Enlai (eine Zeile südlich von Hong) in R6 und R7 und würden beide Drachenkostüme sperren. Er kann auch nicht in R9 sein, dann stünde Hong außerhalb des Rasters. Die zwei übrigen Felder in C10 sind Teppichfelder, dort kann nur Cuifen sein. Sperre alle anderen Teppichfelder.",
+    },
+    {
+      text: "An Yue und Cuifen belegen R6 und R7, in irgendeiner Reihenfolge - sperre in diesen Zeilen alle Felder außer dem Teppich und den Drachenkostümen. Damit ist Dofung in C1, am Mondkuchenstand oder am Teestand. Das isoliert die Person auf dem Stuhl in R2 C4, und Hong ist zwei Zeilen südlich in R4. In R4 gibt es nur ein Feld, von dem aus eine Zeile südlich und eine Spalte westlich ein Feld frei ist. Das isoliert Hong auf R4 C9 und Enlai auf R5 C8.",
       place: { H: { row: 3, col: 8 }, E: { row: 4, col: 7 } },
     },
     {
-      text: "Für Cuifen bleiben die Teppiche R1 C2, R3 C7, R6 C10 und R7 C10; nur R6 C10 auf der Bühne führt zum Ziel. In Zeile 6 hat An Yue dann kein Drachenkostüm mehr: Sie steht in R7 C5 auf dem zentralen Platz.",
-      place: { C: { row: 5, col: 9 }, A: { row: 6, col: 4 } },
-    },
-    {
-      text: "Guangming war nicht allein, und alle in seinem Bereich standen neben einer Laterne. Auf dem zentralen Platz steht An Yue, und sie ist neben keiner Laterne. Im Garten ist nur R9 C7 neben einer Laterne - Feifei stünde dort ohne. Bleiben die Laternenrätsel, wo Hong und Enlai beide neben einer Laterne stehen: R3 C6.",
-      place: { G: { row: 2, col: 5 } },
-    },
-    {
-      text: "Frei sind die Zeilen 1, 8, 9 und 10 und die Spalten 1, 2, 3 und 7. Feifei steht im Garten in R9 C7, Dofung am Teestand in R8 C1. Jing war neben keiner Laterne: R1 C2 ist ein Teppich (Cuifens), R10 C2 liegt neben der Laterne in R10 C3 - sie steht in R1 C3.",
+      text: "Das isoliert Guangming auf dem letzten Feld bei den Laternenrätseln, dann Dofung am Teestand in R8 C1 und Feifei auf dem letzten Feld im Garten, dann An Yue auf dem letzten Feld eines Drachenkostüms, dann Cuifen auf dem Teppich der Bühne.",
       place: {
-        F: { row: 8, col: 6 },
+        G: { row: 2, col: 5 },
         D: { row: 7, col: 0 },
-        J: { row: 0, col: 2 },
+        F: { row: 8, col: 6 },
+        A: { row: 6, col: 4 },
+        C: { row: 5, col: 9 },
       },
     },
     {
-      text: "Für Wangshu bleibt R10 C2 auf dem zentralen Platz - allein mit An Yue. An Yue ist die Mörderin!",
-      place: { W: { row: 9, col: 1 } },
+      text: "Das isoliert Jing auf dem letzten Feld, das nicht neben einer Laterne liegt, dann Baozhai auf dem Stuhl (dem letzten Feld neben Blumen), dann Wangshu - allein auf dem zentralen Platz mit An Yue. An Yue ist die Mörderin!",
+      place: {
+        J: { row: 0, col: 2 },
+        B: { row: 1, col: 3 },
+        W: { row: 9, col: 1 },
+      },
     },
   ],
   solution: {

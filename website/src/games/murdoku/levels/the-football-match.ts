@@ -6,8 +6,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/27. Das Fußballspiel.webp`,
- * no solution sheet - the solver proves the solution is the only one).
- * Odair is the victim; whoever was alone with him killed him.
+ * solution sheet `Lösungen 27-28.png` in the same folder - the solver proves
+ * the solution is the only one). Odair is the victim; whoever was alone with
+ * him killed him.
  *
  * The map is ten by ten. The street lamps (the legend's thing) and the bins
  * cannot be stood on, as the empty grid on the page greys them out; the
@@ -282,18 +283,22 @@ export const THE_FOOTBALL_MATCH: Level = {
   ],
   hints: [
     {
-      text: "Das Spielfeld hat fünf Zeilen (3 bis 7), und fünf Figuren müssen darauf: der Ball, Eduardo, Guilherme, Ismael - und Diogo, denn alle Pfützen liegen auf dem Feld. In der Westhälfte und im Westtor sind Eduardo und Guilherme allein, also steht Diogo in einer der Pfützen in Zeile 5. Alle anderen stehen neben dem Spielfeld.",
+      text: "Heloísa war auf der Nordtribüne mit jemandem neben einer Laterne - mehr als zwei Personen passen in die zwei Zeilen nicht. Dort gibt es kein Feld, auf dem Frederico sowohl neben einem Mülleimer als auch neben einer Laterne sein kann, also kann Frederico nur in R8 C9 sein.",
+      place: { F: { row: 7, col: 8 } },
     },
     {
-      text: "Ismael steht im Osttor eine Zeile nördlich des Balls. Zeile 5 gehört Diogo, also steht Ismael in Zeile 6 und der Ball in Zeile 7. Guilherme bleibt im Westtor nur Zeile 4 - und die Pfütze dort gehört nicht ihm: R4 C2.",
+      text: "Guilherme und Eduardo sind allein im Westtor bzw. in der Westhälfte. Diogo in einer Schlammpfütze kann also nur im Osttor oder in der Osthälfte sein. In jedem Fall ist er in R5.",
+    },
+    {
+      text: "Ismael ist im Osttor und eine Zeile nördlich des Balls. Er muss also in R6 sein, mit dem Ball in R7. Das isoliert Ismael.",
+      place: { I: { row: 5, col: 9 } },
+    },
+    {
+      text: "Das isoliert Guilherme (laut Diogos Hinweis nicht in einer Schlammpfütze) in R4 C2.",
       place: { G: { row: 3, col: 1 } },
     },
     {
-      text: "Auf der Nordtribüne ist Heloísa mit genau einer Person, die neben einer Laterne steht. Frederico stünde dort neben dem Mülleimer in R2 C7 oder R2 C9 - neben keiner Laterne. Er steht also auf der Südtribüne: R8 C9. Ismael damit in R6 C10.",
-      place: { F: { row: 7, col: 8 }, I: { row: 5, col: 9 } },
-    },
-    {
-      text: "Heloísa sitzt nicht auf einem Stuhl. In freien Spalten bleibt ihr nur R1 C6. Diogo steht damit in R5 C8, der Ball in R7 C7 - und Catarina zwei Spalten westlich davon in Spalte 5.",
+      text: "Das isoliert Heloísa auf dem letzten Feld ohne Stuhl auf der Nordtribüne. Das isoliert Diogo, dann den Ball.",
       place: {
         H: { row: 0, col: 5 },
         D: { row: 4, col: 7 },
@@ -301,11 +306,11 @@ export const THE_FOOTBALL_MATCH: Level = {
       },
     },
     {
-      text: "Eduardo steht allein in der Westhälfte in Zeile 3, ohne Pfütze und nicht in Catarinas Spalte 5: R3 C1. Alice war in einem Auto - in den freien Spalten bleibt nur R9 C4.",
+      text: "Catarina ist zwei Spalten westlich des Balls, also in C5. Das isoliert Eduardo (laut Diogos Hinweis auch nicht in einer Schlammpfütze) auf dem letzten Feld der Westhälfte. Das isoliert Alice auf dem letzten Autofeld, das nicht in C5 liegt.",
       place: { E: { row: 2, col: 0 }, A: { row: 8, col: 3 } },
     },
     {
-      text: "Heloísas Begleitung auf der Nordtribüne steht neben einer Laterne in Zeile 2: Das ist Catarina in R2 C5. Für Odair bleibt R10 C3 auf dem Parkplatz - allein mit Alice. Alice ist die Mörderin!",
+      text: "Die Person bei Heloísa, die neben einer Laterne ist, muss in R2 C5 sein - also Catarina. Das isoliert Odair - allein mit Alice auf dem Parkplatz. Alice ist die Mörderin!",
       place: { C: { row: 1, col: 4 }, O: { row: 9, col: 2 } },
     },
   ],

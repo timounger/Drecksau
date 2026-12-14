@@ -77,6 +77,17 @@ import { THE_FOOTBALL_MATCH } from "../levels/the-football-match";
 import { THE_VILLAGE } from "../levels/the-village";
 import { CARNIVAL } from "../levels/carnival";
 import { MACHU_PICCHU } from "../levels/machu-picchu";
+import { THE_OBSERVATORY } from "../levels/the-observatory";
+import { LA_VECINDAD } from "../levels/la-vecindad";
+import { SHARK_ALARM } from "../levels/shark-alarm";
+import { THE_DRIVE_IN_CINEMA } from "../levels/the-drive-in-cinema";
+import { GREYMOUTH_LIGHTHOUSE } from "../levels/greymouth-lighthouse";
+import { THE_BLUE_CITY } from "../levels/the-blue-city";
+import { THE_BUS_TERMINAL } from "../levels/the-bus-terminal";
+import { GORILLA_POACHERS } from "../levels/gorilla-poachers";
+import { THE_DESERT_RALLY } from "../levels/the-desert-rally";
+import { THE_RESEARCH_STATION } from "../levels/the-research-station";
+import { THE_ROCKET_LAUNCH } from "../levels/the-rocket-launch";
 import { THE_SUGAR_SHACK } from "../levels/the-sugar-shack";
 import { THE_CROSSING } from "../levels/the-crossing";
 import { THE_PC_BANG } from "../levels/the-pc-bang";
@@ -300,6 +311,17 @@ export const LEVELS: readonly Level[] = [
   THE_VILLAGE,
   CARNIVAL,
   MACHU_PICCHU,
+  THE_OBSERVATORY,
+  LA_VECINDAD,
+  SHARK_ALARM,
+  THE_DRIVE_IN_CINEMA,
+  GREYMOUTH_LIGHTHOUSE,
+  THE_BLUE_CITY,
+  THE_BUS_TERMINAL,
+  GORILLA_POACHERS,
+  THE_DESERT_RALLY,
+  THE_RESEARCH_STATION,
+  THE_ROCKET_LAUNCH,
   THE_SUGAR_SHACK,
   THE_CROSSING,
   THE_PC_BANG,

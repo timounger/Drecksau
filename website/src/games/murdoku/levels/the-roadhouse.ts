@@ -6,8 +6,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/3. Das Roadhouse.png`,
- * no solution sheet - the solved grid and the culprit are pencilled in on
- * the photographed page, and the solver proves it is the only solution).
+ * solution sheet `Lösungen 1-3.png` in the same folder - the solver proves the
+ * solution is the only one).
  * Ossie is the victim; whoever was alone with him killed him.
  *
  * The map is six by six. The cars can be sat in; the shelves, the counter,

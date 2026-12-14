@@ -6,8 +6,9 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/19. Die Oase.png`,
- * no solution sheet - the solver proves the solution is the only one).
- * Ousmane is the victim; whoever was alone with him killed him.
+ * solution sheet `Lösungen 19-20.png` in the same folder - the solver proves
+ * the solution is the only one). Ousmane is the victim; whoever was alone
+ * with him killed him.
  *
  * The map is nine by nine with its corners missing. The camels (the
  * legend's only thing) and the chairs can be stood on; the palms and the
@@ -237,30 +238,35 @@ export const THE_OASIS: Level = {
   ],
   hints: [
     {
-      text: "Hinane war mit Chaâbane zusammen, also nicht in der Oase - dort gibt es kein Kamel. Emini auch nicht: Alle Palmen stehen außerhalb der Oase. Gouma war also mit Dassin und Farha in der Oase.",
+      text: "Ahmed sitzt auf einem Stuhl. Gouma ist in der Oase, und Ahmed ist nördlich von ihr - er kann also nicht weiter südlich als R6 sein. Das isoliert Ahmed in R5 C9.",
+      place: { A: { row: 4, col: 8 } },
     },
     {
-      text: "Dassin steht in der Oase genau fünf Zeilen südlich von Hinane, also in R6 oder R7 - Hinane in R1 oder R2. Neben Chaâbane steht Hinane nicht in der Vegetation (nordwestlich vom Kamel in R2 C4 gibt es kein Feld), sondern in der Wüste: Dort bleibt in R1 und R2 nur R2 C2. Dassin steht damit in R7.",
+      text: "Farha ist in C3, also ist Chaâbane nicht auf dem Kamel in dieser Spalte. Es bleiben zwei freie Kamele: R2 C4 und R8 C7. Hinane ist nordwestlich von Chaâbane - in R2 C4 hätte sie kein freies Feld nordwestlich von ihm. Also ist Chaâbane in R8 C7.",
+      place: { C: { row: 7, col: 6 } },
+    },
+    {
+      text: "Bashir ist südlich von Chaâbane und sitzt auf einem Stuhl. Das isoliert Bashir in R9 C1.",
+      place: { B: { row: 8, col: 0 } },
+    },
+    {
+      text: "Hinane ist nordwestlich von Chaâbane und im selben Bereich. Farha ist in C3, also kann Hinane nur in C2 sein. Dassin ist fünf Zeilen südlich von Hinane. Da Chaâbane und Bashir R8 und R9 belegen, kann Hinane nur in R2 C2 sein, mit Dassin in R7.",
       place: { H: { row: 1, col: 1 } },
     },
     {
-      text: "Chaâbane sitzt auf einem Kamel in der Wüste südöstlich von Hinane: R7 C3 ist Dassins Zeile, also R8 C7. Bashir saß südlich davon auf einem Stuhl - nur R9 C1.",
-      place: { C: { row: 7, col: 6 }, B: { row: 8, col: 0 } },
+      text: "Das isoliert Emini auf dem letzten freien Feld neben einem Baum (und nicht in C3, wo Farha ist).",
+      place: { E: { row: 0, col: 4 } },
     },
     {
-      text: "Ahmed saß auf einem Stuhl nördlich von Gouma, die in der Oase steht. R7 C2 und R8 C2 liegen in Dassins und Chaâbanes Zeile - Ahmed sitzt in R5 C9. Gouma steht südlich von ihm in der Oase, nicht in Dassins R7: also in R6. Farha in der dritten Spalte der Oase bleibt nur R4 C3.",
-      place: { A: { row: 4, col: 8 }, F: { row: 3, col: 2 } },
-    },
-    {
-      text: "Emini war neben einem Baum. Neben den Palmen liegen im selben Bereich R1 C5, R1 C7, R2 C6, R2 C2, R3 C3 und R8 C4. Frei ist nur noch R1 C5 (C7 ist Chaâbanes Spalte). Dassin steht damit in R7 C6, Gouma in R6 C4.",
+      text: "Die beiden Frauen mit Gouma in der Oase können nur Dassin (in R7) und Farha (in C3) sein. Das isoliert Farha in R4 C3 und Dassin in R7 C6, dann Gouma auf dem letzten Oasenfeld südlich von Ahmed.",
       place: {
-        E: { row: 0, col: 4 },
+        F: { row: 3, col: 2 },
         D: { row: 6, col: 5 },
         G: { row: 5, col: 3 },
       },
     },
     {
-      text: "Für Ousmane bleibt R3 C8 in der Vegetation - allein mit Emini. Emini ist die Mörderin!",
+      text: "Das isoliert Ousmane - allein mit Emini in der Vegetation. Emini ist die Mörderin!",
       place: { O: { row: 2, col: 7 } },
     },
   ],

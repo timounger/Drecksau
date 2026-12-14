@@ -6,7 +6,8 @@
  * @remarks
  * After the case of Murdoku by Manuel Garand
  * (`game_instructions/Murdoku/Murdoku 3 - Auf Weltreise/59. Die Kreuzung.png`,
- * no solution sheet - the solver proves the solution is the only one).
+ * solution sheet `Lösungen 59-60.png` in the same folder - the solver proves
+ * the solution is the only one).
  * Owais is the victim; whoever was alone with him killed him.
  *
  * The map is ten by ten. Every car covers two fields. The cars on the
@@ -249,33 +250,33 @@ export const THE_CROSSING: Level = {
   ],
   hints: [
     {
-      text: "Die Zeilen 5 und 6 gehören ganz zum Boulevard - dort sind also mindestens zwei Personen, und Ishrat, die allein war, war nicht auf dem Boulevard. Im Restaurant war immer Furqan (nur dort gibt es Pflanzen), im Kirana-Laden Haroon. Ishrat war also im Copyshop, auf der Straße oder im Chai-Dhaba.",
+      text: "Alle Pflanzen stehen im Restaurant, also muss Furqan dort sein. Ishrat ist allein und südöstlich von Arsalan, der auf einem Motorroller ist. In welchem Bereich kann Ishrat sein? Restaurant und Kirana-Laden sind besetzt (von Furqan und Haroon). Im Copyshop liegt kein Feld südöstlich eines Motorrollers. Wäre Ishrat auf der Straße, müsste auch Arsalan auf der Straße sein. Und auf dem Boulevard muss mindestens eine Person sein, denn Arsalan ist auf einem Motorroller und Chandni und Durdana sind in Autos - nur zwei der drei passen auf die Straße. Ishrat kann also nur allein im Chai-Dhaba sein, wo nur ein Feld südöstlich eines Motorrollers liegt. Das isoliert Ishrat auf R8 C3 und Arsalan auf R5 C2, dem einzigen Motorroller nordwestlich davon.",
+      place: { I: { row: 7, col: 2 }, A: { row: 4, col: 1 } },
     },
     {
-      text: "Ishrat war südöstlich von Arsalans Motorroller. Südöstlich von R5 C6, R6 C7, R6 C9 und R8 C10 liegen nur Boulevard und Kirana-Laden; südöstlich von R1 C6 nur Restaurant, Boulevard und Kirana-Laden, südöstlich von R2 C5 dazu nur die Straße, wo Arsalan selbst wäre. Also stand Arsalan in R5 C2, und Ishrat steht im Chai-Dhaba in R8 C3 (R7 C3 ist ein Tisch).",
-      place: { A: { row: 4, col: 1 }, I: { row: 7, col: 2 } },
-    },
-    {
-      text: "Bilal war neben einem Fernseher. Im Chai-Dhaba war Ishrat allein, und auf einem Stuhl saß nur Gulnaz. Im Copyshop bleiben R1 C2, R1 C3, R2 C3, R3 C3 und R4 C4 - C2 ist Arsalans, C3 Ishrats Spalte. Bilal steht in R4 C4.",
+      text: "Das isoliert Bilal, der laut Gulnaz nicht auf einem Stuhl sitzt, auf dem letzten freien Feld neben einem Fernseher.",
       place: { B: { row: 3, col: 3 } },
     },
     {
-      text: "Haroon war neben dem Tisch in R8 C4/C5: C4 ist Bilals Spalte, R8 Ishrats Zeile - er steht in C5, in R7 oder R9. Damit bleiben Durdana nur die Rücksitze R2 C6 und R9 C10, und Chandni die Vordersitze R3 C6, R6 C6, R9 C9 und R10 C10.",
+      text: "Haroon muss in C5 sein, auf einem der letzten Felder neben dem Tisch im Kirana-Laden - sperre den Rest von C5. Furqan, der laut Gulnaz auch nicht auf einem Stuhl sitzt, ist auf einem der letzten zwei freien Felder neben einer Pflanze: R1 C8 oder R3 C9. Sperre die Kreuzungsfelder R1 C9 und R3 C8, beide mit Stühlen. Für Gulnaz bleiben zwei freie Stühle, beide in R2 - sperre den Rest von R2.",
     },
     {
-      text: "In Zeile 6 kann nur Chandni (R6 C6) oder Owais stehen. Wäre es Owais, wäre er auf dem Boulevard allein mit Arsalan - Chandni und Durdana müssten dann in R3 C6 und R2 C6 sitzen, beide in Spalte 6. Also sitzt Chandni in R6 C6, Durdana in R9 C10, und Haroon steht in R7 C5.",
+      text: "Das isoliert Durdana auf dem letzten Rücksitz eines Autos. Damit stehen Gulnaz und Haroon fest.",
       place: {
-        C: { row: 5, col: 5 },
         D: { row: 8, col: 9 },
+        G: { row: 1, col: 6 },
         H: { row: 6, col: 4 },
       },
     },
     {
-      text: "Frei sind die Zeilen 1, 2, 3 und 10 und die Spalten 1, 7, 8 und 9. Eshal kann nur noch nach R1 C1 oder R10 C7. In R10 C7 müsste Owais Spalte 1 in R1 C1 nehmen, und Furqan und Gulnaz fänden in den Zeilen 2 und 3 keine zwei Felder. Also steht Eshal in R1 C1, Furqan in R3 C9, Gulnaz sitzt in R2 C7 - und Owais steht in R10 C8 im Kirana-Laden, allein mit Haroon. Haroon ist der Mörder!",
+      text: "Damit sitzt Chandni vorn in einem Auto, in R3 C6 oder R6 C6 - sperre den Rest von C6.",
+    },
+    {
+      text: "Das isoliert Eshal auf dem letzten Feld neben einem Regal, dann Furqan, dann Chandni, dann Owais - allein im Kirana-Laden mit Haroon. Haroon ist der Mörder!",
       place: {
         E: { row: 0, col: 0 },
         F: { row: 2, col: 8 },
-        G: { row: 1, col: 6 },
+        C: { row: 5, col: 5 },
         O: { row: 9, col: 7 },
       },
     },
