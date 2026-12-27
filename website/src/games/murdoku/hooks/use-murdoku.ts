@@ -29,6 +29,12 @@ import {
 import type { Cell, Level, Placement } from "@/games/murdoku/engine/types";
 import { readStored, storageKey, writeStored } from "@/lib/storage/local-store";
 import {
+  caseAddress,
+  caseFromAddress,
+  listAddress,
+  seriesOf,
+} from "@/games/murdoku/hooks/murdoku-address";
+import {
   recordGameFinished,
   recordGameStarted,
   recordPlayTime,
@@ -197,6 +203,7 @@ function caseIn(state: unknown): string | null {
  */
 export function useMurdoku(): MurdokuApi {
   const [stored, setStored] = useState<Stored>({ solved: [], open: {} });
+  const [loaded, setLoaded] = useState(false);
   const [level, setLevel] = useState<Level | null>(null);
   const [board, setBoard] = useState<Board>(EMPTY_BOARD);
   const [history, setHistory] = useState<readonly Board[]>([]);
@@ -248,6 +255,7 @@ export function useMurdoku(): MurdokuApi {
     if (read !== null) {
       setStored(read);
     }
+    setLoaded(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -393,15 +401,45 @@ export function useMurdoku(): MurdokuApi {
     (id: string) => {
       const state: unknown = window.history.state;
       if (caseIn(state) === null) {
-        window.history.pushState({ ...asRecord(state), [CASE_KEY]: id }, "");
+        window.history.pushState(
+          { ...asRecord(state), [CASE_KEY]: id },
+          "",
+          caseAddress(id),
+        );
       } else {
         // The next case takes the place of the last one, not a new step.
-        window.history.replaceState({ ...asRecord(state), [CASE_KEY]: id }, "");
+        window.history.replaceState(
+          { ...asRecord(state), [CASE_KEY]: id },
+          "",
+          caseAddress(id),
+        );
       }
       show(id);
     },
     [show],
   );
+
+  // **A link straight to a case.** Opened once the progress is read, so a
+  // case begun here goes on where it was left rather than starting afresh.
+  // The list of its collection is put in front of it in the history, so the
+  // way back leads there - just as if it had been opened from the list. A
+  // case that does not exist opens nothing: the list is shown instead.
+  const linked = useRef(false);
+  useEffect(() => {
+    const asked = loaded && !linked.current ? caseFromAddress() : null;
+    if (loaded) {
+      linked.current = true;
+    }
+    if (asked !== null) {
+      const state = asRecord(window.history.state);
+      window.history.replaceState(
+        { ...state, [CASE_KEY]: undefined },
+        "",
+        listAddress(seriesOf(asked)),
+      );
+      open(asked.id);
+    }
+  }, [loaded, open]);
 
   const toList = useCallback(() => {
     if (caseIn(window.history.state) === null) {

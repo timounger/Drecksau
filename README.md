@@ -81,6 +81,7 @@ npm run dev     # http://localhost:3000
 | `npm run format`    | Prettier                              |
 | `npm run typecheck` | TypeScript ohne Emit                  |
 | `npm run docs`      | API-Doku via TypeDoc nach `docs/api/` |
+| `npm run og-images` | Link-Vorschaubilder neu zeichnen      |
 
 ## Aufbau
 
@@ -605,6 +606,8 @@ Spiel reicht:
    Spielkomponente rendert.
 4. Ein Cover-Bild als `assets/logo.webp` ablegen und in
    [game-logos.ts](website/src/games/game-logos.ts) eintragen.
+5. `npm run og-images` ausfuehren, damit das Spiel ein eigenes
+   [Link-Vorschaubild](#link-vorschau) bekommt.
 
 Uebersicht, Statistik-Seite, Zuruecksetzen und Versionierung funktionieren dann
 ohne weitere Aenderung - sie iterieren ueber die Registry. Dasselbe gilt fuer
@@ -716,6 +719,35 @@ einzutragen. Zum Aendern einfach die Datei ersetzen.
 `apple-icon.png`. Liegt eine davon daneben, wird sie **zusaetzlich** verlinkt,
 und moderne Browser bevorzugen dann das SVG - das `favicon.ico` erscheint nicht
 mehr. Also entweder `favicon.ico` **oder** die `icon.*`-Variante verwenden.
+
+## Link-Vorschau
+
+Wird ein Link zur Seite in WhatsApp, Signal, Discord, Facebook oder X geteilt,
+zeigt die Vorschau ein Bild, einen Titel und eine Zeile Text. **Jedes Spiel hat
+dafuer ein eigenes Bild**: Logo, Name und Tagline vor dem unscharf gezogenen
+Logo. Es liegt als `opengraph-image.jpg` im Routen-Ordner des Spiels
+(z. B. [website/src/app/murdoku/](website/src/app/murdoku/)), und Next.js
+verlinkt es automatisch - fuer die Spielseite **und alle Unterseiten** wie
+`/online`, `/statistik` oder `/einstellungen`. Die Startseite bekommt das
+[Social-Preview-Bild](.github/social-preview.png) des Repos. Titel und Text
+kommen aus dem `metadata`-Export der jeweiligen Seite.
+
+Die Bilder zeichnet [scripts/og-images.ts](website/scripts/og-images.ts)
+(`npm run og-images`); sie sind **committet**, nicht im Build erzeugt, weil der
+Text in den Schriften des zeichnenden Rechners gesetzt wird und der CI-Runner
+andere hat. Nach einem neuen Spiel oder einem geaenderten Namen, Logo oder
+Tagline also einmal neu zeichnen.
+
+Weil eine Vorschau die volle Adresse des Bildes braucht, setzt
+[layout.tsx](website/src/app/layout.tsx) `metadataBase` auf
+`https://timounger.github.io` (abweichend per `NEXT_PUBLIC_SITE_ORIGIN`); den
+Unterpfad `/Drecksau` haengt Next.js selbst an. `images` darf in keinem
+`openGraph`-Eintrag einer Seite stehen - das wuerde das Bild aus dem Ordner
+ueberschreiben.
+
+Messenger merken sich eine Vorschau oft tagelang. Nach einer Aenderung zeigt
+der [Facebook-Debugger](https://developers.facebook.com/tools/debug/) die
+neue Fassung und leert dabei auch den Zwischenspeicher.
 
 ## Selbstspiel ueber die ganze Sammlung
 

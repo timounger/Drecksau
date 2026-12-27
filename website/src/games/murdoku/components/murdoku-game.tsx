@@ -40,6 +40,12 @@ import {
   DrawnThing,
 } from "@/games/murdoku/components/case-map";
 import {
+  caseFromAddress,
+  listAddress,
+  seriesFromAddress,
+  type SeriesChoice,
+} from "@/games/murdoku/hooks/murdoku-address";
+import {
   useMurdoku,
   type Check,
   type MurdokuApi,
@@ -248,14 +254,35 @@ function loadChoices(): ListChoices | null {
 }
 
 /**
+ * The list's choices to start with: those saved in this browser, unless the
+ * address asks for a collection of its own.
+ *
+ * @returns the choices, or null when neither says anything
+ * @remarks
+ * A link to a collection shows that collection from its start - every
+ * difficulty, no search - whatever was chosen here last time. A word in the
+ * address that is no collection is passed over, and the list opens as it
+ * would without one.
+ */
+function loadListChoices(): ListChoices | null {
+  const saved = loadChoices();
+  const asked = seriesFromAddress();
+  return asked === null
+    ? saved
+    : {
+        ...(saved ?? LIST_MEMORY.current),
+        series: asked,
+        filter: "all",
+        query: "",
+      };
+}
+
+/**
  * Keeps where the list is scrolled to, as a case is opened from it.
  */
 function keepScroll(): void {
   LIST_MEMORY.current = { ...LIST_MEMORY.current, scroll: window.scrollY };
 }
-
-/** What the series chips choose: one book, or the cases from no book. */
-type SeriesChoice = Series | "none";
 
 /**
  * Whether a case belongs to what the series chips chose.
@@ -296,7 +323,8 @@ const STEP_BUTTON =
  * @param memory - the choices to start with, kept from the last visit
  * @param keep - where to keep the choices for the next visit
  * @param load - the choices saved in this browser, read once the page is up
- * @returns the filter controls and the cases to show
+ * @returns the filter controls, the cases to show, the collection chosen and
+ *   whether that is still the default
  */
 export function useCaseFilter(
   solved: ReadonlySet<string> | null,
@@ -306,6 +334,9 @@ export function useCaseFilter(
 ): {
   readonly controls: ReactElement;
   readonly shown: readonly Level[];
+  readonly series: SeriesChoice;
+  /** Whether the saved choices have been read - before, it is the defaults. */
+  readonly settled: boolean;
 } {
   const [filter, setFilter] = useState<Difficulty | "all">(
     memory?.filter ?? "all",
@@ -315,6 +346,7 @@ export function useCaseFilter(
   );
   const [query, setQuery] = useState(memory?.query ?? "");
   const [hideSolved, setHideSolved] = useState(memory?.hideSolved ?? false);
+  const [settled, setSettled] = useState(false);
   // What was chosen is kept for the next time the list is shown.
   // The saved choices only after the first drawing: the page the server sent
   // knows nothing of this browser.
@@ -327,6 +359,7 @@ export function useCaseFilter(
       setQuery(saved.query);
       setHideSolved(saved.hideSolved);
     }
+    setSettled(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
   // A change by hand is kept - only then, so the saved choices are never
@@ -475,16 +508,31 @@ export function useCaseFilter(
       )}
     </>
   );
-  return { controls, shown };
+  return { controls, shown, series, settled };
 }
 
 function CaseList({ game }: { readonly game: MurdokuApi }): ReactElement {
-  const { controls, shown } = useCaseFilter(
+  const { controls, shown, series, settled } = useCaseFilter(
     game.solved,
     LIST_MEMORY.current,
     keepChoices,
-    loadChoices,
+    loadListChoices,
   );
+  // The address names the collection on show, so it can be passed on as a
+  // link. Replaced rather than pushed: a click on a chip is no step back.
+  // Not before the choices are read, or the default would overwrite the
+  // collection the address asks for; and not while it still names a case -
+  // the list is up only for a moment then, until that case is opened (see
+  // useMurdoku).
+  useEffect(() => {
+    if (settled && caseFromAddress() === null) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        listAddress(series),
+      );
+    }
+  }, [series, settled]);
   // Back to where the list was left, once it is drawn.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() =>

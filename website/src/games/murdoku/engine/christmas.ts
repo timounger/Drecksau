@@ -119,7 +119,11 @@ export const CHRISTMAS_THINGS: Readonly<Record<string, ThingDef>> = {
   },
   coatStand: { name: "Garderobe", emoji: "\u{1F9E5}", standable: false },
   breadOven: { name: "Brotofen", emoji: "\u{1F525}", standable: false },
-  snowPile: { name: "Schneehaufen", emoji: "\u{2744}\u{FE0F}", standable: false },
+  snowPile: {
+    name: "Schneehaufen",
+    emoji: "\u{2744}\u{FE0F}",
+    standable: false,
+  },
   snowman: { name: "Schneemann", emoji: "\u{26C4}", standable: false },
   cocoaStand: { name: "Kakaostand", emoji: "\u{2615}", standable: false },
   carousel: { name: "Karussell", emoji: "\u{1F3A0}", standable: false },

@@ -28,12 +28,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/**
+ * Where the site is reachable from outside, for links in previews.
+ *
+ * @remarks
+ * A link preview needs the address of its picture in full, with host and all;
+ * Next.js builds it from this plus the picture's own path. The host is GitHub
+ * Pages unless `NEXT_PUBLIC_SITE_ORIGIN` says otherwise, e.g. for a domain of
+ * its own. The sub path is added by Next.js itself (see ../../next.config.ts).
+ */
+const SITE_ORIGIN =
+  process.env.NEXT_PUBLIC_SITE_ORIGIN ?? "https://timounger.github.io";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "Spielesammlung",
     template: "%s - Spielesammlung",
   },
-  description: "Eine kleine Sammlung von Spielen.",
+  description:
+    "Browser-Spiele: Karten, Würfel, Rätsel und Action - allein gegen den Computer oder online mit Freunden. Kostenlos, ohne Anmeldung.",
+  // **The picture comes from the folder, not from here.** Every game folder
+  // has its own `opengraph-image.jpg` (scripts/og-images.ts draws them), and
+  // naming `images` here would override all of them. Title and text are
+  // left out as well, so each page's own are used.
+  openGraph: {
+    type: "website",
+    siteName: "Spielesammlung",
+    locale: "de_DE",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

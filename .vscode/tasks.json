@@ -1,159 +1,177 @@
 {
+  // Aufruf: Terminal > Task ausführen ... (oder Strg+Umschalt+B zum Starten)
   "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}/website" },
   "windows": {
     "options": {
-      "shell": {
-        "executable": "cmd.exe",
-        "args": ["/d", "/c"]
-      }
+      "cwd": "${workspaceFolder}/website",
+      // PowerShell sperrt npm auf manchen Rechnern.
+      "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
     }
   },
+  "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
   "tasks": [
     {
-      "label": "Website: Dev-Server starten",
+      "label": "Starten",
+      "detail": "Dev-Server im eigenen Fenster auf http://localhost:3000 und Browser öffnen (beendet einen alten Server auf Port 3000)",
+      "icon": { "id": "play" },
       "type": "process",
       "command": "${workspaceFolder}/start.bat",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
       "problemMatcher": [],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      }
+      "group": { "kind": "build", "isDefault": true }
     },
     {
-      "label": "Website: Dev-Server starten (clean)",
+      "label": "Starten (Cache leeren)",
+      "detail": "Wie Starten, löscht vorher den .next-Cache - hilft bei seltsamer Darstellung",
+      "icon": { "id": "debug-restart" },
       "type": "process",
       "command": "${workspaceFolder}/start.bat",
       "args": ["clean"],
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
       "problemMatcher": []
     },
     {
-      "label": "Website: Code formatieren",
+      "label": "Alles prüfen (vor dem Push)",
+      "detail": "Lint, Format, Typen und Tests wie in der CI - stoppt beim ersten Fehler",
+      "icon": { "id": "checklist" },
       "type": "shell",
-      "command": "npm run format",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": []
+      "command": "npm run lint && npm run format:check && npm run typecheck && npm run test",
+      "problemMatcher": [
+        "$eslint-stylish",
+        {
+          "base": "$tsc",
+          "fileLocation": ["relative", "${workspaceFolder}/website"]
+        }
+      ],
+      "group": { "kind": "test", "isDefault": true }
     },
     {
-      "label": "Website: Format prüfen",
+      "label": "Tests",
+      "detail": "Alle Unit-Tests einmal (vitest)",
+      "icon": { "id": "beaker" },
       "type": "shell",
-      "command": "npm run format:check",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
+      "command": "npm run test",
       "problemMatcher": [],
       "group": "test"
     },
     {
-      "label": "Website: Lint (ESLint)",
+      "label": "Tests bei jeder Änderung",
+      "detail": "Läuft weiter und testet nach jedem Speichern",
+      "icon": { "id": "eye" },
       "type": "shell",
-      "command": "npm run lint",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": ["$eslint-stylish"],
+      "command": "npm run test:watch",
+      "isBackground": true,
+      "problemMatcher": [],
       "group": "test"
     },
     {
-      "label": "Website: Lint + Fix (ESLint)",
+      "label": "Typen prüfen",
+      "detail": "TypeScript ohne Ausgabe (next typegen + tsc)",
+      "icon": { "id": "symbol-class" },
       "type": "shell",
-      "command": "npm run lint:fix",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
+      "command": "npm run typecheck",
+      "problemMatcher": {
+        "base": "$tsc",
+        "fileLocation": ["relative", "${workspaceFolder}/website"]
       },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
-      "problemMatcher": ["$eslint-stylish"]
+      "group": "test"
     },
     {
-      "label": "Website: Pakete prüfen (outdated)",
+      "label": "Lint",
+      "detail": "ESLint über das ganze Projekt, Fehler landen unter Probleme",
+      "icon": { "id": "search" },
       "type": "shell",
-      "command": "npm run deps:check",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
+      "command": "npm run lint",
+      "problemMatcher": "$eslint-stylish",
+      "group": "test"
+    },
+    {
+      "label": "Format prüfen",
+      "detail": "Prettier im Prüfmodus - ändert nichts",
+      "icon": { "id": "list-flat" },
+      "type": "shell",
+      "command": "npm run format:check",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Code aufräumen",
+      "detail": "Formatiert alles und behebt, was ESLint selbst beheben kann",
+      "icon": { "id": "wand" },
+      "type": "shell",
+      "command": "npm run format && npm run lint:fix",
+      "problemMatcher": "$eslint-stylish"
+    },
+    {
+      "label": "Murdoku: alle Fälle prüfen",
+      "detail": "Jeder Fall hat genau eine Lösung, und zwar die vom Lösungsblatt",
+      "icon": { "id": "law" },
+      "type": "shell",
+      "command": "npm run murdoku",
       "problemMatcher": []
     },
     {
-      "label": "Website: Pakete aktualisieren (sicher)",
+      "label": "Murdoku: offenen Fall prüfen",
+      "detail": "Prüft nur die gerade geöffnete Level-Datei - auch wenn sie noch nicht eingetragen ist",
+      "icon": { "id": "file-code" },
       "type": "shell",
-      "command": "npm run deps:update",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
+      "command": "npm run murdoku -- \"${file}\"",
       "problemMatcher": []
     },
     {
-      "label": "Website: Pakete aktualisieren (Major / Breaking)",
+      "label": "Murdle: alle Fälle prüfen",
+      "detail": "Jeder Fall hat genau eine Lösung, und zwar die gespeicherte",
+      "icon": { "id": "question" },
       "type": "shell",
-      "command": "npm run deps:upgrade",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
+      "command": "npm run murdle",
       "problemMatcher": []
     },
     {
-      "label": "Website: API-Doku generieren (TypeDoc)",
+      "label": "Webseite bauen",
+      "detail": "Fertige statische Seite nach website/out, wie auf GitHub Pages",
+      "icon": { "id": "globe" },
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "API-Doku erzeugen",
+      "detail": "TypeDoc aus den JSDoc-Kommentaren nach website/docs/api",
+      "icon": { "id": "book" },
       "type": "shell",
       "command": "npm run docs",
-      "options": {
-        "cwd": "${workspaceFolder}/website"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "dedicated",
-        "clear": true
-      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pakete installieren",
+      "detail": "npm install, nach dem Klonen oder wenn sich package.json geändert hat",
+      "icon": { "id": "cloud-download" },
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Veraltete Pakete anzeigen",
+      "detail": "Zeigt nur an, ändert nichts",
+      "icon": { "id": "versions" },
+      "type": "shell",
+      "command": "npm run deps:check",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pakete aktualisieren (sicher)",
+      "detail": "npm update - nur Versionen, die package.json schon erlaubt",
+      "icon": { "id": "arrow-up" },
+      "type": "shell",
+      "command": "npm run deps:update",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pakete aktualisieren (Major, kann brechen)",
+      "detail": "Hebt alle Pakete auf die neueste Hauptversion - danach unbedingt Alles prüfen",
+      "icon": { "id": "warning", "color": "terminal.ansiYellow" },
+      "type": "shell",
+      "command": "npm run deps:upgrade",
       "problemMatcher": []
     }
   ]

@@ -73,6 +73,25 @@ Dokumentation, was dafür nötig war (falls das Projekt je neu aufgesetzt wird):
 
 5. **Web-App** registrieren und die Config nach
    [firebase-config.ts](firebase-config.ts) übernehmen.
+6. **API-Schlüssel auf die eigenen Seiten beschränken** (eingerichtet am
+   27.12.2026): In der
+   [Google Cloud Console](https://console.cloud.google.com/apis/credentials?project=drecksau-95ab4)
+   unter APIs & Dienste → Anmeldedaten den "Browser key (auto created by
+   Firebase)" öffnen, bei **Anwendungseinschränkungen** "Websites" wählen und
+   diese Adressen eintragen:
+
+   ```text
+   https://timounger.github.io/*
+   https://drecksau-95ab4.firebaseapp.com/*
+   http://localhost/*
+   http://localhost:*/*
+   ```
+
+   Die **API-Einschränkungen** bleiben auf "Schlüssel nicht einschränken" -
+   fehlt dort eine API, die Firebase braucht, bricht der Online-Modus ohne
+   klare Fehlermeldung ab. Läuft die Seite je unter einer anderen Adresse
+   (eigene Domain, anderer Port als `localhost`), muss sie hier dazu, sonst
+   scheitert die anonyme Anmeldung mit "Permission denied".
 
 ### Config ist kein Geheimnis
 
@@ -81,6 +100,10 @@ Absicherung läuft über die Regeln aus Schritt 4, nicht über Geheimhaltung.
 Deshalb ist sie committet. Wer für einen lokalen Build auf ein Wegwerf-Projekt
 zeigen will, kann jeden Wert per `NEXT_PUBLIC_FIREBASE_*`-Umgebungsvariable
 überschreiben (siehe [firebase-config.ts](firebase-config.ts)).
+
+Die Adressbeschränkung aus Schritt 6 ist nur eine zusätzliche Hürde: Sie hält
+fremde Webseiten davon ab, den Schlüssel mitzubenutzen, aber wer die Herkunft
+einer Anfrage fälscht, kommt trotzdem durch.
 
 ## Automatische Spielsuche und „wie viele online"
 

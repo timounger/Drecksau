@@ -93,7 +93,10 @@ export const CHRISTMAS_GRANDPARENTS: Level = {
       text: "Ich war in der dritten Spalte. Ich war nicht mit Tom zusammen.",
       ...all(column(3), apart("T")),
     }),
-    figure("H", { text: "Ich saß in einem Schaukelstuhl.", ...on("rockingChair") }),
+    figure("H", {
+      text: "Ich saß in einem Schaukelstuhl.",
+      ...on("rockingChair"),
+    }),
     figure("T", { text: "Ich war im Auto.", ...on("car") }),
     santa(),
   ],

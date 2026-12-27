@@ -105,6 +105,20 @@ haben nur die Online-Rätsel.
 - Filter, Suche und "Gelöste ausblenden" bleiben im Browser gespeichert
   (`drecksau-app/murdoku/list`). Zurück aus einem Fall - auch mit der Zurück-Taste
   des Browsers - steht die Liste wie verlassen, an derselben Stelle.
+- **Jede Reihe und jeder Fall hat eine eigene Adresse** zum Teilen
+  ([hooks/murdoku-address.ts](hooks/murdoku-address.ts)):
+  `/murdoku/?reihe=weltreise` öffnet die Liste mit dieser Reihe,
+  `/murdoku/?fall=the-spa-resort` direkt den Fall (mit der Fall-`id`). Die
+  Wörter der Reihen: `original`, `zeitreise`, `weltreise`, `beyond-the-grave`,
+  `familie`, `online-raetsel`, `wettbewerb`, `waudoku`, `weihnachten`,
+  `weitere`. Die Adresszeile folgt der Auswahl von selbst, man kann sie also
+  einfach kopieren. Ein Abfrageteil statt eines eigenen Pfads, weil GitHub Pages
+  für einen nicht gebauten Pfad nur die 404-Seite kennt - so landet jede
+  Adresse auf der Murdoku-Seite, und eine unbekannte Reihe oder ein unbekannter
+  Fall zeigt einfach die Liste wie ohne Link (die zuletzt gewählte Reihe, beim
+  ersten Besuch das Original). Ein verlinkter Fall wird erst nach dem Lesen des
+  Spielstands geöffnet, damit ein angefangener Fall weitergeht; die Zurück-Taste
+  führt von ihm in die Liste seiner Reihe.
 - Im Fall führen ← → neben "Zurück zur Levelübersicht" zum vorigen und
   nächsten Fall derselben Reihe, in derselben Reihenfolge wie die Liste.
 - **Die Vorschauen werden erst gezeichnet, wenn ihre Karte in die Nähe des

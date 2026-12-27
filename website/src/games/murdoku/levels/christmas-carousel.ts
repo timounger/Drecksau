@@ -118,7 +118,10 @@ export const CHRISTMAS_CAROUSEL: Level = {
       text: "Ich war in der letzten Spalte und mit Jojo zusammen.",
       ...all(column(8), together("J")),
     }),
-    figure("G", { text: "Ich war neben dem Kakaostand.", ...beside("cocoaStand") }),
+    figure("G", {
+      text: "Ich war neben dem Kakaostand.",
+      ...beside("cocoaStand"),
+    }),
     figure("H", {
       text: "Ich war in einer geraden Spalte. In meinem Bereich war kein Tisch.",
       ...own((c) => c.cell.col % 2 === 1 && noTableInArea(c)),
@@ -133,7 +136,9 @@ export const CHRISTMAS_CAROUSEL: Level = {
     }),
     figure("M", {
       text: "Ich war neben einem Schneehaufen oder einem Schneemann.",
-      ...own((c) => c.beside(c.cell, "snowPile") || c.beside(c.cell, "snowman")),
+      ...own(
+        (c) => c.beside(c.cell, "snowPile") || c.beside(c.cell, "snowman"),
+      ),
     }),
     figure("O", {
       text: "Ich war in der dritten Spalte und nördlich von Duna.",
