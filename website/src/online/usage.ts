@@ -10,6 +10,10 @@
  * "Beliebt" shelf is built on, see ./popularity - and this module adds the
  * other two and reads all three back for the dashboard.
  *
+ * **Only the real site counts.** A development server on this machine or in
+ * the local network writes nothing ({@link countsUsage}), so testing a game
+ * does not put it on the "Beliebt" shelf.
+ *
  * **Nothing about anybody is stored.** Every write is an atomic increment on a
  * counter per game and UTC day: `rooms/__visits/{gameId}/{YYYY-MM-DD}` and
  * `rooms/__starts/{gameId}/{YYYY-MM-DD}`. There is no visitor id, no address,
@@ -31,6 +35,7 @@
  * the object into a sparse array.
  */
 import type { GameId } from "@/games/registry";
+import { countsUsage } from "@/online/counted-host";
 import { dayKey, windowDays } from "@/online/popularity";
 
 /** Where the page opens are counted. */
@@ -94,7 +99,7 @@ export type Platform =
  * is counted is therefore closer to "a visit" than to "a paint".
  */
 export function reportVisit(key: string): void {
-  if (typeof window === "undefined" || seen(key)) {
+  if (!countsUsage() || seen(key)) {
     return;
   }
   void bump(VISITS_PATH, key);
@@ -109,7 +114,7 @@ export function reportVisit(key: string): void {
  * that is exactly the difference between this number and the one above.
  */
 export function reportStart(gameId: GameId): void {
-  if (typeof window !== "undefined") {
+  if (countsUsage()) {
     void bump(STARTS_PATH, gameId);
   }
 }
@@ -125,7 +130,7 @@ export function reportStart(gameId: GameId): void {
  * never sees a user agent.
  */
 export function reportDevice(): void {
-  if (typeof window === "undefined" || seen(DEVICE_SEEN)) {
+  if (!countsUsage() || seen(DEVICE_SEEN)) {
     return;
   }
   const data = (

@@ -20,6 +20,7 @@ import {
   TRAIT_NAMES,
   categoryText,
   clueText,
+  evidenceNoun,
   titleOf,
 } from "@/games/murdoku/i18n/texts";
 
@@ -206,7 +207,7 @@ function PrintedSuspect({
           )}
           {evidence && (
             <span className="text-[9px] tracking-wide text-amber-700 uppercase">
-              {T.evidence}
+              {evidenceNoun(level)}
             </span>
           )}
         </span>
@@ -233,18 +234,27 @@ function Answer({ level }: { readonly level: Level }): ReactElement {
         <p className="font-bold">{T.printTreasure}</p>
       )}
       {/* A Waudoku case asks, as the book does, for the scene and the suspect. */}
-      {level.treasure === undefined && level.evidence !== undefined && (
-        <>
+      {level.treasure === undefined &&
+        level.evidence?.question !== undefined && (
           <p className="flex items-end gap-2 font-bold">
-            <span className="shrink-0">{T.printScene}</span>
+            <span className="shrink-0">{level.evidence.question}</span>
             <span className="h-5 flex-1 border-b border-zinc-900" />
           </p>
-          <p className="flex items-end gap-2 font-bold">
-            <span className="shrink-0">{T.printSuspected}</span>
-            <span className="h-5 flex-1 border-b border-zinc-900" />
-          </p>
-        </>
-      )}
+        )}
+      {level.treasure === undefined &&
+        level.evidence !== undefined &&
+        level.evidence.question === undefined && (
+          <>
+            <p className="flex items-end gap-2 font-bold">
+              <span className="shrink-0">{T.printScene}</span>
+              <span className="h-5 flex-1 border-b border-zinc-900" />
+            </p>
+            <p className="flex items-end gap-2 font-bold">
+              <span className="shrink-0">{T.printSuspected}</span>
+              <span className="h-5 flex-1 border-b border-zinc-900" />
+            </p>
+          </>
+        )}
       {level.treasure === undefined && level.evidence === undefined && (
         <p className="flex items-end gap-2 font-bold">
           <span className="shrink-0">{T.printAnswer(level.culprit.name)}</span>

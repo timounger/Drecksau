@@ -4244,6 +4244,8 @@ export function DrawnThing({
       drawn = <PapyrusSheetsShape x={x} y={y} width={width} height={height} />;
       break;
     case "chest":
+    // The toy chest is drawn as the plain chest it is.
+    case "toyChest":
       drawn = <ChestShape x={x} y={y} width={width} height={height} />;
       break;
     case "hammock":
@@ -4358,6 +4360,7 @@ export const DRAWN_THINGS: ReadonlySet<string> = new Set([
   "pillar",
   "grain",
   "chest",
+  "toyChest",
   "hammock",
   "rope",
   "blood",

@@ -14,7 +14,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactElement } from "react";
 import { RulesButton } from "@/components/rules-button";
-import { LEVELS } from "@/games/murdoku/engine/levels";
+import { LEVELS, neighboursOf } from "@/games/murdoku/engine/levels";
+import type { Level } from "@/games/murdoku/engine/types";
+import { readStored, storageKey, writeStored } from "@/lib/storage/local-store";
 import { CasePreview } from "@/games/murdoku/components/case-map";
 import {
   CaseView,
@@ -101,6 +103,66 @@ const CHAT_TEXTS: OnlineChatTexts = {
   chatSend: "Senden",
   chatNewest: "neu",
 };
+
+/** Where this browser keeps the case to offer next online, and its version. */
+const PICK_KEY = storageKey("murdoku", "online-pick");
+const PICK_VERSION = 1;
+
+/**
+ * Whether a stored value names a case that still exists.
+ *
+ * @param value - what was stored
+ * @returns whether it can be used
+ */
+function isPick(value: unknown): value is string {
+  return (
+    typeof value === "string" && LEVELS.some((level) => level.id === value)
+  );
+}
+
+/**
+ * The case this browser last opened or solved online - the one to offer
+ * first when the lobby comes back.
+ *
+ * @returns its id, or null when there is none
+ */
+function loadPick(): string | null {
+  return readStored(PICK_KEY, PICK_VERSION, isPick);
+}
+
+/**
+ * Remembers which case to offer first in the lobby next time.
+ *
+ * @param levelId - the case
+ */
+function keepPick(levelId: string): void {
+  writeStored(PICK_KEY, PICK_VERSION, levelId);
+}
+
+/**
+ * The list's filters that show a case: its own collection, nothing else.
+ *
+ * @param level - the case
+ * @returns the choices for the case filter
+ */
+function choicesShowing(level: Level) {
+  return {
+    filter: "all" as const,
+    series: level.series?.book ?? ("none" as const),
+    query: "",
+    hideSolved: false,
+  };
+}
+
+/**
+ * The list's filters for the remembered case, so its collection is shown.
+ *
+ * @returns the choices, or null when nothing is remembered
+ */
+function loadPickChoices(): ReturnType<typeof choicesShowing> | null {
+  const level = LEVELS.find((one) => one.id === loadPick());
+  return level === undefined ? null : choicesShowing(level);
+}
 
 /** The look of a secondary button. */
 const BUTTON =
@@ -246,7 +308,22 @@ function Lobby({
   const enough = seats.length >= MIN_PLAYERS;
   const [levelId, setLevelId] = useState(LEVELS[0]?.id ?? "");
   const picked = LEVELS.find((level) => level.id === levelId);
-  const { controls, shown } = useCaseFilter(null);
+  // The case last opened here - or the one after it, once that was solved -
+  // and its collection, read once the page is up.
+  const { controls, shown } = useCaseFilter(
+    null,
+    undefined,
+    undefined,
+    loadPickChoices,
+  );
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const remembered = loadPick();
+    if (remembered !== null) {
+      setLevelId(remembered);
+    }
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <div className="flex max-w-3xl flex-col gap-5" data-testid="murdoku-lobby">
@@ -268,9 +345,14 @@ function Lobby({
               type="button"
               data-testid="murdoku-online-start"
               disabled={!enough}
-              onClick={() =>
-                room.start({ levelId, startedAt: Date.now(), autoPlayMs: null })
-              }
+              onClick={() => {
+                keepPick(levelId);
+                room.start({
+                  levelId,
+                  startedAt: Date.now(),
+                  autoPlayMs: null,
+                });
+              }}
               className="cursor-pointer rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {L.startGame}
@@ -375,6 +457,14 @@ function SharedCase({
   const seated = seats.some((seat) => seat.id === room.seatId);
   const solved = game.outcome?.kind === "right";
   const level = api.level ?? LEVELS[0];
+
+  // Solved: the lobby offers the next case of the same collection, or this
+  // one again when it was the last.
+  useEffect(() => {
+    if (solved && level !== undefined) {
+      keepPick((neighboursOf(level)[1] ?? level).id);
+    }
+  }, [solved, level]);
 
   return (
     <div className="flex flex-col gap-4 xl:flex-row">

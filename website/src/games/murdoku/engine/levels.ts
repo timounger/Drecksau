@@ -318,6 +318,18 @@ import { CASHING_UP } from "../levels/cashing-up";
 import { PLUG_PULLED } from "../levels/plug-pulled";
 import { LET_IN_AT_MIDNIGHT } from "../levels/let-in-at-midnight";
 import { THE_LITTLE_BELL } from "../levels/the-little-bell";
+import { CHRISTMAS_FIREPLACE } from "../levels/christmas-fireplace";
+import { CHRISTMAS_GRANDPARENTS } from "../levels/christmas-grandparents";
+import { CHRISTMAS_WISHING_WELL } from "../levels/christmas-wishing-well";
+import { CHRISTMAS_CAROUSEL } from "../levels/christmas-carousel";
+import { CHRISTMAS_REINDEER_STABLE } from "../levels/christmas-reindeer-stable";
+import { CHRISTMAS_ROCKING_CHAIR } from "../levels/christmas-rocking-chair";
+import { CHRISTMAS_GRANDFATHER_CLOCK } from "../levels/christmas-grandfather-clock";
+import { CHRISTMAS_ATTIC_ORNAMENTS } from "../levels/christmas-attic-ornaments";
+import { CHRISTMAS_HOUSE_MUSIC } from "../levels/christmas-house-music";
+import { CHRISTMAS_FULL_INN } from "../levels/christmas-full-inn";
+import { CHRISTMAS_SLEIGH_PARKS } from "../levels/christmas-sleigh-parks";
+import { CHRISTMAS_RUNWAY } from "../levels/christmas-runway";
 import type { Difficulty, Level, Series } from "./types";
 
 /** Every case, easiest first. */
@@ -639,6 +651,18 @@ export const LEVELS: readonly Level[] = [
   PLUG_PULLED,
   LET_IN_AT_MIDNIGHT,
   THE_LITTLE_BELL,
+  CHRISTMAS_FIREPLACE,
+  CHRISTMAS_GRANDPARENTS,
+  CHRISTMAS_ATTIC_ORNAMENTS,
+  CHRISTMAS_WISHING_WELL,
+  CHRISTMAS_CAROUSEL,
+  CHRISTMAS_HOUSE_MUSIC,
+  CHRISTMAS_REINDEER_STABLE,
+  CHRISTMAS_ROCKING_CHAIR,
+  CHRISTMAS_FULL_INN,
+  CHRISTMAS_GRANDFATHER_CLOCK,
+  CHRISTMAS_SLEIGH_PARKS,
+  CHRISTMAS_RUNWAY,
 ];
 
 /** The book series, in the order they came out. */
@@ -651,6 +675,7 @@ export const SERIES_ORDER: readonly Series[] = [
   "online",
   "contest",
   "waudoku",
+  "christmas",
 ];
 
 /** The difficulties, easiest first. */

@@ -1,5 +1,5 @@
 /**
- * Drawings for the everyday things, vehicles and animals of the world-travel cases (cool box, canister, solar panel, baby gorilla, sushi belt, windmill ...).
+ * Drawings for the everyday things, vehicles and animals of the world-travel cases (cool box, canister, solar panel, baby gorilla, sushi belt, windmill ...) and the Christmas cases (snowy bench, piano, brick oven, snow fir, toy belt, sleigh, fireplace, bed, carousel, Christmas tree, snow pile, cocoa stand, cauldron, globe, picture on an easel).
  *
  * @module
  * @remarks
@@ -60,6 +60,22 @@ const DRAWINGS: Readonly<Record<string, (box: Box) => ReactElement>> = {
   romanceChair: (box) => NovelChairShape(box, "romance"),
   windmill: WindmillShape,
   tomatoSplat: TomatoSplatShape,
+  woodBench: (box) => lengthwise(box, WoodBenchShape),
+  uprightPiano: UprightPianoShape,
+  brickOven: BrickOvenShape,
+  snowFir: SnowFirShape,
+  toyBelt: ToyBeltShape,
+  sleigh: (box) => lengthwise(box, SleighShape),
+  fireplace: FireplaceShape,
+  quiltBed: (box) => lengthwise(box, QuiltBedShape),
+  carousel: CarouselShape,
+  christmasTree: ChristmasTreeShape,
+  breadOven: BrickOvenShape,
+  snowPile: SnowPileShape,
+  cocoaStand: (box) => lengthwise(box, CocoaStandShape),
+  cauldron: CauldronShape,
+  globe: GlobeShape,
+  framedPicture: FramedPictureShape,
 };
 
 /** The things {@link TravelThing} draws. */
@@ -2019,4 +2035,1270 @@ function TomatoSplatShape({ x, y, width, height }: Box): ReactElement {
     </g>
   );
 }
+/**
+ * A wooden bench seen from above, as the Christmas pages draw it: a dark
+ * frame with an end board at each side, three long planks between them and
+ * a few patches of snow on top. Drawn along a row; {@link lengthwise} turns
+ * it for a bench that runs down a column.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function WoodBenchShape({ x, y, width, height }: Box): ReactElement {
+  const inset = FIELD * 0.1;
+  const left = x + inset;
+  const top = y + height * 0.2;
+  const length = width - inset * 2;
+  const depth = height * 0.6;
+  const end = FIELD * 0.1;
+  const plank = depth / 3;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left + FIELD * 0.03}
+        y={top + FIELD * 0.05}
+        width={length}
+        height={depth}
+        rx={FIELD * 0.04}
+        fill="#000000"
+        opacity={0.15}
+      />
+      {[0, 1, 2].map((one) => (
+        <rect
+          key={`plank-${String(one)}`}
+          x={left + end * 0.5}
+          y={top + plank * one + plank * 0.08}
+          width={length - end}
+          height={plank * 0.84}
+          rx={FIELD * 0.02}
+          fill={one === 1 ? "#b45309" : "#c2691c"}
+          stroke="#6b3410"
+          strokeWidth={FIELD * 0.02}
+        />
+      ))}
+      {[left, left + length - end].map((at) => (
+        <rect
+          key={`end-${String(at)}`}
+          x={at}
+          y={top - FIELD * 0.03}
+          width={end}
+          height={depth + FIELD * 0.06}
+          rx={FIELD * 0.03}
+          fill="#92400e"
+          stroke="#4a2408"
+          strokeWidth={FIELD * 0.02}
+        />
+      ))}
+      {(
+        [
+          [0.22, 0.12, 0.09],
+          [0.55, 0.45, 0.07],
+          [0.8, 0.15, 0.08],
+          [0.35, 0.78, 0.06],
+        ] as const
+      ).map(([along, across, r]) => (
+        <ellipse
+          key={`snow-${String(along)}`}
+          cx={left + length * along}
+          cy={top + depth * across}
+          rx={FIELD * r}
+          ry={FIELD * r * 0.45}
+          fill="#f8fafc"
+          stroke="#cbd5e1"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+    </g>
+  );
+}
+/**
+ * An upright piano seen from the front, as the Christmas page draws it over
+ * two fields: a wooden case with a darker lid, a sprig of holly on top and
+ * the keyboard along the front.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function UprightPianoShape({ x, y, width, height }: Box): ReactElement {
+  const left = x + FIELD * 0.08;
+  const right = x + width - FIELD * 0.08;
+  const top = y + height * 0.18;
+  const bottom = y + height * 0.86;
+  const keysTop = y + height * 0.62;
+  const keysBottom = y + height * 0.78;
+  const keyCount = Math.round((right - left) / (FIELD * 0.09));
+  const key = (right - left - FIELD * 0.08) / keyCount;
+  const keysLeft = left + FIELD * 0.04;
+  const mid = x + width / 2;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={top}
+        width={right - left}
+        height={bottom - top}
+        rx={FIELD * 0.04}
+        fill="#9a4f1d"
+        stroke="#4a2408"
+        strokeWidth={FIELD * 0.025}
+      />
+      <rect
+        x={left - FIELD * 0.02}
+        y={top - FIELD * 0.04}
+        width={right - left + FIELD * 0.04}
+        height={FIELD * 0.1}
+        rx={FIELD * 0.03}
+        fill="#7c3a12"
+        stroke="#4a2408"
+        strokeWidth={FIELD * 0.02}
+      />
+      <rect
+        x={keysLeft}
+        y={keysTop}
+        width={key * keyCount}
+        height={keysBottom - keysTop}
+        fill="#fafaf9"
+        stroke="#292524"
+        strokeWidth={FIELD * 0.015}
+      />
+      {Array.from({ length: keyCount }, (_, one) => (
+        <g key={`key-${String(one)}`}>
+          <line
+            x1={keysLeft + key * one}
+            y1={keysTop}
+            x2={keysLeft + key * one}
+            y2={keysBottom}
+            stroke="#57534e"
+            strokeWidth={FIELD * 0.008}
+          />
+          {one % 7 !== 2 && one % 7 !== 6 && one < keyCount - 1 ? (
+            <rect
+              x={keysLeft + key * (one + 0.65)}
+              y={keysTop}
+              width={key * 0.7}
+              height={(keysBottom - keysTop) * 0.6}
+              fill="#1c1917"
+            />
+          ) : null}
+        </g>
+      ))}
+      <ellipse
+        cx={mid - FIELD * 0.08}
+        cy={top - FIELD * 0.02}
+        rx={FIELD * 0.09}
+        ry={FIELD * 0.04}
+        fill="#15803d"
+        stroke="#14532d"
+        strokeWidth={FIELD * 0.01}
+        transform={`rotate(-20 ${String(mid - FIELD * 0.08)} ${String(top - FIELD * 0.02)})`}
+      />
+      <ellipse
+        cx={mid + FIELD * 0.08}
+        cy={top - FIELD * 0.02}
+        rx={FIELD * 0.09}
+        ry={FIELD * 0.04}
+        fill="#15803d"
+        stroke="#14532d"
+        strokeWidth={FIELD * 0.01}
+        transform={`rotate(20 ${String(mid + FIELD * 0.08)} ${String(top - FIELD * 0.02)})`}
+      />
+      {[-0.035, 0.035, 0].map((dx, one) => (
+        <circle
+          key={`berry-${String(dx)}`}
+          cx={mid + dx * FIELD}
+          cy={top - FIELD * (one === 2 ? 0.06 : 0.02)}
+          r={FIELD * 0.03}
+          fill="#dc2626"
+          stroke="#7f1d1d"
+          strokeWidth={FIELD * 0.008}
+        />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * A domed brick oven, as the Christmas bakery draws it: orange bricks round
+ * a dark arched mouth with a fire in it, on a brick base.
+ *
+ * @param box - where the field is and how big
+ * @returns the drawing
+ */
+function BrickOvenShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const base = y + height * 0.9;
+  const radius = FIELD * 0.42;
+  const domeY = y + height * 0.62;
+  const mouth = FIELD * 0.2;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={cx - radius - FIELD * 0.04}
+        y={domeY}
+        width={(radius + FIELD * 0.04) * 2}
+        height={base - domeY}
+        rx={FIELD * 0.02}
+        fill="#b45309"
+        stroke="#7c2d12"
+        strokeWidth={FIELD * 0.02}
+      />
+      <path
+        d={`M ${String(cx - radius)} ${String(domeY)} A ${String(radius)} ${String(radius)} 0 0 1 ${String(cx + radius)} ${String(domeY)} Z`}
+        fill="#ea580c"
+        stroke="#7c2d12"
+        strokeWidth={FIELD * 0.025}
+      />
+      {[0.3, 0.6].map((part) => (
+        <path
+          key={`course-${String(part)}`}
+          d={`M ${String(cx - radius * Math.sqrt(1 - part * part))} ${String(domeY - radius * part)} L ${String(cx + radius * Math.sqrt(1 - part * part))} ${String(domeY - radius * part)}`}
+          stroke="#9a3412"
+          strokeWidth={FIELD * 0.012}
+        />
+      ))}
+      {[0.25, 0.5, 0.75].map((part) => (
+        <line
+          key={`row-${String(part)}`}
+          x1={cx - radius - FIELD * 0.04}
+          y1={domeY + (base - domeY) * part}
+          x2={cx + radius + FIELD * 0.04}
+          y2={domeY + (base - domeY) * part}
+          stroke="#7c2d12"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+      <path
+        d={`M ${String(cx - mouth)} ${String(domeY + FIELD * 0.1)} L ${String(cx - mouth)} ${String(domeY - FIELD * 0.02)} A ${String(mouth)} ${String(mouth)} 0 0 1 ${String(cx + mouth)} ${String(domeY - FIELD * 0.02)} L ${String(cx + mouth)} ${String(domeY + FIELD * 0.1)} Z`}
+        fill="#292524"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.02}
+      />
+      <path
+        d={`M ${String(cx - mouth * 0.7)} ${String(domeY + FIELD * 0.09)} Q ${String(cx - mouth * 0.5)} ${String(domeY - FIELD * 0.06)} ${String(cx - mouth * 0.2)} ${String(domeY - FIELD * 0.02)} Q ${String(cx)} ${String(domeY - FIELD * 0.14)} ${String(cx + mouth * 0.25)} ${String(domeY - FIELD * 0.03)} Q ${String(cx + mouth * 0.55)} ${String(domeY - FIELD * 0.07)} ${String(cx + mouth * 0.7)} ${String(domeY + FIELD * 0.09)} Z`}
+        fill="#f97316"
+      />
+      <path
+        d={`M ${String(cx - mouth * 0.4)} ${String(domeY + FIELD * 0.09)} Q ${String(cx - mouth * 0.15)} ${String(domeY - FIELD * 0.01)} ${String(cx)} ${String(domeY + FIELD * 0.01)} Q ${String(cx + mouth * 0.2)} ${String(domeY - FIELD * 0.03)} ${String(cx + mouth * 0.4)} ${String(domeY + FIELD * 0.09)} Z`}
+        fill="#fde047"
+      />
+    </g>
+  );
+}
+
+/**
+ * A fir tree with snow on its branches, as the Christmas village draws it:
+ * three tiers of dark green, each with a white cap of snow, on a short
+ * brown trunk.
+ *
+ * @param box - where the field is and how big
+ * @returns the drawing
+ */
+function SnowFirShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const top = y + height * 0.08;
+  const foot = y + height * 0.8;
+  const tiers = [
+    { tip: 0, base: 0.38, half: 0.2 },
+    { tip: 0.2, base: 0.6, half: 0.28 },
+    { tip: 0.4, base: 0.82, half: 0.36 },
+  ] as const;
+  const span = foot - top;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={cx - FIELD * 0.05}
+        y={foot - FIELD * 0.04}
+        width={FIELD * 0.1}
+        height={FIELD * 0.14}
+        fill="#78350f"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.015}
+      />
+      {[...tiers].reverse().map((tier) => {
+        const tipY = top + span * tier.tip;
+        const baseY = top + span * tier.base;
+        const half = FIELD * tier.half;
+        const snowY = tipY + (baseY - tipY) * 0.45;
+        const snowHalf = half * 0.45;
+        return (
+          <g key={`tier-${String(tier.tip)}`}>
+            <polygon
+              points={points([
+                [cx, tipY],
+                [cx + half, baseY],
+                [cx - half, baseY],
+              ])}
+              fill="#166534"
+              stroke="#14532d"
+              strokeWidth={FIELD * 0.02}
+              strokeLinejoin="round"
+            />
+            <path
+              d={`M ${String(cx)} ${String(tipY)} L ${String(cx + snowHalf)} ${String(snowY)} Q ${String(cx + snowHalf * 0.5)} ${String(snowY + FIELD * 0.05)} ${String(cx)} ${String(snowY - FIELD * 0.01)} Q ${String(cx - snowHalf * 0.5)} ${String(snowY + FIELD * 0.05)} ${String(cx - snowHalf)} ${String(snowY)} Z`}
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              strokeWidth={FIELD * 0.008}
+            />
+            <ellipse
+              cx={cx + half * 0.6}
+              cy={baseY - FIELD * 0.02}
+              rx={FIELD * 0.05}
+              ry={FIELD * 0.02}
+              fill="#f8fafc"
+            />
+            <ellipse
+              cx={cx - half * 0.55}
+              cy={baseY - FIELD * 0.02}
+              rx={FIELD * 0.05}
+              ry={FIELD * 0.02}
+              fill="#f8fafc"
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/**
+ * The toy belt of the workshop over its fields, as the page draws it: a dark
+ * conveyor belt between two wooden rails, with a nutcracker, a spinning top
+ * and a sailing boat riding on it.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function ToyBeltShape({ x, y, width, height }: Box): ReactElement {
+  const left = x + FIELD * 0.02;
+  const right = x + width - FIELD * 0.02;
+  const beltTop = y + height * 0.24;
+  const beltBottom = y + height * 0.76;
+  const mid = (beltTop + beltBottom) / 2;
+  const third = (right - left) / 3;
+  const nut = left + third * 0.5;
+  const spin = left + third * 1.5;
+  const boat = left + third * 2.5;
+  const rail = FIELD * 0.06;
+  const grow = (cx: number, cy: number): string =>
+    `translate(${String(cx)} ${String(cy)}) scale(1.9) translate(${String(-cx)} ${String(-cy)})`;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={beltTop}
+        width={right - left}
+        height={beltBottom - beltTop}
+        fill="#27272a"
+        stroke="#09090b"
+        strokeWidth={FIELD * 0.02}
+      />
+      {Array.from({ length: 12 }, (_, one) => (
+        <line
+          key={`slat-${String(one)}`}
+          x1={left + ((right - left) / 12) * (one + 0.5)}
+          y1={beltTop}
+          x2={left + ((right - left) / 12) * (one + 0.5)}
+          y2={beltBottom}
+          stroke="#3f3f46"
+          strokeWidth={FIELD * 0.012}
+        />
+      ))}
+      {[beltTop - rail, beltBottom].map((at) => (
+        <rect
+          key={`rail-${String(at)}`}
+          x={left}
+          y={at}
+          width={right - left}
+          height={rail}
+          rx={FIELD * 0.02}
+          fill="#b45309"
+          stroke="#78350f"
+          strokeWidth={FIELD * 0.015}
+        />
+      ))}
+      <g transform={grow(nut, mid)}>
+        <rect
+          x={nut - FIELD * 0.08}
+          y={mid - FIELD * 0.05}
+          width={FIELD * 0.16}
+          height={FIELD * 0.1}
+          fill="#dc2626"
+          stroke="#7f1d1d"
+          strokeWidth={FIELD * 0.012}
+        />
+        <circle
+          cx={nut + FIELD * 0.1}
+          cy={mid}
+          r={FIELD * 0.04}
+          fill="#fcd9b6"
+        />
+        <rect
+          x={nut + FIELD * 0.13}
+          y={mid - FIELD * 0.04}
+          width={FIELD * 0.06}
+          height={FIELD * 0.08}
+          fill="#18181b"
+        />
+      </g>
+      <g transform={grow(spin, mid)}>
+        <circle
+          cx={spin}
+          cy={mid}
+          r={FIELD * 0.09}
+          fill="#a855f7"
+          stroke="#581c87"
+          strokeWidth={FIELD * 0.012}
+        />
+        <circle cx={spin} cy={mid} r={FIELD * 0.05} fill="#facc15" />
+        <circle cx={spin} cy={mid} r={FIELD * 0.02} fill="#dc2626" />
+      </g>
+      <g transform={grow(boat, mid)}>
+        <path
+          d={`M ${String(boat - FIELD * 0.11)} ${String(mid + FIELD * 0.02)} L ${String(boat + FIELD * 0.11)} ${String(mid + FIELD * 0.02)} L ${String(boat + FIELD * 0.07)} ${String(mid + FIELD * 0.08)} L ${String(boat - FIELD * 0.07)} ${String(mid + FIELD * 0.08)} Z`}
+          fill="#dc2626"
+          stroke="#7f1d1d"
+          strokeWidth={FIELD * 0.012}
+        />
+        <polygon
+          points={points([
+            [boat, mid - FIELD * 0.11],
+            [boat + FIELD * 0.08, mid + FIELD * 0.01],
+            [boat, mid + FIELD * 0.01],
+          ])}
+          fill="#f8fafc"
+          stroke="#64748b"
+          strokeWidth={FIELD * 0.01}
+        />
+      </g>
+    </g>
+  );
+}
+
+/**
+ * The Weihnachtsmann's sleigh seen from above, drawn along a row with its
+ * front to the left: a red body with white fur trim and a padded seat, on
+ * two golden runners that curl up at the front. {@link lengthwise} stands
+ * it up for a sleigh down a column, front at the top.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function SleighShape({ x, y, width, height }: Box): ReactElement {
+  const front = x + FIELD * 0.12;
+  const back = x + width - FIELD * 0.08;
+  const bodyFront = x + width * 0.16;
+  const top = y + height * 0.1;
+  const bottom = y + height * 0.9;
+  const runner = FIELD * 0.06;
+  return (
+    <g pointerEvents="none">
+      {[top - runner * 0.2, bottom - runner * 0.8].map((at) => (
+        <g key={`runner-${String(at)}`}>
+          <rect
+            x={front + FIELD * 0.06}
+            y={at}
+            width={back - front - FIELD * 0.06}
+            height={runner}
+            rx={runner / 2}
+            fill="#eab308"
+            stroke="#854d0e"
+            strokeWidth={FIELD * 0.015}
+          />
+          <circle
+            cx={front + FIELD * 0.06}
+            cy={at + runner / 2}
+            r={FIELD * 0.08}
+            fill="none"
+            stroke="#ca8a04"
+            strokeWidth={FIELD * 0.04}
+          />
+        </g>
+      ))}
+      <rect
+        x={bodyFront}
+        y={top + FIELD * 0.02}
+        width={back - bodyFront}
+        height={bottom - top - FIELD * 0.04}
+        rx={FIELD * 0.14}
+        fill="#dc2626"
+        stroke="#7f1d1d"
+        strokeWidth={FIELD * 0.025}
+      />
+      <rect
+        x={bodyFront + FIELD * 0.06}
+        y={top + FIELD * 0.08}
+        width={back - bodyFront - FIELD * 0.12}
+        height={bottom - top - FIELD * 0.16}
+        rx={FIELD * 0.1}
+        fill="none"
+        stroke="#f8fafc"
+        strokeWidth={FIELD * 0.05}
+      />
+      <rect
+        x={bodyFront + (back - bodyFront) * 0.45}
+        y={top + FIELD * 0.15}
+        width={(back - bodyFront) * 0.42}
+        height={bottom - top - FIELD * 0.3}
+        rx={FIELD * 0.06}
+        fill="#b91c1c"
+        stroke="#7f1d1d"
+        strokeWidth={FIELD * 0.015}
+      />
+      {[0.25, 0.5, 0.75].map((part) => (
+        <circle
+          key={`button-${String(part)}`}
+          cx={bodyFront + (back - bodyFront) * 0.66}
+          cy={top + FIELD * 0.15 + (bottom - top - FIELD * 0.3) * part}
+          r={FIELD * 0.015}
+          fill="#7f1d1d"
+        />
+      ))}
+    </g>
+  );
+}
+/**
+ * The fireplace of the Weihnachtsmann's office over its two fields, as the
+ * page draws it: a grey stone surround with a mantel, a dark opening with a
+ * fire on logs, and three red stockings with white cuffs hanging from the
+ * mantel.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function FireplaceShape({ x, y, width, height }: Box): ReactElement {
+  const left = x + FIELD * 0.06;
+  const right = x + width - FIELD * 0.06;
+  const top = y + height * 0.1;
+  const bottom = y + height * 0.94;
+  const cx = x + width / 2;
+  const openHalf = (right - left) * 0.28;
+  const openTop = y + height * 0.3;
+  const openBottom = y + height * 0.78;
+  const stones = 6;
+  const stone = (right - left) / stones;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={top}
+        width={right - left}
+        height={bottom - top}
+        rx={FIELD * 0.04}
+        fill="#d6d3d1"
+        stroke="#57534e"
+        strokeWidth={FIELD * 0.025}
+      />
+      {[0.33, 0.56, 0.79].map((part, row) =>
+        Array.from({ length: stones }, (_, one) => (
+          <rect
+            key={`stone-${String(part)}-${String(one)}`}
+            x={left + stone * (one + (row % 2) * 0.5) + FIELD * 0.01}
+            y={top + (bottom - top) * (part - 0.2) + FIELD * 0.01}
+            width={
+              Math.min(
+                stone,
+                right - (left + stone * (one + (row % 2) * 0.5)),
+              ) -
+              FIELD * 0.02
+            }
+            height={(bottom - top) * 0.21}
+            rx={FIELD * 0.03}
+            fill={(one + row) % 2 === 0 ? "#e7e5e4" : "#c4bfbb"}
+            stroke="#a8a29e"
+            strokeWidth={FIELD * 0.008}
+          />
+        )),
+      )}
+      <rect
+        x={left - FIELD * 0.02}
+        y={top - FIELD * 0.02}
+        width={right - left + FIELD * 0.04}
+        height={FIELD * 0.1}
+        rx={FIELD * 0.03}
+        fill="#78716c"
+        stroke="#44403c"
+        strokeWidth={FIELD * 0.02}
+      />
+      <path
+        d={`M ${String(cx - openHalf)} ${String(openBottom)} L ${String(cx - openHalf)} ${String(openTop + openHalf * 0.4)} Q ${String(cx)} ${String(openTop - openHalf * 0.2)} ${String(cx + openHalf)} ${String(openTop + openHalf * 0.4)} L ${String(cx + openHalf)} ${String(openBottom)} Z`}
+        fill="#1c1917"
+        stroke="#44403c"
+        strokeWidth={FIELD * 0.02}
+      />
+      <rect
+        x={cx - openHalf * 0.7}
+        y={openBottom - FIELD * 0.08}
+        width={openHalf * 1.4}
+        height={FIELD * 0.06}
+        rx={FIELD * 0.03}
+        fill="#92400e"
+      />
+      <path
+        d={`M ${String(cx - openHalf * 0.6)} ${String(openBottom - FIELD * 0.07)} Q ${String(cx - openHalf * 0.5)} ${String(openTop + FIELD * 0.12)} ${String(cx - openHalf * 0.15)} ${String(openTop + FIELD * 0.18)} Q ${String(cx)} ${String(openTop + FIELD * 0.02)} ${String(cx + openHalf * 0.2)} ${String(openTop + FIELD * 0.16)} Q ${String(cx + openHalf * 0.5)} ${String(openTop + FIELD * 0.1)} ${String(cx + openHalf * 0.6)} ${String(openBottom - FIELD * 0.07)} Z`}
+        fill="#f97316"
+      />
+      <path
+        d={`M ${String(cx - openHalf * 0.35)} ${String(openBottom - FIELD * 0.07)} Q ${String(cx - openHalf * 0.15)} ${String(openTop + FIELD * 0.2)} ${String(cx)} ${String(openTop + FIELD * 0.14)} Q ${String(cx + openHalf * 0.2)} ${String(openTop + FIELD * 0.22)} ${String(cx + openHalf * 0.35)} ${String(openBottom - FIELD * 0.07)} Z`}
+        fill="#fde047"
+      />
+      {[-0.75, 0, 0.75].map((at) => {
+        const sx = cx + (right - left) * 0.5 * at;
+        const hang = top + FIELD * 0.08;
+        const leg = FIELD * 0.2;
+        return (
+          <g key={`stocking-${String(at)}`}>
+            <path
+              d={`M ${String(sx - FIELD * 0.06)} ${String(hang)} L ${String(sx + FIELD * 0.04)} ${String(hang)} L ${String(sx + FIELD * 0.04)} ${String(hang + leg)} Q ${String(sx + FIELD * 0.04)} ${String(hang + leg + FIELD * 0.07)} ${String(sx - FIELD * 0.04)} ${String(hang + leg + FIELD * 0.07)} L ${String(sx - FIELD * 0.12)} ${String(hang + leg + FIELD * 0.07)} Q ${String(sx - FIELD * 0.15)} ${String(hang + leg)} ${String(sx - FIELD * 0.06)} ${String(hang + leg - FIELD * 0.02)} Z`}
+              fill="#dc2626"
+              stroke="#7f1d1d"
+              strokeWidth={FIELD * 0.012}
+            />
+            <rect
+              x={sx - FIELD * 0.075}
+              y={hang - FIELD * 0.01}
+              width={FIELD * 0.13}
+              height={FIELD * 0.055}
+              rx={FIELD * 0.02}
+              fill="#f8fafc"
+              stroke="#cbd5e1"
+              strokeWidth={FIELD * 0.008}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+/**
+ * A bed seen from above, as the Christmas house cases draw it over two
+ * fields: a wooden frame with a board at each end, a dark red quilt and a
+ * white pillow with a teddy bear on it. Drawn along a row with the head
+ * board to the left; {@link lengthwise} stands it up with the head board at
+ * the top, as on the page.
+ *
+ * @param box - where the piece is and how big
+ * @returns the drawing
+ */
+function QuiltBedShape({ x, y, width, height }: Box): ReactElement {
+  const left = x + FIELD * 0.08;
+  const right = x + width - FIELD * 0.08;
+  const top = y + height * 0.12;
+  const bottom = y + height * 0.88;
+  const board = FIELD * 0.08;
+  const pillowLeft = right - board - FIELD * 0.42;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={left}
+        y={top}
+        width={right - left}
+        height={bottom - top}
+        rx={FIELD * 0.04}
+        fill="#a16207"
+        stroke="#713f12"
+        strokeWidth={FIELD * 0.02}
+      />
+      <rect
+        x={left + board}
+        y={top + FIELD * 0.04}
+        width={pillowLeft - left - board}
+        height={bottom - top - FIELD * 0.08}
+        fill="#6b2140"
+        stroke="#3f0f24"
+        strokeWidth={FIELD * 0.015}
+      />
+      {[0.33, 0.66].map((part) => (
+        <line
+          key={`seam-${String(part)}`}
+          x1={left + board + (pillowLeft - left - board) * part}
+          y1={top + FIELD * 0.04}
+          x2={left + board + (pillowLeft - left - board) * part}
+          y2={bottom - FIELD * 0.04}
+          stroke="#4c1530"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+      <rect
+        x={pillowLeft + FIELD * 0.02}
+        y={top + FIELD * 0.06}
+        width={right - board - pillowLeft - FIELD * 0.04}
+        height={bottom - top - FIELD * 0.12}
+        rx={FIELD * 0.06}
+        fill="#fefce8"
+        stroke="#a8a29e"
+        strokeWidth={FIELD * 0.012}
+      />
+      {[left, right - board].map((at) => (
+        <rect
+          key={`board-${String(at)}`}
+          x={at}
+          y={top - FIELD * 0.02}
+          width={board}
+          height={bottom - top + FIELD * 0.04}
+          rx={FIELD * 0.03}
+          fill="#854d0e"
+          stroke="#422006"
+          strokeWidth={FIELD * 0.015}
+        />
+      ))}
+      <circle
+        cx={pillowLeft - FIELD * 0.02}
+        cy={(top + bottom) / 2}
+        r={FIELD * 0.09}
+        fill="#b45309"
+        stroke="#78350f"
+        strokeWidth={FIELD * 0.012}
+      />
+      {[-1, 1].map((side) => (
+        <circle
+          key={`ear-${String(side)}`}
+          cx={pillowLeft + FIELD * 0.04}
+          cy={(top + bottom) / 2 + side * FIELD * 0.07}
+          r={FIELD * 0.035}
+          fill="#b45309"
+          stroke="#78350f"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+    </g>
+  );
+}
+/**
+ * A carousel seen from above: a round canopy in red and white stripes with a
+ * gold star on top, on a wooden ring with little lamps.
+ *
+ * @param box - the piece
+ * @returns the drawing
+ */
+function CarouselShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const cy = y + height / 2;
+  const radius = Math.min(width, height) * 0.44;
+  const canopy = radius * 0.82;
+  const stripes = 12;
+  const star = radius * 0.16;
+  return (
+    <g pointerEvents="none">
+      <circle
+        cx={cx}
+        cy={cy}
+        r={radius}
+        fill="#b45309"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.03}
+      />
+      {Array.from({ length: stripes }, (_, index) => {
+        const from = (index / stripes) * Math.PI * 2;
+        const to = ((index + 1) / stripes) * Math.PI * 2;
+        return (
+          <polygon
+            key={`stripe-${String(index)}`}
+            points={points([
+              [cx, cy],
+              [cx + Math.cos(from) * canopy, cy + Math.sin(from) * canopy],
+              [cx + Math.cos(to) * canopy, cy + Math.sin(to) * canopy],
+            ])}
+            fill={index % 2 === 0 ? "#dc2626" : "#fef3c7"}
+            stroke="#7f1d1d"
+            strokeWidth={FIELD * 0.01}
+          />
+        );
+      })}
+      {Array.from({ length: stripes }, (_, index) => {
+        const angle = ((index + 0.5) / stripes) * Math.PI * 2;
+        const lamp = (radius + canopy) / 2;
+        return (
+          <circle
+            key={`lamp-${String(index)}`}
+            cx={cx + Math.cos(angle) * lamp}
+            cy={cy + Math.sin(angle) * lamp}
+            r={FIELD * 0.035}
+            fill="#fde047"
+            stroke="#a16207"
+            strokeWidth={FIELD * 0.01}
+          />
+        );
+      })}
+      <polygon
+        points={points(
+          Array.from({ length: 10 }, (_, index) => {
+            const angle = (index / 10) * Math.PI * 2 - Math.PI / 2;
+            const reach = index % 2 === 0 ? star : star * 0.45;
+            return [
+              cx + Math.cos(angle) * reach,
+              cy + Math.sin(angle) * reach,
+            ] as const;
+          }),
+        )}
+        fill="#facc15"
+        stroke="#a16207"
+        strokeWidth={FIELD * 0.015}
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+/**
+ * A decorated Christmas tree: a broad green fir with red and gold baubles and
+ * a star on top, in a wooden tub.
+ *
+ * @param box - the piece
+ * @returns the drawing
+ */
+function ChristmasTreeShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const top = y + height * 0.12;
+  const foot = y + height * 0.82;
+  const half = width * 0.4;
+  const span = foot - top;
+  const tiers = [
+    { tip: 0, base: 0.4, reach: 0.5 },
+    { tip: 0.22, base: 0.7, reach: 0.75 },
+    { tip: 0.45, base: 1, reach: 1 },
+  ] as const;
+  const baubles = [
+    { at: [-0.2, 0.33], colour: "#dc2626" },
+    { at: [0.22, 0.42], colour: "#facc15" },
+    { at: [-0.35, 0.62], colour: "#facc15" },
+    { at: [0.05, 0.58], colour: "#dc2626" },
+    { at: [0.4, 0.7], colour: "#dc2626" },
+    { at: [-0.5, 0.9], colour: "#dc2626" },
+    { at: [-0.1, 0.85], colour: "#facc15" },
+    { at: [0.3, 0.92], colour: "#facc15" },
+  ] as const;
+  const star = width * 0.07;
+  return (
+    <g pointerEvents="none">
+      <rect
+        x={cx - width * 0.1}
+        y={foot - height * 0.01}
+        width={width * 0.2}
+        height={height * 0.1}
+        fill="#92400e"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.02}
+      />
+      {[...tiers].reverse().map((tier) => (
+        <polygon
+          key={`tier-${String(tier.tip)}`}
+          points={points([
+            [cx, top + span * tier.tip],
+            [cx + half * tier.reach, top + span * tier.base],
+            [cx - half * tier.reach, top + span * tier.base],
+          ])}
+          fill="#15803d"
+          stroke="#14532d"
+          strokeWidth={FIELD * 0.02}
+          strokeLinejoin="round"
+        />
+      ))}
+      {baubles.map((bauble) => (
+        <circle
+          key={`bauble-${String(bauble.at[0])}-${String(bauble.at[1])}`}
+          cx={cx + half * bauble.at[0]}
+          cy={top + span * bauble.at[1]}
+          r={FIELD * 0.05}
+          fill={bauble.colour}
+          stroke="#7c2d12"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+      <polygon
+        points={points(
+          Array.from({ length: 10 }, (_, index) => {
+            const angle = (index / 10) * Math.PI * 2 - Math.PI / 2;
+            const reach = index % 2 === 0 ? star : star * 0.45;
+            return [
+              cx + Math.cos(angle) * reach,
+              top + Math.sin(angle) * reach,
+            ] as const;
+          }),
+        )}
+        fill="#facc15"
+        stroke="#a16207"
+        strokeWidth={FIELD * 0.015}
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+}
+
+/**
+ * A pile of snow: three soft white mounds with blue shadows and a few
+ * sparkles.
+ *
+ * @param box - the field
+ * @returns the drawing
+ */
+function SnowPileShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const foot = y + height * 0.84;
+  const mounds = [
+    { dx: -0.2, rx: 0.24, ry: 0.36 },
+    { dx: 0.2, rx: 0.22, ry: 0.3 },
+    { dx: 0, rx: 0.26, ry: 0.52 },
+  ] as const;
+  return (
+    <g pointerEvents="none">
+      <ellipse
+        cx={cx}
+        cy={foot}
+        rx={FIELD * 0.42}
+        ry={FIELD * 0.07}
+        fill="#cbd5e1"
+      />
+      {mounds.map((mound) => (
+        <path
+          key={`mound-${String(mound.dx)}`}
+          d={`M ${String(cx + FIELD * (mound.dx - mound.rx))} ${String(foot)} A ${String(FIELD * mound.rx)} ${String(FIELD * mound.ry)} 0 0 1 ${String(cx + FIELD * (mound.dx + mound.rx))} ${String(foot)} Z`}
+          fill="#f8fafc"
+          stroke="#94a3b8"
+          strokeWidth={FIELD * 0.02}
+        />
+      ))}
+      <path
+        d={`M ${String(cx + FIELD * 0.05)} ${String(foot - FIELD * 0.44)} Q ${String(cx + FIELD * 0.22)} ${String(foot - FIELD * 0.3)} ${String(cx + FIELD * 0.22)} ${String(foot - FIELD * 0.04)}`}
+        fill="none"
+        stroke="#bfdbfe"
+        strokeWidth={FIELD * 0.03}
+        strokeLinecap="round"
+      />
+      {[
+        [-0.3, -0.5],
+        [0.32, -0.42],
+        [0.16, -0.6],
+      ].map(([dx, dy]) => (
+        <path
+          key={`spark-${String(dx)}`}
+          d={`M ${String(cx + FIELD * dx - FIELD * 0.03)} ${String(foot + FIELD * dy)} L ${String(cx + FIELD * dx + FIELD * 0.03)} ${String(foot + FIELD * dy)} M ${String(cx + FIELD * dx)} ${String(foot + FIELD * dy - FIELD * 0.03)} L ${String(cx + FIELD * dx)} ${String(foot + FIELD * dy + FIELD * 0.03)}`}
+          stroke="#60a5fa"
+          strokeWidth={FIELD * 0.012}
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * A cocoa stand along a row: a wooden counter with steaming mugs and a pot
+ * under a red and white striped awning on two posts.
+ *
+ * @param box - the piece, lying along a row
+ * @returns the drawing
+ */
+function CocoaStandShape({ x, y, width, height }: Box): ReactElement {
+  const left = x + FIELD * 0.08;
+  const right = x + width - FIELD * 0.08;
+  const roofTop = y + height * 0.1;
+  const roofFoot = y + height * 0.34;
+  const counterTop = y + height * 0.58;
+  const foot = y + height * 0.9;
+  const scallops = 8;
+  const span = right - left;
+  return (
+    <g pointerEvents="none">
+      {[left + FIELD * 0.04, right - FIELD * 0.04].map((post) => (
+        <rect
+          key={`post-${String(post)}`}
+          x={post - FIELD * 0.025}
+          y={roofFoot}
+          width={FIELD * 0.05}
+          height={counterTop - roofFoot}
+          fill="#92400e"
+          stroke="#451a03"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+      <rect
+        x={left}
+        y={counterTop}
+        width={span}
+        height={foot - counterTop}
+        rx={FIELD * 0.02}
+        fill="#b45309"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.02}
+      />
+      {[0.33, 0.66].map((part) => (
+        <line
+          key={`board-${String(part)}`}
+          x1={left}
+          y1={counterTop + (foot - counterTop) * part}
+          x2={right}
+          y2={counterTop + (foot - counterTop) * part}
+          stroke="#78350f"
+          strokeWidth={FIELD * 0.01}
+        />
+      ))}
+      {Array.from({ length: scallops }, (_, index) => {
+        const from = left + (span / scallops) * index;
+        const to = from + span / scallops;
+        return (
+          <path
+            key={`stripe-${String(index)}`}
+            d={`M ${String(from)} ${String(roofTop)} L ${String(to)} ${String(roofTop)} L ${String(to)} ${String(roofFoot)} Q ${String((from + to) / 2)} ${String(roofFoot + FIELD * 0.08)} ${String(from)} ${String(roofFoot)} Z`}
+            fill={index % 2 === 0 ? "#dc2626" : "#fef2f2"}
+            stroke="#7f1d1d"
+            strokeWidth={FIELD * 0.01}
+          />
+        );
+      })}
+      {[0.25, 0.45, 0.65].map((part) => {
+        const mx = left + span * part;
+        return (
+          <g key={`mug-${String(part)}`}>
+            <rect
+              x={mx - FIELD * 0.06}
+              y={counterTop - FIELD * 0.12}
+              width={FIELD * 0.12}
+              height={FIELD * 0.12}
+              rx={FIELD * 0.015}
+              fill="#f8fafc"
+              stroke="#7c2d12"
+              strokeWidth={FIELD * 0.012}
+            />
+            <rect
+              x={mx - FIELD * 0.045}
+              y={counterTop - FIELD * 0.11}
+              width={FIELD * 0.09}
+              height={FIELD * 0.03}
+              fill="#78350f"
+            />
+            <path
+              d={`M ${String(mx)} ${String(counterTop - FIELD * 0.15)} q ${String(FIELD * 0.03)} ${String(-FIELD * 0.04)} 0 ${String(-FIELD * 0.08)}`}
+              fill="none"
+              stroke="#cbd5e1"
+              strokeWidth={FIELD * 0.012}
+              strokeLinecap="round"
+            />
+          </g>
+        );
+      })}
+      <path
+        d={`M ${String(left + span * 0.78)} ${String(counterTop)} l ${String(-FIELD * 0.09)} ${String(-FIELD * 0.16)} l ${String(FIELD * 0.18)} 0 Z`}
+        fill="#7c2d12"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.012}
+      />
+    </g>
+  );
+}
+
+/**
+ * A black cauldron on three legs over a small fire, with bubbling soup and
+ * steam.
+ *
+ * @param box - the field
+ * @returns the drawing
+ */
+function CauldronShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const rim = y + height * 0.4;
+  const radius = FIELD * 0.3;
+  const belly = rim + FIELD * 0.18;
+  return (
+    <g pointerEvents="none">
+      <path
+        d={`M ${String(cx - FIELD * 0.18)} ${String(y + height * 0.92)} Q ${String(cx - FIELD * 0.1)} ${String(y + height * 0.72)} ${String(cx)} ${String(y + height * 0.8)} Q ${String(cx + FIELD * 0.1)} ${String(y + height * 0.7)} ${String(cx + FIELD * 0.18)} ${String(y + height * 0.92)} Z`}
+        fill="#f97316"
+      />
+      {[-0.2, 0.2].map((dx) => (
+        <line
+          key={`leg-${String(dx)}`}
+          x1={cx + FIELD * dx}
+          y1={belly}
+          x2={cx + FIELD * dx * 1.2}
+          y2={y + height * 0.9}
+          stroke="#1c1917"
+          strokeWidth={FIELD * 0.04}
+          strokeLinecap="round"
+        />
+      ))}
+      <path
+        d={`M ${String(cx - radius)} ${String(rim)} Q ${String(cx - radius)} ${String(belly + FIELD * 0.14)} ${String(cx)} ${String(belly + FIELD * 0.14)} Q ${String(cx + radius)} ${String(belly + FIELD * 0.14)} ${String(cx + radius)} ${String(rim)} Z`}
+        fill="#292524"
+        stroke="#0c0a09"
+        strokeWidth={FIELD * 0.02}
+      />
+      <ellipse
+        cx={cx}
+        cy={rim}
+        rx={radius + FIELD * 0.02}
+        ry={FIELD * 0.07}
+        fill="#44403c"
+        stroke="#0c0a09"
+        strokeWidth={FIELD * 0.02}
+      />
+      <ellipse
+        cx={cx}
+        cy={rim}
+        rx={radius - FIELD * 0.03}
+        ry={FIELD * 0.045}
+        fill="#c2410c"
+      />
+      {[
+        [-0.1, 0.03],
+        [0.08, 0.025],
+        [0.16, 0.02],
+      ].map(([dx, r]) => (
+        <circle
+          key={`bubble-${String(dx)}`}
+          cx={cx + FIELD * dx}
+          cy={rim - FIELD * 0.01}
+          r={FIELD * r}
+          fill="#fb923c"
+          stroke="#9a3412"
+          strokeWidth={FIELD * 0.006}
+        />
+      ))}
+      {[-0.08, 0.08].map((dx) => (
+        <path
+          key={`steam-${String(dx)}`}
+          d={`M ${String(cx + FIELD * dx)} ${String(rim - FIELD * 0.08)} q ${String(FIELD * 0.05)} ${String(-FIELD * 0.06)} 0 ${String(-FIELD * 0.12)} q ${String(-FIELD * 0.05)} ${String(-FIELD * 0.06)} 0 ${String(-FIELD * 0.12)}`}
+          fill="none"
+          stroke="#cbd5e1"
+          strokeWidth={FIELD * 0.018}
+          strokeLinecap="round"
+        />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * A globe on a wooden stand: a blue sphere with green continents in a brass
+ * half ring.
+ *
+ * @param box - the field
+ * @returns the drawing
+ */
+function GlobeShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const cy = y + height * 0.42;
+  const radius = FIELD * 0.27;
+  const foot = y + height * 0.9;
+  return (
+    <g pointerEvents="none">
+      <path
+        d={`M ${String(cx - FIELD * 0.18)} ${String(foot)} L ${String(cx + FIELD * 0.18)} ${String(foot)} L ${String(cx + FIELD * 0.1)} ${String(foot - FIELD * 0.06)} L ${String(cx - FIELD * 0.1)} ${String(foot - FIELD * 0.06)} Z`}
+        fill="#92400e"
+        stroke="#451a03"
+        strokeWidth={FIELD * 0.015}
+      />
+      <rect
+        x={cx - FIELD * 0.02}
+        y={cy + radius}
+        width={FIELD * 0.04}
+        height={foot - FIELD * 0.06 - (cy + radius)}
+        fill="#a16207"
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={radius}
+        fill="#38bdf8"
+        stroke="#0c4a6e"
+        strokeWidth={FIELD * 0.02}
+      />
+      <path
+        d={`M ${String(cx - radius * 0.7)} ${String(cy - radius * 0.4)} q ${String(radius * 0.3)} ${String(-radius * 0.3)} ${String(radius * 0.6)} ${String(-radius * 0.1)} q ${String(radius * 0.1)} ${String(radius * 0.4)} ${String(-radius * 0.2)} ${String(radius * 0.6)} q ${String(-radius * 0.3)} ${String(radius * 0.1)} ${String(-radius * 0.4)} ${String(-radius * 0.5)} Z`}
+        fill="#22c55e"
+        stroke="#166534"
+        strokeWidth={FIELD * 0.01}
+      />
+      <path
+        d={`M ${String(cx + radius * 0.1)} ${String(cy + radius * 0.1)} q ${String(radius * 0.4)} ${String(-radius * 0.2)} ${String(radius * 0.55)} ${String(radius * 0.15)} q ${String(-radius * 0.1)} ${String(radius * 0.45)} ${String(-radius * 0.35)} ${String(radius * 0.5)} q ${String(-radius * 0.25)} ${String(-radius * 0.3)} ${String(-radius * 0.2)} ${String(-radius * 0.65)} Z`}
+        fill="#22c55e"
+        stroke="#166534"
+        strokeWidth={FIELD * 0.01}
+      />
+      <path
+        d={`M ${String(cx - radius * 1.15)} ${String(cy + radius * 0.35)} A ${String(radius * 1.2)} ${String(radius * 1.2)} 0 0 0 ${String(cx + radius * 0.35)} ${String(cy - radius * 1.15)}`}
+        fill="none"
+        stroke="#ca8a04"
+        strokeWidth={FIELD * 0.03}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/**
+ * A framed painting standing in the middle of its field on an easel: a gold
+ * frame round a small winter landscape.
+ *
+ * @param box - the field
+ * @returns the drawing
+ */
+function FramedPictureShape({ x, y, width, height }: Box): ReactElement {
+  const cx = x + width / 2;
+  const frameW = FIELD * 0.56;
+  const frameH = FIELD * 0.44;
+  const top = y + height * 0.14;
+  const inset = FIELD * 0.06;
+  const foot = y + height * 0.92;
+  const innerX = cx - frameW / 2 + inset;
+  const innerY = top + inset;
+  const innerW = frameW - inset * 2;
+  const innerH = frameH - inset * 2;
+  return (
+    <g pointerEvents="none">
+      {[-0.2, 0.2].map((dx) => (
+        <line
+          key={`leg-${String(dx)}`}
+          x1={cx + FIELD * dx * 0.4}
+          y1={top + frameH}
+          x2={cx + FIELD * dx}
+          y2={foot}
+          stroke="#78350f"
+          strokeWidth={FIELD * 0.035}
+          strokeLinecap="round"
+        />
+      ))}
+      <line
+        x1={cx}
+        y1={top + frameH}
+        x2={cx}
+        y2={foot - FIELD * 0.04}
+        stroke="#78350f"
+        strokeWidth={FIELD * 0.03}
+        strokeLinecap="round"
+      />
+      <rect
+        x={cx - frameW / 2}
+        y={top}
+        width={frameW}
+        height={frameH}
+        rx={FIELD * 0.02}
+        fill="#ca8a04"
+        stroke="#713f12"
+        strokeWidth={FIELD * 0.02}
+      />
+      <rect
+        x={innerX}
+        y={innerY}
+        width={innerW}
+        height={innerH}
+        fill="#bae6fd"
+        stroke="#713f12"
+        strokeWidth={FIELD * 0.01}
+      />
+      <path
+        d={`M ${String(innerX)} ${String(innerY + innerH)} L ${String(innerX + innerW * 0.35)} ${String(innerY + innerH * 0.35)} L ${String(innerX + innerW * 0.6)} ${String(innerY + innerH * 0.7)} L ${String(innerX + innerW * 0.78)} ${String(innerY + innerH * 0.5)} L ${String(innerX + innerW)} ${String(innerY + innerH)} Z`}
+        fill="#f8fafc"
+        stroke="#64748b"
+        strokeWidth={FIELD * 0.008}
+      />
+      <circle
+        cx={innerX + innerW * 0.8}
+        cy={innerY + innerH * 0.25}
+        r={FIELD * 0.035}
+        fill="#fde047"
+      />
+    </g>
+  );
+}
+
 /* eslint-enable @typescript-eslint/no-magic-numbers */

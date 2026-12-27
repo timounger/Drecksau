@@ -27,6 +27,7 @@ export const SERIES_NAMES: Readonly<Record<Series, string>> = {
   online: "Online-Rätsel",
   contest: "Wettbewerb",
   waudoku: "Waudoku",
+  christmas: "Weihnachten",
 };
 
 /**
@@ -97,7 +98,7 @@ export const MURDOKU_TEXTS = {
   suspects: "Die Verdächtigen",
   victim: "Das Opfer",
   treasure: "Der Schatz",
-  evidence: "Das Indiz",
+  evidence: "das Indiz",
   placed: "gesetzt",
   undo: "Rückgängig",
   restart: "Von vorn",
@@ -118,8 +119,8 @@ export const MURDOKU_TEXTS = {
     "Alle Personen erscheinen auf ihrem Feld und der Täter wird genannt. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
   revealTreasureText:
     "Alle Personen erscheinen auf ihrem Feld und der Schatz wird gefunden. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
-  revealEvidenceText:
-    "Alle Figuren und das Indiz erscheinen auf ihrem Feld, und es steht fest, wer es war. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.",
+  revealEvidenceText: (noun: string) =>
+    `Alle Figuren und ${noun} erscheinen auf ihrem Feld, und es steht fest, wer es war. Du kannst die Lösung wieder ausblenden und mit deinen eigenen Notizen weiterknobeln - der Fall zählt dann aber nicht mehr als gelöst.`,
   hideSolution: "Lösung ausblenden",
   rightPeeked: (name: string, culprit: string) =>
     `Richtig, ${name} ist ${culprit} - mit Blick in die Lösung.`,
@@ -129,8 +130,8 @@ export const MURDOKU_TEXTS = {
   confirmHint: "Erst wenn alle Personen und das Opfer fest gesetzt sind.",
   confirmTreasureHint:
     "Erst wenn alle Personen und der Schatz fest gesetzt sind.",
-  confirmEvidenceHint:
-    "Erst wenn alle Figuren und das Indiz fest gesetzt sind.",
+  confirmEvidenceHint: (noun: string) =>
+    `Erst wenn alle Figuren und ${noun} fest gesetzt sind.`,
   solvedTitle: "Fall gelöst!",
   wrongTitle: "Noch nicht ganz",
   wrongCount: (wrong: number, all: number) =>
@@ -189,6 +190,17 @@ export function culpritWord(level: Level, id: string): string {
   return woman && word.startsWith("der ")
     ? `die ${word.slice("der ".length)}in`
     : word;
+}
+
+/**
+ * What the piece of a case without a victim is called: "das Indiz" of a
+ * Waudoku case, "der Weihnachtsmann" of a Christmas case.
+ *
+ * @param level - the case
+ * @returns the noun with its article
+ */
+export function evidenceNoun(level: Level): string {
+  return level.evidence?.noun ?? MURDOKU_TEXTS.evidence;
 }
 
 /**

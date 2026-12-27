@@ -235,7 +235,8 @@ export type Series =
   | "family"
   | "online"
   | "contest"
-  | "waudoku";
+  | "waudoku"
+  | "christmas";
 
 export type Difficulty = "veryEasy" | "easy" | "medium" | "hard" | "expert";
 
@@ -337,6 +338,16 @@ export type Level = {
     readonly piece: string;
     /** What the culprit did, after the name - "hat die Überschwemmung ausgelöst". */
     readonly deed: string;
+    /**
+     * What the piece is called, when it is no clue object - "der
+     * Weihnachtsmann" of a Christmas case. Without it: "das Indiz".
+     */
+    readonly noun?: string;
+    /**
+     * The question the printed page asks instead of scene and suspect - "Wer
+     * hat den Weihnachtsmann gesehen?".
+     */
+    readonly question?: string;
   };
   /**
    * A lookahead for the solver only, never shown: false when the partial

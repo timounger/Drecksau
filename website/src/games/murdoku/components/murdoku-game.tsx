@@ -52,6 +52,7 @@ import {
   SERIES_NAMES,
   TRAIT_NAMES,
   clueText,
+  evidenceNoun,
   revealedText,
   solvedText,
   titleOf,
@@ -120,6 +121,7 @@ const SERIES_BADGE: Readonly<Record<Series, string>> = {
     "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200",
   contest: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200",
   waudoku: "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200",
+  christmas: "bg-red-700 text-white dark:bg-red-800 dark:text-red-50",
 };
 
 /** A chosen series chip, in its book's colour - neutral for the cases from no book. */
@@ -133,6 +135,7 @@ const SERIES_CHIP: Readonly<Record<SeriesChoice, string>> = {
   online: "border-yellow-500 bg-yellow-500 text-zinc-900",
   contest: "border-red-600 bg-red-600 text-white",
   waudoku: "border-teal-600 bg-teal-600 text-white",
+  christmas: "border-green-700 bg-green-700 text-white",
 };
 
 /** The look of every label beside a case's name. */
@@ -1459,7 +1462,7 @@ function SuspectCard({
       )}
       {evidence && (
         <span className="text-[11px] font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300">
-          {T.evidence}
+          {evidenceNoun(level)}
         </span>
       )}
       <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300">
@@ -1480,7 +1483,7 @@ function confirmHintOf(level: Level): string {
   if (level.treasure !== undefined) {
     hint = T.confirmTreasureHint;
   } else if (level.evidence !== undefined) {
-    hint = T.confirmEvidenceHint;
+    hint = T.confirmEvidenceHint(evidenceNoun(level));
   }
   return hint;
 }
@@ -1496,7 +1499,7 @@ function revealTextOf(level: Level | null | undefined): string {
   if (level?.treasure !== undefined) {
     text = T.revealTreasureText;
   } else if (level?.evidence !== undefined) {
-    text = T.revealEvidenceText;
+    text = T.revealEvidenceText(evidenceNoun(level));
   }
   return text;
 }

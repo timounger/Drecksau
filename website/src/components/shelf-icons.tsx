@@ -104,6 +104,9 @@ const SIGNS: Readonly<Record<string, ReactElement>> = {
       <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22" />
     </>
   ),
+  deine: (
+    <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+  ),
   beliebt: (
     <path d="M12 3s5 3.6 5 8a5 5 0 0 1-10 0c0-1.4.6-2.6 1.4-3.6.3 1 .9 1.8 1.6 2.2 0-2.6.9-5 2-6.6Z" />
   ),

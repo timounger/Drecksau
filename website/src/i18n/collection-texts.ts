@@ -15,6 +15,8 @@ export const COLLECTION_TEXTS = {
   play: "Spielen",
   statistics: "Statistik",
   settings: "Einstellungen",
+  yours: "Deine Spiele",
+  yoursHint: "Am längsten von dir gespielt.",
   popular: "Beliebt",
   popularHint: (days: number) =>
     `Am längsten gespielt in den letzten ${days} Tagen.`,

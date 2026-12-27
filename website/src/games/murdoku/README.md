@@ -57,6 +57,21 @@ Räume und Bewohner aller Fälle stehen einmal in
 [engine/waudoku.ts](engine/waudoku.ts). Der Löser beweist für jeden Fall die
 einzige Lösung; die Lösungswege sind selbst geschrieben.
 
+In der Reihe **Weihnachten** (`series: { book: "christmas" }`) stehen 12 Fälle
+aus "Sudoku Detective - Weihnachten" (PDFs und Fotos, teils mit Lösungsblatt, in
+`game_instructions/Murdoku/Weihnachten/`, die Fallnummer ist die des Buchs). Wo
+das Lösungsblatt fehlt, beweist der Löser, dass es genau eine Lösung gibt.
+Statt eines Opfers steht der **Weihnachtsmann** auf dem letzten freien Feld,
+allein mit genau einem Kind: dem Kind, das ihn gesehen hat. Er ist eine Figur
+wie alle (er zählt als Gesellschaft und sitzt auf einem Sitz) und trägt die
+Opfer-Regel; `evidence` am Fall nennt Tat, Namen und Frage ("Wer hat den
+Weihnachtsmann gesehen?" auf dem Druckblatt, "der Weihnachtsmann" statt "das
+Indiz" auf den Karten). Figuren (Kind oder Weihnachtsteam), Dinge und
+wiederkehrende Hinweise stehen in [engine/christmas.ts](engine/christmas.ts).
+Schraffierte Felder des Buchs sind nicht betretbar, Bänke, Stühle, Sessel,
+Schlitten und Strohballen schon. Die Lösungsblätter zeigen nur das Gitter;
+die Lösungswege sind selbst geschrieben.
+
 **Figuren, die keine Personen sind.** In "Das Fußballspiel" (Auf Weltreise 27)
 ist der Ball eine Figur: Er belegt wie alle eine eigene Zeile und Spalte, ist
 aber "nur ein Ball". Ein Stück mit `object: true` zählt deshalb nirgends als
@@ -71,7 +86,7 @@ Reihe steht er unter "Weitere Fälle". Die Reihen haben ein farbiges Label
 (`SERIES_BADGE` in [components/murdoku-game.tsx](components/murdoku-game.tsx)):
 Das Murdoku-Original lila, Murdoku 2: Auf Zeitreise orange, Auf Weltreise
 hellblau, Beyond the Grave dunkelgrün, Familie Murdoku pink, Online-Rätsel gelb,
-Wettbewerb rot, Waudoku türkis. Die Fallnummer eines Buchs steht im Titel ("3. English
+Wettbewerb rot, Waudoku türkis, Weihnachten weihnachtsrot. Die Fallnummer eines Buchs steht im Titel ("3. English
 Breakfast", `titleOf`), nicht im Label. Eine Schwierigkeit (`difficulty`)
 haben nur die Online-Rätsel.
 
@@ -115,6 +130,7 @@ haben nur die Online-Rätsel.
 | [engine/clues.ts](engine/clues.ts)                                     | Fertige Bausteine für Hinweise: auf, neben, im Bereich, Spalte …    |
 | [engine/rules.ts](engine/rules.ts)                                     | Karte lesen, Hinweise prüfen, Zusammenstöße, Täter, **Löser**       |
 | [engine/waudoku.ts](engine/waudoku.ts)                                 | Waudoku: Möbel, Räume, Bewohner, das Indiz                          |
+| [engine/christmas.ts](engine/christmas.ts)                             | Weihnachten: Figuren, Dinge, der Weihnachtsmann, Hinweise           |
 | [engine/levels.ts](engine/levels.ts)                                   | Die Liste der Fälle, Reihen, Schwierigkeiten, Sortierung            |
 | [levels/](levels/)                                                     | Ein Fall je Datei                                                   |
 | [engine/board.ts](engine/board.ts)                                     | Die Notizen des Spielers: Personen setzen, Kreuze                   |

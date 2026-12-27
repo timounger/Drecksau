@@ -26,6 +26,7 @@
  * what anybody wants to read back.
  */
 import type { GameId } from "@/games/registry";
+import { countsUsage } from "@/online/counted-host";
 import { readStored, storageKey, writeStored } from "@/lib/storage/local-store";
 
 /** Where the shared totals live. */
@@ -139,7 +140,7 @@ export function playTimes(
  * number per game and day and no trace of who added to it.
  */
 export function reportPlayTime(gameId: GameId, elapsedMs: number): void {
-  if (elapsedMs > 0 && typeof window !== "undefined") {
+  if (elapsedMs > 0 && countsUsage()) {
     pending.set(gameId, (pending.get(gameId) ?? 0) + elapsedMs);
     watchLeaving();
     flushTimer ??= setTimeout(() => void flush(), FLUSH_EVERY_MS);

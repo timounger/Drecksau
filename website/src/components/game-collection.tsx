@@ -15,6 +15,10 @@
  * repetition. The two of them do not repeat each other, though: what is on
  * "Beliebt" is left out of "Neu" before its three are counted out.
  *
+ * Above them, once this browser has played anything, sits "Deine Spiele": the
+ * player's own longest-played games from the local statistics. What stands
+ * there is left out of "Beliebt" in the same way.
+ *
  * Searching drops the shelves and shows one flat list. Somebody typing a name
  * knows what they are looking for, and putting the hits back into sections
  * would only make them hunt through the sections as well.
@@ -107,7 +111,17 @@ export function GameCollection(): ReactElement {
   // is what `useSyncExternalStore` is for. It never changes afterwards - a
   // query string one navigates away from takes the whole page with it.
   const asked = useSyncExternalStore(NEVER_CHANGES, ASKED, NOT_ASKED);
-  const popular = usePopularGames();
+  const own = useOwnGames();
+  // **"Beliebt" leaves out what "Deine Spiele" already shows**, the same way
+  // "Neu" leaves out "Beliebt": the ranking is fetched with room to spare, so
+  // the shelf is still full after the player's own favourites are taken out.
+  const ranked = usePopularGames();
+  const popular =
+    ranked === null
+      ? null
+      : ranked
+          .filter((game) => !own.some((mine) => mine.id === game.id))
+          .slice(0, POPULAR_LIMIT);
   // **The clock is a thing outside React**, like the storage below, and is
   // read the same way: `Date.now()` in the middle of a render is a value that
   // changes under the renderer's feet, and the compiler says so. What this
@@ -147,7 +161,7 @@ export function GameCollection(): ReactElement {
       ) : (
         <>
           <Hero />
-          <Shelves popular={popular} fresh={fresh} marks={marks} />
+          <Shelves own={own} popular={popular} fresh={fresh} marks={marks} />
         </>
       )}
     </div>
@@ -359,10 +373,12 @@ function Found({
 
 /** The whole collection, sorted onto its shelves. */
 function Shelves({
+  own,
   popular,
   fresh,
   marks,
 }: {
+  readonly own: readonly GameDefinition[];
   readonly popular: readonly GameDefinition[] | null;
   readonly fresh: readonly GameDefinition[] | null;
   readonly marks: Marks;
@@ -371,6 +387,7 @@ function Shelves({
   // solange "Beliebt" noch lädt, auch "Neu", das danach nach oben rücken kann.
   const quiet = (popular?.length ?? 0) === 0;
   const eager = new Set([
+    ...firstOf(own),
     ...firstOf(popular ?? []),
     ...(quiet ? firstOf(fresh ?? []) : []),
     ...(quiet && (fresh?.length ?? 0) === 0
@@ -389,6 +406,19 @@ function Shelves({
           Only an answer of "nobody has played anything" takes the shelf away:
           an empty shelf headed "Beliebt" says nothing, and one filled with a
           stand-in would be a lie. */}
+      {/* **Only this browser's own numbers**, so nothing to fetch and nothing
+          to hold a place for: a visitor who has played nothing here simply
+          never gets the shelf. */}
+      {own.length > 0 && (
+        <Shelf
+          id="deine"
+          title={COLLECTION_TEXTS.yours}
+          hint={COLLECTION_TEXTS.yoursHint}
+          games={own}
+          marks={marks}
+          eager={eager}
+        />
+      )}
       {popular?.length !== 0 && (
         <Shelf
           id="beliebt"
@@ -692,7 +722,7 @@ function usePopularGames(): readonly GameDefinition[] | null {
               (left, right) =>
                 (times.get(right.id) ?? 0) - (times.get(left.id) ?? 0),
             )
-            .slice(0, POPULAR_LIMIT);
+            .slice(0, POPULAR_LIMIT + POPULAR_LIMIT);
           setFetched(fresh);
           rememberRanking(fresh.map((game) => game.id));
         }
@@ -710,6 +740,33 @@ function usePopularGames(): readonly GameDefinition[] | null {
 
   const kept = remembered === "" ? null : byIds(remembered.split(ORDER_APART));
   return fetched ?? kept ?? (failed ? [] : null);
+}
+
+/**
+ * The games this browser has played longest, for the shelf "Deine Spiele".
+ *
+ * @returns up to {@link POPULAR_LIMIT} games, longest played first; empty
+ * until the browser's statistics have been read, and when nothing was played
+ * @remarks
+ * All-time play time from the local statistics rather than the last days: a
+ * personal shelf is about what one likes, and that does not expire in a week.
+ * Empty before {@link useReady}, so the prerendered HTML and the first render
+ * in the browser agree.
+ */
+function useOwnGames(): readonly GameDefinition[] {
+  const stats = useSyncExternalStore(
+    subscribeStats,
+    getStatsSnapshot,
+    getServerStatsSnapshot,
+  );
+  const ready = useReady();
+  const played = (game: GameDefinition): number =>
+    stats[game.id]?.totalPlayTimeMs ?? 0;
+  return ready
+    ? GAMES.filter((game) => played(game) > 0)
+        .sort((left, right) => played(right) - played(left))
+        .slice(0, POPULAR_LIMIT)
+    : [];
 }
 
 /**

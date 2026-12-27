@@ -53,7 +53,8 @@ export type GameId =
   | "wurfduell"
   | "frost-fortress"
   | "imperavis"
-  | "dawn-of-kingdoms";
+  | "dawn-of-kingdoms"
+  | "toon-shooter";
 
 /** The shelves the collection is sorted onto. */
 export type GameCategory =
@@ -485,6 +486,16 @@ const ENTRIES: readonly GameDefinition[] = [
     category: "action",
     addedOn: "2026-11-29",
   },
+  {
+    id: "toon-shooter",
+    name: "ToonShooter",
+    tagline:
+      "Durch Wald, Schrottplatz und Chemiewerk - Gegner ausschalten, Schlüssel holen und raus durchs Tor.",
+    emoji: "\u{1F52B}",
+    href: "/toon-shooter",
+    category: "action",
+    addedOn: "2026-12-20",
+  },
 ];
 
 /**
@@ -503,6 +514,16 @@ const ENTRIES: readonly GameDefinition[] = [
 export const GAMES: readonly GameDefinition[] = ENTRIES.filter(
   (game) => !isDisabled(game.id),
 ).sort((left, right) => left.name.localeCompare(right.name, "de"));
+
+/**
+ * Every registered game, switched off or not.
+ *
+ * @remarks
+ * For the layers that must not care whether a game is shown: the saved
+ * statistics still exist for a switched off game, and its own pages - built
+ * locally, dropped only by the deploy - read them.
+ */
+export const ALL_GAMES: readonly GameDefinition[] = ENTRIES;
 
 /**
  * Whether a game is switched off.

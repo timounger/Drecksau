@@ -8,7 +8,7 @@
  * `useSyncExternalStore` solves exactly this: it renders the server snapshot
  * first and switches to the real values right after hydration.
  */
-import { GAMES, type GameId } from "@/games/registry";
+import { ALL_GAMES, type GameId } from "@/games/registry";
 import { EMPTY_STATS, type GameStats } from "./game-stats";
 import { loadStats } from "./stats-storage";
 
@@ -83,9 +83,9 @@ export function invalidateStats(): void {
   }
 }
 
-/** Builds one entry per registered game. */
+/** Builds one entry per registered game, switched off ones included. */
 function buildSnapshot(read: (gameId: GameId) => GameStats): StatsByGame {
   return Object.fromEntries(
-    GAMES.map((game) => [game.id, read(game.id)]),
+    ALL_GAMES.map((game) => [game.id, read(game.id)]),
   ) as StatsByGame;
 }
